@@ -1,0 +1,192 @@
+# Accounts
+
+Types:
+
+- <code><a href="./src/resources/accounts.ts">AccountListResponse</a></code>
+
+Methods:
+
+- <code title="get /v1/accounts">client.accounts.<a href="./src/resources/accounts.ts">list</a>() -> AccountListResponse</code>
+
+# TravelRule
+
+Types:
+
+- <code><a href="./src/resources/travel-rule.ts">VerificationResult</a></code>
+- <code><a href="./src/resources/travel-rule.ts">TravelRuleListVaspsResponse</a></code>
+
+Methods:
+
+- <code title="get /v1/travel_rule/vasps">client.travelRule.<a href="./src/resources/travel-rule.ts">listVasps</a>() -> TravelRuleListVaspsResponse</code>
+- <code title="post /v1/travel_rule/deposit/txid">client.travelRule.<a href="./src/resources/travel-rule.ts">verifyDepositByTxid</a>({ ...params }) -> VerificationResult</code>
+- <code title="post /v1/travel_rule/deposit/uuid">client.travelRule.<a href="./src/resources/travel-rule.ts">verifyDepositByUuid</a>({ ...params }) -> VerificationResult</code>
+
+# WalletStatus
+
+Types:
+
+- <code><a href="./src/resources/wallet-status.ts">WalletStatusListResponse</a></code>
+
+Methods:
+
+- <code title="get /v1/status/wallet">client.walletStatus.<a href="./src/resources/wallet-status.ts">list</a>() -> WalletStatusListResponse</code>
+
+# APIKeys
+
+Types:
+
+- <code><a href="./src/resources/api-keys.ts">APIKeyListResponse</a></code>
+
+Methods:
+
+- <code title="get /v1/api_keys">client.apiKeys.<a href="./src/resources/api-keys.ts">list</a>() -> APIKeyListResponse</code>
+
+# Orders
+
+Types:
+
+- <code><a href="./src/resources/orders.ts">BatchCancelResult</a></code>
+- <code><a href="./src/resources/orders.ts">ClosedOrderState</a></code>
+- <code><a href="./src/resources/orders.ts">OpenOrderState</a></code>
+- <code><a href="./src/resources/orders.ts">OrdTypeEnum</a></code>
+- <code><a href="./src/resources/orders.ts">Order</a></code>
+- <code><a href="./src/resources/orders.ts">SideEnum</a></code>
+- <code><a href="./src/resources/orders.ts">SmpTypeEnum</a></code>
+- <code><a href="./src/resources/orders.ts">TimeInForceEnum</a></code>
+- <code><a href="./src/resources/orders.ts">OrderListByUuidsResponse</a></code>
+- <code><a href="./src/resources/orders.ts">OrderListClosedResponse</a></code>
+- <code><a href="./src/resources/orders.ts">OrderRetrieveChanceResponse</a></code>
+
+Methods:
+
+- <code title="post /v1/orders">client.orders.<a href="./src/resources/orders.ts">create</a>({ ...params }) -> Order</code>
+- <code title="get /v1/order">client.orders.<a href="./src/resources/orders.ts">retrieve</a>({ ...params }) -> Order</code>
+- <code title="delete /v1/order">client.orders.<a href="./src/resources/orders.ts">cancel</a>({ ...params }) -> Order</code>
+- <code title="post /v1/orders/cancel_and_new">client.orders.<a href="./src/resources/orders.ts">cancelAndNew</a>({ ...params }) -> Order</code>
+- <code title="delete /v1/orders/uuids">client.orders.<a href="./src/resources/orders.ts">cancelByUuids</a>({ ...params }) -> BatchCancelResult</code>
+- <code title="delete /v1/orders/open">client.orders.<a href="./src/resources/orders.ts">cancelOpen</a>({ ...params }) -> BatchCancelResult</code>
+- <code title="get /v1/orders/uuids">client.orders.<a href="./src/resources/orders.ts">listByUuids</a>({ ...params }) -> OrderListByUuidsResponse</code>
+- <code title="get /v1/orders/closed">client.orders.<a href="./src/resources/orders.ts">listClosed</a>({ ...params }) -> OrderListClosedResponse</code>
+- <code title="get /v1/orders/open">client.orders.<a href="./src/resources/orders.ts">listOpen</a>({ ...params }) -> OrdersPageNumberPage</code>
+- <code title="get /v1/orders/chance">client.orders.<a href="./src/resources/orders.ts">retrieveChance</a>({ ...params }) -> OrderRetrieveChanceResponse</code>
+- <code title="post /v1/orders/test">client.orders.<a href="./src/resources/orders.ts">testCreate</a>({ ...params }) -> Order</code>
+
+# Withdraws
+
+Types:
+
+- <code><a href="./src/resources/withdraws.ts">Withdraw</a></code>
+- <code><a href="./src/resources/withdraws.ts">WithdrawCreateKrwWithdrawalResponse</a></code>
+- <code><a href="./src/resources/withdraws.ts">WithdrawListCoinAddressesResponse</a></code>
+- <code><a href="./src/resources/withdraws.ts">WithdrawRetrieveChanceResponse</a></code>
+
+Methods:
+
+- <code title="get /v1/withdraw">client.withdraws.<a href="./src/resources/withdraws.ts">retrieve</a>({ ...params }) -> Withdraw</code>
+- <code title="get /v1/withdraws">client.withdraws.<a href="./src/resources/withdraws.ts">list</a>({ ...params }) -> WithdrawsUuidCursorIDPage</code>
+- <code title="delete /v1/withdraws/coin">client.withdraws.<a href="./src/resources/withdraws.ts">cancelWithdrawal</a>({ ...params }) -> Withdraw</code>
+- <code title="post /v1/withdraws/krw">client.withdraws.<a href="./src/resources/withdraws.ts">createKrwWithdrawal</a>({ ...params }) -> WithdrawCreateKrwWithdrawalResponse</code>
+- <code title="post /v1/withdraws/coin">client.withdraws.<a href="./src/resources/withdraws.ts">createWithdrawal</a>({ ...params }) -> Withdraw</code>
+- <code title="get /v1/withdraws/coin_addresses">client.withdraws.<a href="./src/resources/withdraws.ts">listCoinAddresses</a>() -> WithdrawListCoinAddressesResponse</code>
+- <code title="get /v1/withdraws/chance">client.withdraws.<a href="./src/resources/withdraws.ts">retrieveChance</a>({ ...params }) -> WithdrawRetrieveChanceResponse</code>
+
+# Deposits
+
+Types:
+
+- <code><a href="./src/resources/deposits.ts">Deposit</a></code>
+- <code><a href="./src/resources/deposits.ts">DepositAddress</a></code>
+- <code><a href="./src/resources/deposits.ts">DepositCreateCoinAddressResponse</a></code>
+- <code><a href="./src/resources/deposits.ts">DepositListCoinAddressesResponse</a></code>
+- <code><a href="./src/resources/deposits.ts">DepositRetrieveChanceResponse</a></code>
+
+Methods:
+
+- <code title="get /v1/deposit">client.deposits.<a href="./src/resources/deposits.ts">retrieve</a>({ ...params }) -> Deposit</code>
+- <code title="get /v1/deposits">client.deposits.<a href="./src/resources/deposits.ts">list</a>({ ...params }) -> DepositsUuidCursorIDPage</code>
+- <code title="post /v1/deposits/generate_coin_address">client.deposits.<a href="./src/resources/deposits.ts">createCoinAddress</a>({ ...params }) -> DepositCreateCoinAddressResponse</code>
+- <code title="post /v1/deposits/krw">client.deposits.<a href="./src/resources/deposits.ts">depositKrw</a>({ ...params }) -> Deposit</code>
+- <code title="get /v1/deposits/coin_addresses">client.deposits.<a href="./src/resources/deposits.ts">listCoinAddresses</a>() -> DepositListCoinAddressesResponse</code>
+- <code title="get /v1/deposits/chance/coin">client.deposits.<a href="./src/resources/deposits.ts">retrieveChance</a>({ ...params }) -> DepositRetrieveChanceResponse</code>
+- <code title="get /v1/deposits/coin_address">client.deposits.<a href="./src/resources/deposits.ts">retrieveCoinAddress</a>({ ...params }) -> DepositAddress</code>
+
+# TradingPairs
+
+Types:
+
+- <code><a href="./src/resources/trading-pairs.ts">TradingPairListResponse</a></code>
+
+Methods:
+
+- <code title="get /v1/market/all">client.tradingPairs.<a href="./src/resources/trading-pairs.ts">list</a>({ ...params }) -> TradingPairListResponse</code>
+
+# Tickers
+
+Types:
+
+- <code><a href="./src/resources/tickers.ts">Ticker</a></code>
+- <code><a href="./src/resources/tickers.ts">TickerListByQuoteCurrenciesResponse</a></code>
+- <code><a href="./src/resources/tickers.ts">TickerListByTradingPairsResponse</a></code>
+
+Methods:
+
+- <code title="get /v1/ticker/all">client.tickers.<a href="./src/resources/tickers.ts">listByQuoteCurrencies</a>({ ...params }) -> TickerListByQuoteCurrenciesResponse</code>
+- <code title="get /v1/ticker">client.tickers.<a href="./src/resources/tickers.ts">listByTradingPairs</a>({ ...params }) -> TickerListByTradingPairsResponse</code>
+
+# Orderbooks
+
+Types:
+
+- <code><a href="./src/resources/orderbooks.ts">OrderbookListResponse</a></code>
+- <code><a href="./src/resources/orderbooks.ts">OrderbookListInstrumentsResponse</a></code>
+
+Methods:
+
+- <code title="get /v1/orderbook">client.orderbooks.<a href="./src/resources/orderbooks.ts">list</a>({ ...params }) -> OrderbookListResponse</code>
+- <code title="get /v1/orderbook/instruments">client.orderbooks.<a href="./src/resources/orderbooks.ts">listInstruments</a>({ ...params }) -> OrderbookListInstrumentsResponse</code>
+
+# Trades
+
+Types:
+
+- <code><a href="./src/resources/trades.ts">TradeListResponse</a></code>
+
+Methods:
+
+- <code title="get /v1/trades/ticks">client.trades.<a href="./src/resources/trades.ts">list</a>({ ...params }) -> TradeListResponse</code>
+
+# Candles
+
+Types:
+
+- <code><a href="./src/resources/candles.ts">Candle</a></code>
+- <code><a href="./src/resources/candles.ts">CandlePeriod</a></code>
+- <code><a href="./src/resources/candles.ts">CandleListDaysResponse</a></code>
+- <code><a href="./src/resources/candles.ts">CandleListMinutesResponse</a></code>
+- <code><a href="./src/resources/candles.ts">CandleListMonthsResponse</a></code>
+- <code><a href="./src/resources/candles.ts">CandleListSecondsResponse</a></code>
+- <code><a href="./src/resources/candles.ts">CandleListWeeksResponse</a></code>
+- <code><a href="./src/resources/candles.ts">CandleListYearsResponse</a></code>
+
+Methods:
+
+- <code title="get /v1/candles/days">client.candles.<a href="./src/resources/candles.ts">listDays</a>({ ...params }) -> CandleListDaysResponse</code>
+- <code title="get /v1/candles/minutes/{unit}">client.candles.<a href="./src/resources/candles.ts">listMinutes</a>(unit, { ...params }) -> CandleListMinutesResponse</code>
+- <code title="get /v1/candles/months">client.candles.<a href="./src/resources/candles.ts">listMonths</a>({ ...params }) -> CandleListMonthsResponse</code>
+- <code title="get /v1/candles/seconds">client.candles.<a href="./src/resources/candles.ts">listSeconds</a>({ ...params }) -> CandleListSecondsResponse</code>
+- <code title="get /v1/candles/weeks">client.candles.<a href="./src/resources/candles.ts">listWeeks</a>({ ...params }) -> CandleListWeeksResponse</code>
+- <code title="get /v1/candles/years">client.candles.<a href="./src/resources/candles.ts">listYears</a>({ ...params }) -> CandleListYearsResponse</code>
+
+# WsPublic
+
+Types:
+
+- <code><a href="./src/resources/ws-public.ts">ConnectPublicClientEvent</a></code>
+- <code><a href="./src/resources/ws-public.ts">ConnectPublicServerEvent</a></code>
+
+# WsPrivate
+
+Types:
+
+- <code><a href="./src/resources/ws-private.ts">ConnectPrivateClientEvent</a></code>
+- <code><a href="./src/resources/ws-private.ts">ConnectPrivateServerEvent</a></code>
