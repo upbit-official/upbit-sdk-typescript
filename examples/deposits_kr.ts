@@ -104,7 +104,8 @@ async function retrieveDepositChance(client: Upbit, currency = 'BTC', netType = 
 
 async function listDeposits(client: Upbit): Promise<void> {
   _divider('5. 입금 내역 조회');
-  const deposits = await client.deposits.list({ limit: 5 });
+  const depositsPage = await client.deposits.list({ limit: 5 });
+  const deposits = depositsPage.getPaginatedItems();
   if (!deposits.length) {
     console.log('  입금 내역이 없습니다.');
     return;

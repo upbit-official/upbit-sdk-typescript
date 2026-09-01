@@ -1,4 +1,3 @@
-
 import { UpbitError } from '../../core/error';
 import { encodeUTF8 } from './bytes';
 

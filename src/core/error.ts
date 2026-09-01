@@ -1,4 +1,3 @@
-
 import { castToError } from '../internal/errors';
 
 export class UpbitError extends Error {}

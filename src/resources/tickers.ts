@@ -1,4 +1,3 @@
-
 import { APIResource } from '../core/resource';
 import { APIPromise } from '../core/api-promise';
 import { RequestOptions } from '../internal/request-options';
@@ -11,6 +10,9 @@ export class Tickers extends APIResource {
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-quote-tickers
    * - docs(global): https://global-docs.upbit.com/reference/list-quote-tickers
+   *
+   * Retrieves current price information of all pairs in the specified market(quote
+   * currency).
    */
   listByQuoteCurrencies(
     query: TickerListByQuoteCurrenciesParams,
@@ -26,6 +28,9 @@ export class Tickers extends APIResource {
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-tickers
    * - docs(global): https://global-docs.upbit.com/reference/list-tickers
+   *
+   * Retrieves the current price for the specified pair. Returns the ticker snapshot
+   * of the pair at the time of the request.
    */
   listByTradingPairs(
     query: TickerListByTradingPairsParams,

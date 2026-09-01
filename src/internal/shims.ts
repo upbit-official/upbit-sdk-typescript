@@ -1,4 +1,3 @@
-
 /**
  * This module provides internal shims and utility functions for environments where certain Node.js or global types may not be available.
  *

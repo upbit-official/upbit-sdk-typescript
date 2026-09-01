@@ -211,6 +211,18 @@ describe('jsonParseFloat', () => {
       expect(result.trade_timestamp).toBe(1711234567000);
     });
 
+    test('minute candle response keeps unit as number', () => {
+      const json =
+        '[{"market":"KRW-BTC","opening_price":111004000.00000000,"timestamp":1787875384851,"unit":15}]';
+      const result = jsonParseFloat(json) as any[];
+
+      expect(result[0].opening_price).toBe('111004000.00000000');
+      expect(result[0].timestamp).toBe(1787875384851);
+      expect(typeof result[0].timestamp).toBe('number');
+      expect(result[0].unit).toBe(15);
+      expect(typeof result[0].unit).toBe('number');
+    });
+
     test('orderbook response with nested timestamp', () => {
       const json =
         '{"orderbook_units":[{"ask_price":95000000.0,"bid_price":94999000.0}],"timestamp":1711234567890}';

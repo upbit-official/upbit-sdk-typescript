@@ -1,4 +1,3 @@
-
 export { APIKeys, type APIKeyListResponse } from './api-keys';
 export { Accounts, type AccountListResponse } from './accounts';
 export {
@@ -66,6 +65,29 @@ export {
   type OrderTestCreateParams,
   type OrdersPageNumberPage,
 } from './orders';
+export {
+  Pockets,
+  type Pocket,
+  type PocketAPIKey,
+  type PocketAPIKeyGroup,
+  type PocketAPIKeyPermission,
+  type PocketBalance,
+  type PocketTransfer,
+  type PocketTransferDirection,
+  type PocketTransferState,
+  type PocketType,
+  type PocketListResponse,
+  type PocketListAPIKeysResponse,
+  type PocketListTransfersResponse,
+  type PocketListUniversalTransfersResponse,
+  type PocketRetrieveBalanceResponse,
+  type PocketListAPIKeysParams,
+  type PocketListTransfersParams,
+  type PocketListUniversalTransfersParams,
+  type PocketRetrieveBalanceParams,
+  type PocketTransferParams,
+  type PocketUniversalTransferParams,
+} from './pockets';
 export {
   Tickers,
   type Ticker,

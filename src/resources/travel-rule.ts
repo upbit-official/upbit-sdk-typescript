@@ -1,4 +1,3 @@
-
 import { APIResource } from '../core/resource';
 import { APIPromise } from '../core/api-promise';
 import { RequestOptions } from '../internal/request-options';
@@ -11,6 +10,8 @@ export class TravelRule extends APIResource {
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-travelrule-vasps
    * - docs(global): https://global-docs.upbit.com/reference/list-travelrule-vasps
+   *
+   * Retrieves the list of exchanges supporting Travel Rule.
    *
    * @example
    * ```ts
@@ -29,6 +30,8 @@ export class TravelRule extends APIResource {
    * - docs(kr): https://docs.upbit.com/kr/reference/verify-travelrule-by-txid
    * - docs(global):
    *   https://global-docs.upbit.com/reference/verify-travelrule-by-txid
+   *
+   * Retrieves travel rule verification using the deposit TxID.
    *
    * @example
    * ```ts
@@ -56,6 +59,8 @@ export class TravelRule extends APIResource {
    * - docs(kr): https://docs.upbit.com/kr/reference/verify-travelrule-by-uuid
    * - docs(global):
    *   https://global-docs.upbit.com/reference/verify-travelrule-by-uuid
+   *
+   * Retrieves travel rule verification using the deposit UUID.
    *
    * @example
    * ```ts

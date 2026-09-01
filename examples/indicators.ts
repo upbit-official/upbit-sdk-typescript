@@ -51,8 +51,12 @@ async function topByTradeVolume(client: Upbit): Promise<void> {
     const acc = parseFloat(t.acc_trade_price_24h);
     console.log(
       `  ${t.market.padEnd(14)}` +
-        ` ${price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)}` +
-        ` ${acc.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(18)}` +
+        ` ${price
+          .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          .padStart(12)}` +
+        ` ${acc
+          .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          .padStart(18)}` +
         `  (${fmtShort(acc)})`,
     );
   }
@@ -62,11 +66,7 @@ async function topByTradeVolume(client: Upbit): Promise<void> {
 // 2. RSI (Relative Strength Index)
 // ---------------------------------------------------------------------------
 
-async function calculateRsi(
-  client: Upbit,
-  market: string = 'SGD-BTC',
-  period: number = 14,
-): Promise<void> {
+async function calculateRsi(client: Upbit, market: string = 'SGD-BTC', period: number = 14): Promise<void> {
   _divider(`2. RSI Calculation (${market}, ${period}-day)`);
 
   // Fetch daily candles (returned newest first -> reverse to ascending)
@@ -115,7 +115,11 @@ async function calculateRsi(
   const rsiStr = rsiVal.toFixed(4);
 
   // SG uses UTC only (candle_date_time_kst is None)
-  console.log(`  Data range: ${(candles[0]!.candle_date_time_utc ?? '').slice(0, 10)} ~ ${(candles[candles.length - 1]!.candle_date_time_utc ?? '').slice(0, 10)}`);
+  console.log(
+    `  Data range: ${(candles[0]!.candle_date_time_utc ?? '').slice(0, 10)} ~ ${(
+      candles[candles.length - 1]!.candle_date_time_utc ?? ''
+    ).slice(0, 10)}`,
+  );
   console.log(`  Candles used: ${candles.length}`);
   console.log();
   console.log(`  AU (Avg Gain):    ${auStr}`);

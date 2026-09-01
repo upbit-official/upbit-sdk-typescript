@@ -1,10 +1,10 @@
 // Auto-generated example — do not edit manually.
-// Recent Trades History (GET /v1/trades/ticks)
+// List Pair Trades (GET /v1/trades/ticks)
 //
-// Usage: npx tsx examples/trades/recent_trades_history.ts
+// Usage: npx tsx examples/trades/list_pair_trades.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
-async function recentTradesHistory(): Promise<void> {
+async function listPairTrades(): Promise<void> {
   const client = new Upbit();
   const result = await client.trades.list({
     market: 'KRW-BTC',
@@ -13,7 +13,7 @@ async function recentTradesHistory(): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  await recentTradesHistory();
+  await listPairTrades();
 }
 
 main().catch(console.error);

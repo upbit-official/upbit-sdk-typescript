@@ -1,4 +1,3 @@
-
 import type { RequestInit, RequestInfo, BodyInit } from './internal/builtin-types';
 import type { HTTPMethod, PromiseOrValue, MergedRequestInit, FinalizedRequestInit } from './internal/types';
 import { uuid4 } from './internal/utils/uuid';
@@ -90,6 +89,29 @@ import {
   SmpTypeEnum,
   TimeInForceEnum,
 } from './resources/orders';
+import {
+  Pocket,
+  PocketAPIKey,
+  PocketAPIKeyGroup,
+  PocketAPIKeyPermission,
+  PocketBalance,
+  PocketListAPIKeysParams,
+  PocketListAPIKeysResponse,
+  PocketListResponse,
+  PocketListTransfersParams,
+  PocketListTransfersResponse,
+  PocketListUniversalTransfersParams,
+  PocketListUniversalTransfersResponse,
+  PocketRetrieveBalanceParams,
+  PocketRetrieveBalanceResponse,
+  PocketTransfer,
+  PocketTransferDirection,
+  PocketTransferParams,
+  PocketTransferState,
+  PocketType,
+  PocketUniversalTransferParams,
+  Pockets,
+} from './resources/pockets';
 import {
   Ticker,
   TickerListByQuoteCurrenciesParams,
@@ -823,8 +845,9 @@ export class Upbit {
       {
         Accept: 'application/json',
         'User-Agent': this.getUserAgent(),
-        'X-Upbit-SDK-Lang': 'typescript',
-        'X-Upbit-SDK-Version': VERSION,
+        'X-Upbit-Client-Type': 'sdk',
+        'X-Upbit-Client-Name': 'upbit-typescript',
+        'X-Upbit-Client-Version': VERSION,
         'X-Upbit-Runtime': getRuntimeName(),
         'X-Upbit-Runtime-Version': getRuntimeVersion(),
       },
@@ -921,6 +944,7 @@ export class Upbit {
   travelRule: API.TravelRule = new API.TravelRule(this);
   walletStatus: API.WalletStatus = new API.WalletStatus(this);
   apiKeys: API.APIKeys = new API.APIKeys(this);
+  pockets: API.Pockets = new API.Pockets(this);
   orders: API.Orders = new API.Orders(this);
   withdraws: API.Withdraws = new API.Withdraws(this);
   deposits: API.Deposits = new API.Deposits(this);
@@ -937,6 +961,7 @@ Upbit.Accounts = Accounts;
 Upbit.TravelRule = TravelRule;
 Upbit.WalletStatus = WalletStatus;
 Upbit.APIKeys = APIKeys;
+Upbit.Pockets = Pockets;
 Upbit.Orders = Orders;
 Upbit.Withdraws = Withdraws;
 Upbit.Deposits = Deposits;
@@ -976,6 +1001,30 @@ export declare namespace Upbit {
   export { WalletStatus as WalletStatus, type WalletStatusListResponse as WalletStatusListResponse };
 
   export { APIKeys as APIKeys, type APIKeyListResponse as APIKeyListResponse };
+
+  export {
+    Pockets as Pockets,
+    type Pocket as Pocket,
+    type PocketAPIKey as PocketAPIKey,
+    type PocketAPIKeyGroup as PocketAPIKeyGroup,
+    type PocketAPIKeyPermission as PocketAPIKeyPermission,
+    type PocketBalance as PocketBalance,
+    type PocketTransfer as PocketTransfer,
+    type PocketTransferDirection as PocketTransferDirection,
+    type PocketTransferState as PocketTransferState,
+    type PocketType as PocketType,
+    type PocketListResponse as PocketListResponse,
+    type PocketListAPIKeysResponse as PocketListAPIKeysResponse,
+    type PocketListTransfersResponse as PocketListTransfersResponse,
+    type PocketListUniversalTransfersResponse as PocketListUniversalTransfersResponse,
+    type PocketRetrieveBalanceResponse as PocketRetrieveBalanceResponse,
+    type PocketListAPIKeysParams as PocketListAPIKeysParams,
+    type PocketListTransfersParams as PocketListTransfersParams,
+    type PocketListUniversalTransfersParams as PocketListUniversalTransfersParams,
+    type PocketRetrieveBalanceParams as PocketRetrieveBalanceParams,
+    type PocketTransferParams as PocketTransferParams,
+    type PocketUniversalTransferParams as PocketUniversalTransferParams,
+  };
 
   export {
     Orders as Orders,

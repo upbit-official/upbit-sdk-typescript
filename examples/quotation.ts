@@ -62,8 +62,16 @@ async function getTicker(client: Upbit): Promise<void> {
   const tickers = await client.tickers.listByTradingPairs({ markets: 'SGD-BTC' });
   const t = tickers[0]!;
   console.log(`  Market:        ${t.market}`);
-  console.log(`  Price:         ${parseFloat(t.trade_price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)} SGD`);
-  console.log(`  24h Volume:    ${parseFloat(t.acc_trade_price_24h).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)} SGD`);
+  console.log(
+    `  Price:         ${parseFloat(t.trade_price)
+      .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      .padStart(12)} SGD`,
+  );
+  console.log(
+    `  24h Volume:    ${parseFloat(t.acc_trade_price_24h)
+      .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      .padStart(12)} SGD`,
+  );
   const changeRate = parseFloat(t.signed_change_rate) * 100;
   console.log(`  Change Rate:   ${changeRate >= 0 ? '+' : ''}${changeRate.toFixed(2)}%`);
 
@@ -71,7 +79,11 @@ async function getTicker(client: Upbit): Promise<void> {
   console.log();
   const tickers2 = await client.tickers.listByTradingPairs({ markets: 'SGD-BTC,SGD-XRP' });
   for (const tk of tickers2) {
-    console.log(`  ${tk.market.padEnd(14)} Price: ${parseFloat(tk.trade_price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)} SGD`);
+    console.log(
+      `  ${tk.market.padEnd(14)} Price: ${parseFloat(tk.trade_price)
+        .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        .padStart(12)} SGD`,
+    );
   }
 
   // All tickers by quote currency
@@ -96,13 +108,19 @@ async function getCandles(client: Upbit): Promise<void> {
   if (!candles.length) {
     console.log('  No candle data available.');
   } else {
-    console.log(`  ${'Time (UTC)'.padEnd(22)} ${'Open'.padStart(12)} ${'Close'.padStart(12)} ${'Volume'.padStart(14)}`);
+    console.log(
+      `  ${'Time (UTC)'.padEnd(22)} ${'Open'.padStart(12)} ${'Close'.padStart(12)} ${'Volume'.padStart(14)}`,
+    );
     console.log(`  ${'-'.repeat(64)}`);
     for (const c of candles) {
       console.log(
         `  ${(c.candle_date_time_utc ?? '').padEnd(22)}` +
-          ` ${parseFloat(c.opening_price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)}` +
-          ` ${parseFloat(c.trade_price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)}` +
+          ` ${parseFloat(c.opening_price)
+            .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+            .padStart(12)}` +
+          ` ${parseFloat(c.trade_price)
+            .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+            .padStart(12)}` +
           ` ${parseFloat(c.candle_acc_trade_volume).toFixed(4).padStart(14)}`,
       );
     }
@@ -118,7 +136,11 @@ async function getCandles(client: Upbit): Promise<void> {
   console.log('  [to parameter — 1-min candle before 2025-01-01]');
   if (candlesTo.length) {
     const c = candlesTo[0]!;
-    console.log(`  ${c.candle_date_time_utc}  Close: ${parseFloat(c.trade_price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)}`);
+    console.log(
+      `  ${c.candle_date_time_utc}  Close: ${parseFloat(c.trade_price)
+        .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        .padStart(12)}`,
+    );
   } else {
     console.log('  No data for specified time range.');
   }
@@ -129,7 +151,11 @@ async function getCandles(client: Upbit): Promise<void> {
   console.log('  [Daily candles]');
   if (days.length) {
     for (const c of days) {
-      console.log(`  ${(c.candle_date_time_utc ?? '').slice(0, 10)}  Close: ${parseFloat(c.trade_price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)}`);
+      console.log(
+        `  ${(c.candle_date_time_utc ?? '').slice(0, 10)}  Close: ${parseFloat(c.trade_price)
+          .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          .padStart(12)}`,
+      );
     }
   } else {
     console.log('  No daily candle data available.');
@@ -141,7 +167,11 @@ async function getCandles(client: Upbit): Promise<void> {
   console.log('  [Weekly candles]');
   if (weeks.length) {
     for (const c of weeks) {
-      console.log(`  ${(c.candle_date_time_utc ?? '').slice(0, 10)}  Close: ${parseFloat(c.trade_price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)}`);
+      console.log(
+        `  ${(c.candle_date_time_utc ?? '').slice(0, 10)}  Close: ${parseFloat(c.trade_price)
+          .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          .padStart(12)}`,
+      );
     }
   } else {
     console.log('  No weekly candle data available.');
@@ -153,7 +183,11 @@ async function getCandles(client: Upbit): Promise<void> {
   console.log('  [Monthly candles]');
   if (months.length) {
     for (const c of months) {
-      console.log(`  ${(c.candle_date_time_utc ?? '').slice(0, 10)}  Close: ${parseFloat(c.trade_price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)}`);
+      console.log(
+        `  ${(c.candle_date_time_utc ?? '').slice(0, 10)}  Close: ${parseFloat(c.trade_price)
+          .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          .padStart(12)}`,
+      );
     }
   } else {
     console.log('  No monthly candle data available.');
@@ -174,14 +208,18 @@ async function getTrades(client: Upbit): Promise<void> {
     return;
   }
 
-  console.log(`  ${'Time (UTC)'.padEnd(20)} ${'Side'.padStart(4)} ${'Price'.padStart(12)} ${'Volume'.padStart(14)}`);
+  console.log(
+    `  ${'Time (UTC)'.padEnd(20)} ${'Side'.padStart(4)} ${'Price'.padStart(12)} ${'Volume'.padStart(14)}`,
+  );
   console.log(`  ${'-'.repeat(54)}`);
   for (const t of trades) {
     const side = t.ask_bid === 'BID' ? 'BUY' : 'SELL';
     console.log(
       `  ${t.trade_date_utc} ${(t.trade_time_utc ?? '').padEnd(9)}` +
         ` ${side.padStart(4)}` +
-        ` ${parseFloat(t.trade_price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)}` +
+        ` ${parseFloat(t.trade_price)
+          .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          .padStart(12)}` +
         ` ${parseFloat(t.trade_volume).toFixed(8).padStart(14)}`,
     );
   }
@@ -195,7 +233,13 @@ async function getTrades(client: Upbit): Promise<void> {
   } else {
     for (const t of tradesAgo) {
       const side = t.ask_bid === 'BID' ? 'BUY' : 'SELL';
-      console.log(`  ${t.trade_date_utc} ${(t.trade_time_utc ?? '').padEnd(9)} ${side.padStart(4)} ${parseFloat(t.trade_price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)}`);
+      console.log(
+        `  ${t.trade_date_utc} ${(t.trade_time_utc ?? '').padEnd(9)} ${side.padStart(4)} ${parseFloat(
+          t.trade_price,
+        )
+          .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          .padStart(12)}`,
+      );
     }
   }
 }
@@ -214,12 +258,20 @@ async function getOrderbook(client: Upbit): Promise<void> {
   console.log(`  Total Bid Size: ${parseFloat(ob.total_bid_size).toFixed(8)}`);
   console.log();
 
-  console.log(`  ${'Ask Price'.padStart(12)} ${'Ask Size'.padStart(14)}   ${'Bid Price'.padStart(12)} ${'Bid Size'.padStart(14)}`);
+  console.log(
+    `  ${'Ask Price'.padStart(12)} ${'Ask Size'.padStart(14)}   ${'Bid Price'.padStart(
+      12,
+    )} ${'Bid Size'.padStart(14)}`,
+  );
   console.log(`  ${'-'.repeat(58)}`);
   for (const u of ob.orderbook_units.slice(0, 5)) {
     console.log(
-      `  ${parseFloat(u.ask_price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)} ${parseFloat(u.ask_size).toFixed(8).padStart(14)}` +
-        `   ${parseFloat(u.bid_price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)} ${parseFloat(u.bid_size).toFixed(8).padStart(14)}`,
+      `  ${parseFloat(u.ask_price)
+        .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        .padStart(12)} ${parseFloat(u.ask_size).toFixed(8).padStart(14)}` +
+        `   ${parseFloat(u.bid_price)
+          .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          .padStart(12)} ${parseFloat(u.bid_size).toFixed(8).padStart(14)}`,
     );
   }
 }
@@ -235,7 +287,10 @@ async function subscribeWsTicker(client: Upbit): Promise<void> {
   let i = 0;
   for await (const event of client.wsStream.ticker(['SGD-BTC'])) {
     const e = event as ConnectPublicServerEvent.Ticker;
-    const price = parseFloat(e.trade_price!).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const price = parseFloat(e.trade_price!).toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
     const change = parseFloat(e.signed_change_rate!) * 100;
     console.log(
       `  [${i + 1}] ${e.code}` +
@@ -259,8 +314,16 @@ async function subscribeWsOrderbook(client: Upbit): Promise<void> {
     const units = e.orderbook_units ?? [];
     const best = units[0];
     console.log(`  Market:    ${e.code}`);
-    console.log(`  Best Ask:  ${parseFloat(best?.ask_price ?? '0').toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)}`);
-    console.log(`  Best Bid:  ${parseFloat(best?.bid_price ?? '0').toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)}`);
+    console.log(
+      `  Best Ask:  ${parseFloat(best?.ask_price ?? '0')
+        .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        .padStart(12)}`,
+    );
+    console.log(
+      `  Best Bid:  ${parseFloat(best?.bid_price ?? '0')
+        .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        .padStart(12)}`,
+    );
     received = true;
     if (received) break;
   }
@@ -276,13 +339,15 @@ async function subscribeWsCandle(client: Upbit): Promise<void> {
   let i = 0;
   for await (const event of client.wsStream.candle(['SGD-BTC'], { interval: '1s' })) {
     const e = event as ConnectPublicServerEvent.WsCandleResponse;
-    const open = parseFloat(e.opening_price!).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const close = parseFloat(e.trade_price!).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    console.log(
-      `  [${i + 1}] ${e.code}` +
-        `  Open: ${open.padStart(12)}` +
-        `  Close: ${close.padStart(12)}`,
-    );
+    const open = parseFloat(e.opening_price!).toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+    const close = parseFloat(e.trade_price!).toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+    console.log(`  [${i + 1}] ${e.code}` + `  Open: ${open.padStart(12)}` + `  Close: ${close.padStart(12)}`);
     if (++i >= 3) break;
   }
 }

@@ -79,7 +79,11 @@ async function setup(client: Upbit): Promise<void> {
   const totalNeeded = parseFloat(BUY_AMOUNT) * TOTAL_ROUNDS;
 
   if (DRY_RUN) {
-    console.log(`  Current:    ${current.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)} SGD`);
+    console.log(
+      `  Current:    ${current
+        .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        .padStart(12)} SGD`,
+    );
   } else {
     const fiat = MARKET.split('-')[0]!;
     let accounts;
@@ -95,21 +99,43 @@ async function setup(client: Upbit): Promise<void> {
 
     if (available < totalNeeded) {
       console.error(
-        `  [ERROR] ${fiat} balance (${available.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}) is less than ` +
-          `total needed (${totalNeeded.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}).`,
+        `  [ERROR] ${fiat} balance (${available.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        })}) is less than ` +
+          `total needed (${totalNeeded.toLocaleString('en-US', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })}).`,
       );
       process.exit(1);
     }
 
-    console.log(`  Current:    ${current.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)} SGD`);
-    console.log(`  ${fiat} Balance: ${available.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)} SGD`);
+    console.log(
+      `  Current:    ${current
+        .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        .padStart(12)} SGD`,
+    );
+    console.log(
+      `  ${fiat} Balance: ${available
+        .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        .padStart(12)} SGD`,
+    );
   }
 
   console.log(`  Market:     ${MARKET}`);
-  console.log(`  Per Round:  ${parseFloat(BUY_AMOUNT).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)} SGD`);
+  console.log(
+    `  Per Round:  ${parseFloat(BUY_AMOUNT)
+      .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      .padStart(12)} SGD`,
+  );
   console.log(`  Rounds:     ${TOTAL_ROUNDS}`);
   console.log(`  Interval:   ${INTERVAL}s`);
-  console.log(`  Total:      ${totalNeeded.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)} SGD`);
+  console.log(
+    `  Total:      ${totalNeeded
+      .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      .padStart(12)} SGD`,
+  );
   if (DRY_RUN) {
     console.log('\n  * Dry run mode: no orders will be placed.');
   }
@@ -128,8 +154,9 @@ async function executeDca(client: Upbit): Promise<BuyResult[]> {
       const current = await _currentPrice(client);
       const estVolume = parseFloat(BUY_AMOUNT) / current;
       console.log(
-        `  [${r}/${TOTAL_ROUNDS}] Price: ${current.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)} SGD` +
-          `  (est. volume: ${estVolume.toFixed(8)})`,
+        `  [${r}/${TOTAL_ROUNDS}] Price: ${current
+          .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          .padStart(12)} SGD` + `  (est. volume: ${estVolume.toFixed(8)})`,
       );
       if (r < TOTAL_ROUNDS) {
         await sleep(INTERVAL);
@@ -198,9 +225,17 @@ async function _executeSingleBuy(client: Upbit, r: number): Promise<BuyResult> {
       if (t.volume) volume += parseFloat(t.volume);
     }
     const avgPrice = volume > 0 ? spent / volume : 0;
-    console.log(`  Spent:  ${spent.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)} SGD`);
+    console.log(
+      `  Spent:  ${spent
+        .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        .padStart(12)} SGD`,
+    );
     console.log(`  Volume: ${volume.toFixed(8)}`);
-    console.log(`  Price:  ${avgPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)} SGD`);
+    console.log(
+      `  Price:  ${avgPrice
+        .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        .padStart(12)} SGD`,
+    );
     return { round: r, spent, volume, success: true };
   }
 
@@ -229,9 +264,17 @@ function showSummary(results: BuyResult[]): void {
     const avgPrice = totalVolume > 0 ? totalSpent / totalVolume : 0;
 
     console.log(`  Successes:  ${successes.length}/${results.length}`);
-    console.log(`  Total Spent:  ${totalSpent.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)} SGD`);
+    console.log(
+      `  Total Spent:  ${totalSpent
+        .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        .padStart(12)} SGD`,
+    );
     console.log(`  Total Volume: ${totalVolume.toFixed(8)}`);
-    console.log(`  Avg Price:    ${avgPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)} SGD`);
+    console.log(
+      `  Avg Price:    ${avgPrice
+        .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        .padStart(12)} SGD`,
+    );
   } else {
     console.log('  No successful buys.');
   }

@@ -1,12 +1,11 @@
+# Upbit SDK for TypeScript
+
 English | [한국어](./README_KR.md)
 
-# Upbit TypeScript API Library
+[![NPM version](<https://img.shields.io/npm/v/@upbit-official/upbit-sdk.svg?label=npm%20(stable)>)](https://npmjs.org/package/@upbit-official/upbit-sdk)
 
-[![NPM version](<https://img.shields.io/npm/v/@upbit-official/upbit-sdk.svg?label=npm%20(stable)>)](https://npmjs.org/package/@upbit-official/upbit-sdk) ![npm bundle size](https://img.shields.io/bundlephobia/minzip/@upbit-official/upbit-sdk)
-
-This library provides convenient access to the Upbit REST API from server-side TypeScript or JavaScript.
-
-The REST API documentation can be found on [docs.upbit.com](https://docs.upbit.com). The full API of this library can be found in [api.md](api.md).
+The Upbit SDK for TypeScript is designed to make it easy to use the Upbit REST API and real-time WebSocket data in server-side TypeScript or JavaScript environments.
+It includes type definitions for all request parameters and response fields. For the complete SDK API reference, see [api.md](api.md).
 
 ## Installation
 
@@ -16,7 +15,7 @@ npm install @upbit-official/upbit-sdk
 
 ## Usage
 
-The full API of this library can be found in [api.md](api.md).
+The full API of this SDK can be found in [api.md](api.md).
 
 <!-- prettier-ignore -->
 ```js
@@ -33,7 +32,7 @@ const accounts = await client.accounts.list();
 
 ### Request & Response types
 
-This library includes TypeScript definitions for all request params and response fields. You may import and use them like so:
+This SDK includes TypeScript definitions for all request params and response fields. You may import and use them like so:
 
 <!-- prettier-ignore -->
 ```ts
@@ -52,7 +51,7 @@ Documentation for each method, request param, and response field are available i
 
 ## Handling errors
 
-When the library is unable to connect to the API,
+When the SDK is unable to connect to the API,
 or if the API returns a non-success status code (i.e., 4xx or 5xx response),
 a subclass of `APIError` will be thrown:
 
@@ -215,7 +214,7 @@ may still be visible.
 
 #### Custom logger
 
-By default, this library logs to `globalThis.console`. You can also provide a custom logger.
+By default, this SDK logs to `globalThis.console`. You can also provide a custom logger.
 Most logging libraries are supported, including [pino](https://www.npmjs.com/package/pino), [winston](https://www.npmjs.com/package/winston), [bunyan](https://www.npmjs.com/package/bunyan), [consola](https://www.npmjs.com/package/consola), [signale](https://www.npmjs.com/package/signale), and [@std/log](https://jsr.io/@std/log).
 When providing a custom logger, the `logLevel` option still controls which messages are emitted, messages
 below the configured level will not be sent to your logger.
@@ -234,8 +233,8 @@ const client = new Upbit({
 
 ### Making custom/undocumented requests
 
-This library is typed for convenient access to the documented API. If you need to access undocumented
-endpoints, params, or response properties, the library can still be used.
+This SDK is typed for convenient access to the documented API. If you need to access undocumented
+endpoints, params, or response properties, the SDK can still be used.
 
 #### Undocumented endpoints
 
@@ -252,7 +251,7 @@ await client.post('/some/path', {
 #### Undocumented request params
 
 To make requests using undocumented parameters, you may use `// @ts-expect-error` on the undocumented
-parameter. This library doesn't validate at runtime that the request matches the type, so any extra values you
+parameter. This SDK doesn't validate at runtime that the request matches the type, so any extra values you
 send will be sent as-is.
 
 ```ts
@@ -277,7 +276,7 @@ validate or strip extra properties from the response from the API.
 
 ### Customizing the fetch client
 
-By default, this library expects a global `fetch` function is defined.
+By default, this SDK expects a global `fetch` function is defined.
 
 If you want to use a different `fetch` function, you can either polyfill the global:
 
@@ -359,7 +358,7 @@ const client = new Upbit({
 This package generally follows [SemVer](https://semver.org/spec/v2.0.0.html) conventions, though certain backwards-incompatible changes may be released as minor versions:
 
 1. Changes that only affect static types, without breaking runtime behavior.
-2. Changes to library internals which are technically public but not intended or documented for external use.
+2. Changes to SDK internals which are technically public but not intended or documented for external use.
 3. Changes that we do not expect to impact the vast majority of users in practice.
 
 We take backwards-compatibility seriously and work hard to ensure you can rely on a smooth upgrade experience.
@@ -381,7 +380,7 @@ The following runtimes are supported:
 
 Note that React Native is not supported at this time.
 
-## Contributing
+## Contribution
 
 The Upbit SDK is in its initial release phase, and public contributions (Issues/PRs) are currently closed.
 For bug reports and feedback, please email open-api@upbit.com.

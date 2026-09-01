@@ -1,4 +1,3 @@
-
 import { APIResource } from '../core/resource';
 import { APIPromise } from '../core/api-promise';
 import { RequestOptions } from '../internal/request-options';
@@ -11,6 +10,8 @@ export class WalletStatus extends APIResource {
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/get-service-status
    * - docs(global): https://global-docs.upbit.com/reference/get-service-status
+   *
+   * Retrieves deposit and withdrawal service status for all currencies.
    */
   list(options?: RequestOptions): APIPromise<WalletStatusListResponse> {
     return this._client.get('/v1/status/wallet', options);

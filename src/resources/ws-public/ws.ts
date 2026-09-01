@@ -1,4 +1,3 @@
-
 import * as WS from 'ws';
 import { WsPublicEmitter, WsPublicStreamMessage, WebSocketError, buildURL } from './internal-base';
 import { InternalEventEmitter } from '../../core/EventEmitter';

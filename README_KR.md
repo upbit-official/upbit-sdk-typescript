@@ -1,12 +1,11 @@
+# Upbit SDK for TypeScript
+
 [English](./README.md) | 한국어
 
-# Upbit TypeScript API 라이브러리
+[![NPM version](<https://img.shields.io/npm/v/@upbit-official/upbit-sdk.svg?label=npm%20(stable)>)](https://npmjs.org/package/@upbit-official/upbit-sdk)
 
-[![NPM version](<https://img.shields.io/npm/v/@upbit-official/upbit-sdk.svg?label=npm%20(stable)>)](https://npmjs.org/package/@upbit-official/upbit-sdk) ![npm bundle size](https://img.shields.io/bundlephobia/minzip/@upbit-official/upbit-sdk)
-
-이 라이브러리는 서버 사이드 TypeScript 또는 JavaScript 환경에서 Upbit REST API를 편리하게 사용할 수 있도록 설계되었습니다.
-
-REST API 문서는 [docs.upbit.com](https://docs.upbit.com)에서 확인할 수 있습니다. 라이브러리의 전체 API 레퍼런스는 [api.md](api.md)에서 확인하세요.
+Upbit SDK for TypeScript는 서버 사이드 TypeScript 또는 JavaScript 환경에서 Upbit REST API 및 WebSocket 실시간 데이터를 편리하게 사용할 수 있도록 설계되었습니다.
+모든 요청 파라미터와 응답 필드에 대한 타입 정의를 포함하며, SDK의 전체 API 레퍼런스는 [api.md](api.md)에서 확인할 수 있습니다.
 
 ## 설치
 
@@ -16,7 +15,7 @@ npm install @upbit-official/upbit-sdk
 
 ## 사용법
 
-라이브러리의 전체 API는 [api.md](api.md)에서 확인하세요.
+SDK의 전체 API는 [api.md](api.md)에서 확인하세요.
 
 <!-- prettier-ignore -->
 
@@ -34,7 +33,7 @@ const accounts = await client.accounts.list();
 
 ### 요청 및 응답 타입
 
-이 라이브러리는 모든 요청 파라미터와 응답 필드에 대한 TypeScript 타입 정의를 포함합니다.
+이 SDK는 모든 요청 파라미터와 응답 필드에 대한 TypeScript 타입 정의를 포함합니다.
 
 <!-- prettier-ignore -->
 
@@ -54,7 +53,7 @@ const accounts: Upbit.AccountListResponse = await client.accounts.list();
 
 ## 오류 처리
 
-라이브러리가 API에 연결할 수 없거나, API가 성공이 아닌 상태 코드(4xx 또는 5xx)를 반환하면 `APIError`의 서브클래스가 발생합니다.
+SDK가 API에 연결할 수 없거나, API가 성공이 아닌 상태 코드(4xx 또는 5xx)를 반환하면 `APIError`의 서브클래스가 발생합니다.
 
 <!-- prettier-ignore -->
 
@@ -211,7 +210,7 @@ const client = new Upbit({
 
 #### 커스텀 로거
 
-기본적으로 이 라이브러리는 `globalThis.console`에 로그를 출력합니다. 필요하다면 커스텀 로거를 사용할 수도 있습니다. [pino](https://www.npmjs.com/package/pino), [winston](https://www.npmjs.com/package/winston), [bunyan](https://www.npmjs.com/package/bunyan), [consola](https://www.npmjs.com/package/consola), [signale](https://www.npmjs.com/package/signale), [@std/log](https://jsr.io/@std/log) 등 대부분의 로깅 라이브러리를 지원합니다.
+기본적으로 이 SDK는 `globalThis.console`에 로그를 출력합니다. 필요하다면 커스텀 로거를 사용할 수도 있습니다. [pino](https://www.npmjs.com/package/pino), [winston](https://www.npmjs.com/package/winston), [bunyan](https://www.npmjs.com/package/bunyan), [consola](https://www.npmjs.com/package/consola), [signale](https://www.npmjs.com/package/signale), [@std/log](https://jsr.io/@std/log) 등 대부분의 로깅 라이브러리를 지원합니다.
 
 커스텀 로거를 사용하더라도 `logLevel` 옵션은 어떤 메시지를 출력할지 계속 제어합니다.
 
@@ -229,7 +228,7 @@ const client = new Upbit({
 
 ### 커스텀 요청 / 문서화되지 않은 항목 사용
 
-이 라이브러리는 문서화된 API를 편리하게 사용할 수 있도록 타입이 정의되어 있습니다. 문서화되지 않은 엔드포인트, 파라미터, 응답 속성이 필요한 경우에도 라이브러리를 사용할 수 있습니다.
+이 SDK는 문서화된 API를 편리하게 사용할 수 있도록 타입이 정의되어 있습니다. 문서화되지 않은 엔드포인트, 파라미터, 응답 속성이 필요한 경우에도 SDK를 사용할 수 있습니다.
 
 #### 문서화되지 않은 엔드포인트
 
@@ -264,7 +263,7 @@ client.accounts.list({
 
 ### fetch 클라이언트 커스터마이징
 
-기본적으로 이 라이브러리는 전역 `fetch` 함수가 정의되어 있다고 가정합니다.
+기본적으로 이 SDK는 전역 `fetch` 함수가 정의되어 있다고 가정합니다.
 
 다른 `fetch` 함수를 사용하려면 전역에 폴리필하거나,
 
@@ -345,7 +344,7 @@ const client = new Upbit({
 이 패키지는 일반적으로 [SemVer](https://semver.org/spec/v2.0.0.html) 규약을 따르지만, 일부 하위 호환성에 영향을 주는 변경이 마이너 버전에 포함될 수 있습니다.
 
 1. 런타임 동작에는 영향을 주지 않고 정적 타입만 변경하는 경우
-2. 기술적으로는 공개되어 있지만 외부 사용을 의도하지 않았거나 문서화되지 않은 라이브러리 내부 변경
+2. 기술적으로는 공개되어 있지만 외부 사용을 의도하지 않았거나 문서화되지 않은 SDK 내부 변경
 3. 대부분의 사용자에게 실질적인 영향이 없을 것으로 판단되는 변경
 
 하위 호환성을 중요하게 생각하며, 원활한 업그레이드 경험을 제공하기 위해 노력하고 있습니다.

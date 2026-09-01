@@ -14,6 +14,7 @@ const NUMBER_FIELDS: Set<string> = new Set([
   'block_elapsed_minutes',
   'fee_level',
   'security_level',
+  'unit',
 ]);
 
 /**

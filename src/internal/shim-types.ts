@@ -1,4 +1,3 @@
-
 /**
  * Shims for types that we can't always rely on being available globally.
  *

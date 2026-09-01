@@ -75,7 +75,8 @@ async function checkWithdrawalChance(client: Upbit, currency = 'BTC', netType = 
 
 async function listWithdrawals(client: Upbit): Promise<void> {
   _divider('4. 출금 내역 조회');
-  const withdrawals = await client.withdraws.list({ limit: 5 });
+  const withdrawalsPage = await client.withdraws.list({ limit: 5 });
+  const withdrawals = withdrawalsPage.getPaginatedItems();
   if (!withdrawals.length) {
     console.log('  출금 내역이 없습니다.');
     return;

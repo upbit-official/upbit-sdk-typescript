@@ -41,6 +41,35 @@ Methods:
 
 - <code title="get /v1/api_keys">client.apiKeys.<a href="./src/resources/api-keys.ts">list</a>() -> APIKeyListResponse</code>
 
+# Pockets
+
+Types:
+
+- <code><a href="./src/resources/pockets.ts">Pocket</a></code>
+- <code><a href="./src/resources/pockets.ts">PocketAPIKey</a></code>
+- <code><a href="./src/resources/pockets.ts">PocketAPIKeyGroup</a></code>
+- <code><a href="./src/resources/pockets.ts">PocketAPIKeyPermission</a></code>
+- <code><a href="./src/resources/pockets.ts">PocketBalance</a></code>
+- <code><a href="./src/resources/pockets.ts">PocketTransfer</a></code>
+- <code><a href="./src/resources/pockets.ts">PocketTransferDirection</a></code>
+- <code><a href="./src/resources/pockets.ts">PocketTransferState</a></code>
+- <code><a href="./src/resources/pockets.ts">PocketType</a></code>
+- <code><a href="./src/resources/pockets.ts">PocketListResponse</a></code>
+- <code><a href="./src/resources/pockets.ts">PocketListAPIKeysResponse</a></code>
+- <code><a href="./src/resources/pockets.ts">PocketListTransfersResponse</a></code>
+- <code><a href="./src/resources/pockets.ts">PocketListUniversalTransfersResponse</a></code>
+- <code><a href="./src/resources/pockets.ts">PocketRetrieveBalanceResponse</a></code>
+
+Methods:
+
+- <code title="get /v1/pockets">client.pockets.<a href="./src/resources/pockets.ts">list</a>() -> PocketListResponse</code>
+- <code title="get /v1/pockets/api_keys">client.pockets.<a href="./src/resources/pockets.ts">listAPIKeys</a>({ ...params }) -> PocketListAPIKeysResponse</code>
+- <code title="get /v1/pockets/transfers">client.pockets.<a href="./src/resources/pockets.ts">listTransfers</a>({ ...params }) -> PocketListTransfersResponse</code>
+- <code title="get /v1/pockets/universal_transfers">client.pockets.<a href="./src/resources/pockets.ts">listUniversalTransfers</a>({ ...params }) -> PocketListUniversalTransfersResponse</code>
+- <code title="get /v1/pockets/assets">client.pockets.<a href="./src/resources/pockets.ts">retrieveBalance</a>({ ...params }) -> PocketRetrieveBalanceResponse</code>
+- <code title="post /v1/pockets/transfers">client.pockets.<a href="./src/resources/pockets.ts">transfer</a>({ ...params }) -> PocketTransfer</code>
+- <code title="post /v1/pockets/universal_transfers">client.pockets.<a href="./src/resources/pockets.ts">universalTransfer</a>({ ...params }) -> PocketTransfer</code>
+
 # Orders
 
 Types:
@@ -163,6 +192,7 @@ Types:
 - <code><a href="./src/resources/candles.ts">CandlePeriod</a></code>
 - <code><a href="./src/resources/candles.ts">CandleListDaysResponse</a></code>
 - <code><a href="./src/resources/candles.ts">CandleListMinutesResponse</a></code>
+- <code><a href="./src/resources/candles.ts">CandleListMinutesResponse.CandleListMinutesResponseItem</a></code>
 - <code><a href="./src/resources/candles.ts">CandleListMonthsResponse</a></code>
 - <code><a href="./src/resources/candles.ts">CandleListSecondsResponse</a></code>
 - <code><a href="./src/resources/candles.ts">CandleListWeeksResponse</a></code>

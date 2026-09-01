@@ -1,4 +1,3 @@
-
 import { UpbitError } from './error';
 import { FinalRequestOptions } from '../internal/request-options';
 import { defaultParseResponse } from '../internal/parse';

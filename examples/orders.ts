@@ -94,12 +94,22 @@ async function limitBidAndCancel(client: Upbit): Promise<void> {
   // Get best bid price
   const orderbooks = await client.orderbooks.list({ markets: MARKET });
   const bestBid = parseFloat(orderbooks[0]!.orderbook_units[0]!.bid_price);
-  console.log(`  Best Bid:      ${bestBid.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} SGD`);
+  console.log(
+    `  Best Bid:      ${bestBid.toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    })} SGD`,
+  );
 
   // Place order at 3% below best bid to avoid execution
   const targetPrice = _roundPrice(bestBid * 0.97, tickSize);
   const volume = '0.0001';
-  console.log(`  Order Price:   ${parseFloat(targetPrice).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} SGD (3% discount)`);
+  console.log(
+    `  Order Price:   ${parseFloat(targetPrice).toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    })} SGD (3% discount)`,
+  );
   console.log(`  Order Volume:  ${volume}`);
 
   if (DRY_RUN) {
@@ -155,7 +165,12 @@ async function checkMarketSell(client: Upbit): Promise<void> {
     const avgBuy = parseFloat(target.avg_buy_price);
     console.log(`  Asset:     ${coin}`);
     console.log(`  Balance:   ${balance.toFixed(8)}`);
-    console.log(`  Avg Price: ${avgBuy.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} SGD`);
+    console.log(
+      `  Avg Price: ${avgBuy.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })} SGD`,
+    );
   }
 
   const chance = await client.orders.retrieveChance({ market: MARKET });
@@ -179,7 +194,11 @@ async function listClosedOrders(client: Upbit): Promise<void> {
     return;
   }
 
-  console.log(`  ${'UUID'.padStart(10)} ${'Side'.padStart(4)} ${'Type'.padStart(8)} ${'State'.padStart(6)} ${'Executed'.padStart(14)}`);
+  console.log(
+    `  ${'UUID'.padStart(10)} ${'Side'.padStart(4)} ${'Type'.padStart(8)} ${'State'.padStart(
+      6,
+    )} ${'Executed'.padStart(14)}`,
+  );
   console.log(`  ${'-'.repeat(50)}`);
   for (const o of closed) {
     const side = o.side === 'bid' ? 'BUY' : 'SELL';

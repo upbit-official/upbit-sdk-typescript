@@ -1,10 +1,10 @@
 // Auto-generated example — do not edit manually.
-// Test Order Creation (POST /v1/orders/test)
+// Test Order (POST /v1/orders/test)
 //
-// Usage: npx tsx examples/orders/test_order.ts
+// Usage: npx tsx examples/orders/order_test.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
-async function testOrder(): Promise<void> {
+async function orderTest(): Promise<void> {
   const client = new Upbit({
     accessKey: process.env['UPBIT_ACCESS_KEY'],
     secretKey: process.env['UPBIT_SECRET_KEY'],
@@ -20,7 +20,7 @@ async function testOrder(): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  await testOrder();
+  await orderTest();
 }
 
 main().catch(console.error);

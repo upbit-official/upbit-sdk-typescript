@@ -1,4 +1,3 @@
-
 import { APIResource } from '../core/resource';
 import * as CandlesAPI from './candles';
 import { APIPromise } from '../core/api-promise';
@@ -13,6 +12,8 @@ export class Candles extends APIResource {
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-candles-days
    * - docs(global): https://global-docs.upbit.com/reference/list-candles-days
+   *
+   * Retrieves the list of candles per day.
    *
    * @example
    * ```ts
@@ -32,6 +33,8 @@ export class Candles extends APIResource {
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-candles-minutes
    * - docs(global): https://global-docs.upbit.com/reference/list-candles-minutes
+   *
+   * Retrieves the list of candles per minute.
    *
    * @example
    * ```ts
@@ -56,6 +59,8 @@ export class Candles extends APIResource {
    * - docs(kr): https://docs.upbit.com/kr/reference/list-candles-months
    * - docs(global): https://global-docs.upbit.com/reference/list-candles-months
    *
+   * Retrieves the list of candles per month.
+   *
    * @example
    * ```ts
    * const candlePeriods = await client.candles.listMonths({
@@ -74,6 +79,8 @@ export class Candles extends APIResource {
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-candles-seconds
    * - docs(global): https://global-docs.upbit.com/reference/list-candles-seconds
+   *
+   * Retrieves the list of candles per second.
    *
    * @example
    * ```ts
@@ -97,6 +104,8 @@ export class Candles extends APIResource {
    * - docs(kr): https://docs.upbit.com/kr/reference/list-candles-weeks
    * - docs(global): https://global-docs.upbit.com/reference/list-candles-weeks
    *
+   * Retrieves the list of candles per week.
+   *
    * @example
    * ```ts
    * const candlePeriods = await client.candles.listWeeks({
@@ -115,6 +124,8 @@ export class Candles extends APIResource {
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-candles-years
    * - docs(global): https://global-docs.upbit.com/reference/list-candles-years
+   *
+   * Retrieves the list of candles per year.
    *
    * @example
    * ```ts
@@ -224,7 +235,16 @@ export namespace CandleListDaysResponse {
   }
 }
 
-export type CandleListMinutesResponse = Array<Candle>;
+export type CandleListMinutesResponse = Array<CandleListMinutesResponse.CandleListMinutesResponseItem>;
+
+export namespace CandleListMinutesResponse {
+  export interface CandleListMinutesResponseItem extends CandlesAPI.Candle {
+    /**
+     * Candle unit in minutes.
+     */
+    unit: 1 | 3 | 5 | 10 | 15 | 30 | 60 | 240;
+  }
+}
 
 export type CandleListMonthsResponse = Array<CandlePeriod>;
 

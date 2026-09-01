@@ -71,7 +71,11 @@ async function setup(client: Upbit): Promise<{ tpPrice: number; slPrice: number 
 
   if (DRY_RUN) {
     basePrice = current;
-    console.log(`  Baseline:   ${basePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)} SGD (current)`);
+    console.log(
+      `  Baseline:   ${basePrice
+        .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        .padStart(12)} SGD (current)`,
+    );
   } else {
     const coin = MARKET.split('-')[1]!;
     let accounts;
@@ -98,8 +102,16 @@ async function setup(client: Upbit): Promise<{ tpPrice: number; slPrice: number 
 
     basePrice = parseFloat(target.avg_buy_price);
     console.log(`  Balance:    ${coin} ${balance.toFixed(8)}`);
-    console.log(`  Baseline:   ${basePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)} SGD (avg buy price)`);
-    console.log(`  Current:    ${current.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)} SGD`);
+    console.log(
+      `  Baseline:   ${basePrice
+        .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        .padStart(12)} SGD (avg buy price)`,
+    );
+    console.log(
+      `  Current:    ${current
+        .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        .padStart(12)} SGD`,
+    );
   }
 
   const tpPrice = basePrice * (1 + TP_PERCENT / 100);
@@ -107,8 +119,16 @@ async function setup(client: Upbit): Promise<{ tpPrice: number; slPrice: number 
 
   console.log(`  Market:     ${MARKET}`);
   console.log(`  Volume:     ${SELL_VOLUME}`);
-  console.log(`  TP Price:   ${tpPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)} SGD (+${TP_PERCENT}%)`);
-  console.log(`  SL Price:   ${slPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)} SGD (-${SL_PERCENT}%)`);
+  console.log(
+    `  TP Price:   ${tpPrice
+      .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      .padStart(12)} SGD (+${TP_PERCENT}%)`,
+  );
+  console.log(
+    `  SL Price:   ${slPrice
+      .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      .padStart(12)} SGD (-${SL_PERCENT}%)`,
+  );
   console.log(`  Polling:    ${POLL_INTERVAL}s x ${MAX_POLLS} max`);
   if (DRY_RUN) {
     console.log('\n  * Dry run mode: no orders will be placed.');
@@ -131,7 +151,9 @@ async function monitorPrice(
   for (let poll = 1; poll <= MAX_POLLS; poll++) {
     const current = await _currentPrice(client);
 
-    const priceStr = current.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12);
+    const priceStr = current
+      .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      .padStart(12);
     process.stdout.write(`  [${String(poll).padStart(3)}/${MAX_POLLS}] Price: ${priceStr} SGD`);
 
     if (current >= tpPrice) {
@@ -194,7 +216,11 @@ async function executeSell(client: Upbit, trigger: 'tp' | 'sl'): Promise<void> {
     for (const t of info.trades) {
       if (t.funds) total += parseFloat(t.funds);
     }
-    console.log(`  Executed Amount: ${total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).padStart(12)} SGD`);
+    console.log(
+      `  Executed Amount: ${total
+        .toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        .padStart(12)} SGD`,
+    );
   }
 }
 

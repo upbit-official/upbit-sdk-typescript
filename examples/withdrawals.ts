@@ -62,7 +62,11 @@ async function listWithdrawalAddresses(client: Upbit): Promise<void> {
   console.log(`  ${'-'.repeat(60)}`);
   for (const addr of addresses.slice(0, 10)) {
     const exchange = addr.exchange_name || '-';
-    console.log(`  ${addr.currency.padEnd(8)} ${addr.net_type.padEnd(8)} ${exchange.padEnd(12)} ${addr.withdraw_address}`);
+    console.log(
+      `  ${addr.currency.padEnd(8)} ${addr.net_type.padEnd(8)} ${exchange.padEnd(12)} ${
+        addr.withdraw_address
+      }`,
+    );
   }
 }
 
@@ -82,7 +86,11 @@ async function checkWalletStatus(client: Upbit): Promise<void> {
   console.log(`\n  ${'Currency'.padEnd(8)} ${'Network'.padEnd(10)} ${'Wallet'.padEnd(12)} Block`);
   console.log(`  ${'-'.repeat(48)}`);
   for (const w of filtered) {
-    console.log(`  ${w.currency.padEnd(8)} ${w.net_type.padEnd(10)} ${w.wallet_state.padEnd(12)} ${w.block_state ?? ''}`);
+    console.log(
+      `  ${w.currency.padEnd(8)} ${w.net_type.padEnd(10)} ${w.wallet_state.padEnd(12)} ${
+        w.block_state ?? ''
+      }`,
+    );
   }
 }
 
@@ -101,7 +109,9 @@ async function checkWithdrawalChance(
   console.log(`  Balance:       ${chance.account.balance}`);
   console.log(`  Withdraw Fee:  ${chance.currency.withdraw_fee}`);
   console.log(`  Min Amount:    ${chance.withdraw_limit.minimum}`);
-  console.log(`  Daily Remain:  ${chance.withdraw_limit.remaining_daily_fiat} ${chance.withdraw_limit.fiat_currency}`);
+  console.log(
+    `  Daily Remain:  ${chance.withdraw_limit.remaining_daily_fiat} ${chance.withdraw_limit.fiat_currency}`,
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -111,7 +121,8 @@ async function checkWithdrawalChance(
 async function listWithdrawals(client: Upbit): Promise<void> {
   _divider('4. Withdrawal History');
 
-  const withdrawals = await client.withdraws.list({ limit: 5 });
+  const withdrawalsPage = await client.withdraws.list({ limit: 5 });
+  const withdrawals = withdrawalsPage.getPaginatedItems();
   if (!withdrawals.length) {
     console.log('  No withdrawals found.');
     return;
@@ -120,7 +131,11 @@ async function listWithdrawals(client: Upbit): Promise<void> {
   console.log(`  ${'UUID'.padStart(10)} ${'Coin'.padEnd(6)} ${'Amount'.padStart(14)} ${'State'.padEnd(12)}`);
   console.log(`  ${'-'.repeat(50)}`);
   for (const w of withdrawals) {
-    console.log(`  ${(w.uuid.slice(0, 8) + '...').padStart(10)} ${w.currency.padEnd(6)} ${w.amount.padStart(14)} ${w.state.padEnd(12)}`);
+    console.log(
+      `  ${(w.uuid.slice(0, 8) + '...').padStart(10)} ${w.currency.padEnd(6)} ${w.amount.padStart(
+        14,
+      )} ${w.state.padEnd(12)}`,
+    );
   }
 }
 

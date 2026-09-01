@@ -166,7 +166,8 @@ async function retrieveDepositChance(
 async function listDeposits(client: Upbit): Promise<void> {
   _divider('5. Deposit History');
 
-  const deposits = await client.deposits.list({ limit: 5 });
+  const depositsPage = await client.deposits.list({ limit: 5 });
+  const deposits = depositsPage.getPaginatedItems();
   if (!deposits.length) {
     console.log('  No deposits found.');
     return;
@@ -175,7 +176,11 @@ async function listDeposits(client: Upbit): Promise<void> {
   console.log(`  ${'UUID'.padStart(10)} ${'Coin'.padEnd(6)} ${'Amount'.padStart(14)} ${'State'.padEnd(24)}`);
   console.log(`  ${'-'.repeat(60)}`);
   for (const d of deposits) {
-    console.log(`  ${(d.uuid.slice(0, 8) + '...').padStart(10)} ${d.currency.padEnd(6)} ${d.amount.padStart(14)} ${d.state.padEnd(24)}`);
+    console.log(
+      `  ${(d.uuid.slice(0, 8) + '...').padStart(10)} ${d.currency.padEnd(6)} ${d.amount.padStart(
+        14,
+      )} ${d.state.padEnd(24)}`,
+    );
   }
 }
 

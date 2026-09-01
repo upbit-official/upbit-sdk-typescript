@@ -1,4 +1,3 @@
-
 import { stringifyQuery } from '@upbit-official/upbit-sdk/internal/utils/query';
 
 describe(stringifyQuery, () => {

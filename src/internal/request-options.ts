@@ -1,4 +1,3 @@
-
 import { NullableHeaders } from './headers';
 
 import type { BodyInit } from './builtin-types';

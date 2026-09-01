@@ -1,4 +1,3 @@
-
 import { UpbitError } from '../../core/error';
 
 // https://url.spec.whatwg.org/#url-scheme-string

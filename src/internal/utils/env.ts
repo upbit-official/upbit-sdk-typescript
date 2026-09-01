@@ -1,4 +1,3 @@
-
 /**
  * Read an environment variable.
  *

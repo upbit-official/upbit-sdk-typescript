@@ -1,4 +1,3 @@
-
 import * as WsPrivateAPI from './ws-private';
 import { Upbit } from '../../client';
 import { EventEmitter } from '../../core/EventEmitter';

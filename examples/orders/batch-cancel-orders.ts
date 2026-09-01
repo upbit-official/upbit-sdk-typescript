@@ -12,7 +12,7 @@ async function batchCancelOrders(): Promise<void> {
   const result = await client.orders.cancelOpen({
     quote_currencies: 'KRW,BTC',
     cancel_side: 'all',
-    excluded_pairs: 'KRW-ETH,ETH-XRP',
+    excluded_pairs: 'KRW-ETH,BTC-XRP',
   });
   console.log(result);
 }

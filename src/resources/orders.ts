@@ -1,4 +1,3 @@
-
 import { APIResource } from '../core/resource';
 import { APIPromise } from '../core/api-promise';
 import { PageNumberPage, type PageNumberPageParams, PagePromise } from '../core/pagination';
@@ -89,6 +88,8 @@ export class Orders extends APIResource {
    * - docs(kr): https://docs.upbit.com/kr/reference/cancel-and-new-order
    * - docs(global): https://global-docs.upbit.com/reference/cancel-and-new-order
    *
+   * Cancel existing order and create new order in a single request.
+   *
    * @example
    * ```ts
    * const order = await client.orders.cancelAndNew({
@@ -133,6 +134,8 @@ export class Orders extends APIResource {
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/batch-cancel-orders
    * - docs(global): https://global-docs.upbit.com/reference/batch-cancel-orders
+   *
+   * Batch cancel up to 300 orders that satisfy the specified conditions.
    *
    * @example
    * ```ts
@@ -180,6 +183,8 @@ export class Orders extends APIResource {
    * - docs(kr): https://docs.upbit.com/kr/reference/list-closed-orders
    * - docs(global): https://global-docs.upbit.com/reference/list-closed-orders
    *
+   * Retrieves the list of closed orders.
+   *
    * @example
    * ```ts
    * const orders = await client.orders.listClosed();
@@ -199,6 +204,8 @@ export class Orders extends APIResource {
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-open-orders
    * - docs(global): https://global-docs.upbit.com/reference/list-open-orders
+   *
+   * Retrieves the list of open orders that are currently pending execution.
    *
    * @example
    * ```ts
@@ -224,6 +231,8 @@ export class Orders extends APIResource {
    * - docs(global):
    *   https://global-docs.upbit.com/reference/available-order-information
    *
+   * Retrieves the order availability information for the specified pair.
+   *
    * @example
    * ```ts
    * const response = await client.orders.retrieveChance({
@@ -243,8 +252,8 @@ export class Orders extends APIResource {
    *
    * POST /v1/orders/test
    *
-   * - docs(kr): https://docs.upbit.com/kr/reference/test-order
-   * - docs(global): https://global-docs.upbit.com/reference/test-order
+   * - docs(kr): https://docs.upbit.com/kr/reference/order-test
+   * - docs(global): https://global-docs.upbit.com/reference/order-test
    *
    * Order parameter rules by `ord_type`:
    *

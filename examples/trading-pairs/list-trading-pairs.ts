@@ -4,7 +4,7 @@
 // Usage: npx tsx examples/trading_pairs/list_trading_pairs.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
-async function listTradingPairsDeafult(): Promise<void> {
+async function listTradingPairs(): Promise<void> {
   const client = new Upbit();
   const result = await client.tradingPairs.list({
     is_details: false,
@@ -13,7 +13,7 @@ async function listTradingPairsDeafult(): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  await listTradingPairsDeafult();
+  await listTradingPairs();
 }
 
 main().catch(console.error);

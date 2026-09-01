@@ -1,4 +1,3 @@
-
 import { hasOwn } from './values';
 import { type Upbit } from '../../client';
 import { RequestOptions } from '../request-options';

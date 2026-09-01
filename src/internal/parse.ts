@@ -1,4 +1,3 @@
-
 import type { FinalRequestOptions } from './request-options';
 import { type Upbit } from '../client';
 import { formatRequestDetails, loggerFor } from './utils/log';

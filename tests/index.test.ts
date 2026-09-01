@@ -1,4 +1,3 @@
-
 import { APIPromise } from '@upbit-official/upbit-sdk/core/api-promise';
 
 import util from 'node:util';
@@ -28,6 +27,17 @@ describe('instantiate client', () => {
     test('they are used in the request', async () => {
       const { req } = await client.buildRequest({ path: '/foo', method: 'post' });
       expect(req.headers.get('x-my-default-header')).toEqual('2');
+    });
+
+    test('sets Upbit client identity headers', async () => {
+      const { req } = await client.buildRequest({ path: '/foo', method: 'post' });
+      expect(req.headers.get('x-upbit-client-type')).toEqual('sdk');
+      expect(req.headers.get('x-upbit-client-name')).toEqual('upbit-typescript');
+      expect(req.headers.get('x-upbit-client-version')).toBeTruthy();
+      expect(req.headers.get('x-upbit-runtime')).toBeTruthy();
+      expect(req.headers.get('x-upbit-runtime-version')).toBeTruthy();
+      expect(req.headers.get('x-upbit-sdk-lang')).toBeNull();
+      expect(req.headers.get('x-upbit-sdk-version')).toBeNull();
     });
 
     test('can ignore `undefined` and leave the default', async () => {

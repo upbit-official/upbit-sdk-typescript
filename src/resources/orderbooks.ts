@@ -1,4 +1,3 @@
-
 import { APIResource } from '../core/resource';
 import { APIPromise } from '../core/api-promise';
 import { RequestOptions } from '../internal/request-options';
@@ -11,6 +10,8 @@ export class Orderbooks extends APIResource {
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-orderbooks
    * - docs(global): https://global-docs.upbit.com/reference/list-orderbooks
+   *
+   * Retrieves the real-time orderbook data for the specified markets.
    */
   list(query: OrderbookListParams, options?: RequestOptions): APIPromise<OrderbookListResponse> {
     return this._client.get('/v1/orderbook', { query, ...options, __security: {} });
@@ -24,6 +25,8 @@ export class Orderbooks extends APIResource {
    * - docs(kr): https://docs.upbit.com/kr/reference/list-orderbook-instruments
    * - docs(global):
    *   https://global-docs.upbit.com/reference/list-orderbook-instruments
+   *
+   * Retrieves the tick size (order price unit) for the specified trading pairs.
    */
   listInstruments(
     query: OrderbookListInstrumentsParams,

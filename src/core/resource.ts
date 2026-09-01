@@ -1,4 +1,3 @@
-
 import type { Upbit } from '../client';
 
 export abstract class APIResource {

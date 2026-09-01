@@ -1,4 +1,3 @@
-
 import { APIResource } from '../core/resource';
 import { APIPromise } from '../core/api-promise';
 import { RequestOptions } from '../internal/request-options';
@@ -10,7 +9,9 @@ export class APIKeys extends APIResource {
    * GET /v1/api_keys
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-api-keys
-   * - docs(global): https://global-docs.upbit.com/reference/list-api-keys
+   * - Supported only in Korea.
+   *
+   * 계정의 모든 API Key 목록과 각 Key의 만료일자를 조회합니다.
    */
   list(options?: RequestOptions): APIPromise<APIKeyListResponse> {
     return this._client.get('/v1/api_keys', options);

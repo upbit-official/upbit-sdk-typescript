@@ -1,4 +1,3 @@
-
 import { APIResource } from '../../core/resource';
 
 export class WsPublic extends APIResource {}

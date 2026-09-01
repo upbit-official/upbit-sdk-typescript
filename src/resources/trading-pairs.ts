@@ -1,4 +1,3 @@
-
 import { APIResource } from '../core/resource';
 import { APIPromise } from '../core/api-promise';
 import { RequestOptions } from '../internal/request-options';
@@ -11,6 +10,8 @@ export class TradingPairs extends APIResource {
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-trading-pairs
    * - docs(global): https://global-docs.upbit.com/reference/list-trading-pairs
+   *
+   * Retrieves the list of all trading pairs supported by Upbit.
    */
   list(
     query: TradingPairListParams | null | undefined = {},

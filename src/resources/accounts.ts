@@ -1,4 +1,3 @@
-
 import { APIResource } from '../core/resource';
 import { APIPromise } from '../core/api-promise';
 import { RequestOptions } from '../internal/request-options';
@@ -11,6 +10,8 @@ export class Accounts extends APIResource {
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/get-balance
    * - docs(global): https://global-docs.upbit.com/reference/get-balance
+   *
+   * Retrieves the list of assets and balances owned by the account.
    */
   list(options?: RequestOptions): APIPromise<AccountListResponse> {
     return this._client.get('/v1/accounts', options);

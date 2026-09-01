@@ -181,7 +181,7 @@ async function wsConnectPublic(): Promise<void> {
     ticker: ['KRW-BTC', 'KRW-ETH'],
     trade: ['KRW-BTC', 'KRW-ETH'],
     orderbook: ['KRW-BTC', 'KRW-ETH'],
-    candle: {'codes': ['KRW-BTC'], 'interval': '1s'},
+    candle: { codes: ['KRW-BTC'], interval: '1s' },
   });
   let i = 0;
   for await (const event of stream) {

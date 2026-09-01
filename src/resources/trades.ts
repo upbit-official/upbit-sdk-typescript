@@ -1,16 +1,17 @@
-
 import { APIResource } from '../core/resource';
 import { APIPromise } from '../core/api-promise';
 import { RequestOptions } from '../internal/request-options';
 
 export class Trades extends APIResource {
   /**
-   * Recent Trades History
+   * List Pair Trades
    *
    * GET /v1/trades/ticks
    *
-   * - docs(kr): https://docs.upbit.com/kr/reference/recent-trades-history
-   * - docs(global): https://global-docs.upbit.com/reference/recent-trades-history
+   * - docs(kr): https://docs.upbit.com/kr/reference/list-pair-trades
+   * - docs(global): https://global-docs.upbit.com/reference/list-pair-trades
+   *
+   * Retrieves recent trades for the specified pair.
    */
   list(query: TradeListParams, options?: RequestOptions): APIPromise<TradeListResponse> {
     return this._client.get('/v1/trades/ticks', { query, ...options, __security: {} });

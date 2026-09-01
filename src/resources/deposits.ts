@@ -1,4 +1,3 @@
-
 import { APIResource } from '../core/resource';
 import { APIPromise } from '../core/api-promise';
 import { PagePromise, UuidCursorIDPage, type UuidCursorIDPageParams } from '../core/pagination';
@@ -12,6 +11,9 @@ export class Deposits extends APIResource {
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/get-deposit
    * - docs(global): https://global-docs.upbit.com/reference/get-deposit
+   *
+   * Retrieves the latest deposit history. To query specific deposit information, you
+   * can specify the deposit’s UUID, transaction ID (TXID), or currency code.
    *
    * @example
    * ```ts
@@ -32,6 +34,8 @@ export class Deposits extends APIResource {
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-deposits
    * - docs(global): https://global-docs.upbit.com/reference/list-deposits
+   *
+   * Retrieves the latest deposit list.
    *
    * @example
    * ```ts
@@ -56,6 +60,9 @@ export class Deposits extends APIResource {
    * - docs(kr): https://docs.upbit.com/kr/reference/create-deposit-address
    * - docs(global): https://global-docs.upbit.com/reference/create-deposit-address
    *
+   * Requests the creation of a deposit address for depositing assets from a personal
+   * wallet or another exchange into Upbit.
+   *
    * @example
    * ```ts
    * const response = await client.deposits.createCoinAddress({
@@ -77,7 +84,9 @@ export class Deposits extends APIResource {
    * POST /v1/deposits/krw
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/deposit-krw
-   * - docs(global): https://global-docs.upbit.com/reference/deposit-krw
+   * - Supported only in Korea.
+   *
+   * 입출금 계좌로부터 원화를 지정한 금액만큼 입금합니다.
    *
    * @example
    * ```ts
@@ -99,6 +108,9 @@ export class Deposits extends APIResource {
    * - docs(kr): https://docs.upbit.com/kr/reference/list-deposit-addresses
    * - docs(global): https://global-docs.upbit.com/reference/list-deposit-addresses
    *
+   * Retrieves deposit address information for the specified currency. Return all
+   * successfully generated deposit addresses.
+   *
    * @example
    * ```ts
    * const depositAddresses =
@@ -117,6 +129,8 @@ export class Deposits extends APIResource {
    * - docs(kr): https://docs.upbit.com/kr/reference/available-deposit-information
    * - docs(global):
    *   https://global-docs.upbit.com/reference/available-deposit-information
+   *
+   * Deposits availability information for the specified currency is retrieved.
    *
    * @example
    * ```ts
@@ -140,6 +154,8 @@ export class Deposits extends APIResource {
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/get-deposit-address
    * - docs(global): https://global-docs.upbit.com/reference/get-deposit-address
+   *
+   * Retrieves deposit address information for the specified currency.
    *
    * @example
    * ```ts

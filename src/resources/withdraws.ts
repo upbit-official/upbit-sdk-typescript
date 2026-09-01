@@ -1,4 +1,3 @@
-
 import { APIResource } from '../core/resource';
 import { APIPromise } from '../core/api-promise';
 import { PagePromise, UuidCursorIDPage, type UuidCursorIDPageParams } from '../core/pagination';
@@ -12,6 +11,9 @@ export class Withdraws extends APIResource {
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/get-withdrawal
    * - docs(global): https://global-docs.upbit.com/reference/get-withdrawal
+   *
+   * Retrieves the latest single withdrawal information. To query a specific
+   * withdrawal, you can specify the withdrawal’s UUID or transaction ID (TXID).
    *
    * @example
    * ```ts
@@ -32,6 +34,8 @@ export class Withdraws extends APIResource {
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-withdrawals
    * - docs(global): https://global-docs.upbit.com/reference/list-withdrawals
+   *
+   * Retrieves latest withdrawal list.
    *
    * @example
    * ```ts
@@ -56,6 +60,9 @@ export class Withdraws extends APIResource {
    * - docs(kr): https://docs.upbit.com/kr/reference/cancel-withdrawal
    * - docs(global): https://global-docs.upbit.com/reference/cancel-withdrawal
    *
+   * Cancel a completed digital asset withdrawal request by specifying the withdrawal
+   * UUID.
+   *
    * @example
    * ```ts
    * const withdraw = await client.withdraws.cancelWithdrawal({
@@ -74,7 +81,9 @@ export class Withdraws extends APIResource {
    * POST /v1/withdraws/krw
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/withdraw-krw
-   * - docs(global): https://global-docs.upbit.com/reference/withdraw-krw
+   * - Supported only in Korea.
+   *
+   * 원화(KRW) 출금을 요청합니다.
    *
    * @example
    * ```ts
@@ -97,6 +106,8 @@ export class Withdraws extends APIResource {
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/withdraw
    * - docs(global): https://global-docs.upbit.com/reference/withdraw
+   *
+   * Requests a withdrawal of digital asset.
    *
    * @example
    * ```ts
@@ -121,6 +132,8 @@ export class Withdraws extends APIResource {
    * - docs(global):
    *   https://global-docs.upbit.com/reference/list-withdrawal-addresses
    *
+   * Retrieves the list of withdrawal whitelist addresses registered to the account.
+   *
    * @example
    * ```ts
    * const response = await client.withdraws.listCoinAddresses();
@@ -138,6 +151,9 @@ export class Withdraws extends APIResource {
    * - docs(kr): https://docs.upbit.com/kr/reference/available-withdrawal-information
    * - docs(global):
    *   https://global-docs.upbit.com/reference/available-withdrawal-information
+   *
+   * Retrieves withdrawal availability information for the specified currency,
+   * including its withdrawal policy and user balance.
    *
    * @example
    * ```ts
