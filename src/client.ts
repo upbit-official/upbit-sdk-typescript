@@ -145,6 +145,34 @@ import {
   WithdrawsUuidCursorIDPage,
 } from './resources/withdraws';
 import {
+  BollingerBandsIndicator,
+  BollingerBandsIndicatorSignal,
+  ConnectInfoClientEvent,
+  ConnectInfoServerEvent,
+  Indicator,
+  IndicatorSignal,
+  IndicatorTimeframe,
+  IndicatorType,
+  MaCrossoverIndicator,
+  MaCrossoverIndicatorSignal,
+  MacdIndicator,
+  MacdIndicatorSignal,
+  MovingAverageIndicator,
+  MovingAverageIndicatorSignal,
+  RsiIndicator,
+  RsiIndicatorSignal,
+  RsiOverboughtIndicatorSignal,
+  RsiOverboughtIndicatorSignalRequest,
+  RsiOversoldIndicatorSignal,
+  RsiOversoldIndicatorSignalRequest,
+  VolumeIndicator,
+  VolumeIndicatorSignal,
+  WsInfo,
+} from './resources/ws-info/ws-info';
+import {
+  Announcement,
+  AnnouncementCategory,
+  AnnouncementEventType,
   ConnectPrivateClientEvent,
   ConnectPrivateServerEvent,
   WsPrivate,
@@ -152,6 +180,9 @@ import {
 import {
   ConnectPublicClientEvent,
   ConnectPublicServerEvent,
+  ListSubscriptionsResponse,
+  ListSubscriptionsServerResponse,
+  SimpleListSubscriptionsResponse,
   WsPublic,
 } from './resources/ws-public/ws-public';
 import { type Fetch } from './internal/builtin-types';
@@ -400,6 +431,32 @@ export class Upbit {
       : null);
     const token = createJwtToken(this.accessKey, this.secretKey, queryParams);
     return buildHeaders([{ Authorization: `Bearer ${token}` }]);
+  }
+
+  /** @internal Builds the final headers for a WebSocket handshake. */
+  _buildWebSocketHandshakeHeaders(
+    authHeaders?: HeadersLike,
+    connectionHeaders?: HeadersLike,
+  ): Record<string, string> {
+    return Object.fromEntries(
+      buildHeaders([
+        { 'User-Agent': this.getUserAgent() },
+        this.upbitClientHeaders(),
+        authHeaders,
+        this._options.defaultHeaders,
+        connectionHeaders,
+      ]).values.entries(),
+    );
+  }
+
+  private upbitClientHeaders(): HeadersLike {
+    return {
+      'X-Upbit-Client-Type': 'sdk',
+      'X-Upbit-Client-Name': 'upbit-typescript',
+      'X-Upbit-Client-Version': VERSION,
+      'X-Upbit-Runtime': getRuntimeName(),
+      'X-Upbit-Runtime-Version': getRuntimeVersion(),
+    };
   }
 
   protected stringifyQuery(query: object | Record<string, unknown>): string {
@@ -845,12 +902,8 @@ export class Upbit {
       {
         Accept: 'application/json',
         'User-Agent': this.getUserAgent(),
-        'X-Upbit-Client-Type': 'sdk',
-        'X-Upbit-Client-Name': 'upbit-typescript',
-        'X-Upbit-Client-Version': VERSION,
-        'X-Upbit-Runtime': getRuntimeName(),
-        'X-Upbit-Runtime-Version': getRuntimeVersion(),
       },
+      this.upbitClientHeaders(),
       await this.authHeaders(options, options.__security ?? { bearerAuth: true }),
       this._options.defaultHeaders,
       bodyHeaders,
@@ -955,6 +1008,7 @@ export class Upbit {
   candles: API.Candles = new API.Candles(this);
   wsPublic: API.WsPublic = new API.WsPublic(this);
   wsPrivate: API.WsPrivate = new API.WsPrivate(this);
+  wsInfo: API.WsInfo = new API.WsInfo(this);
 }
 
 Upbit.Accounts = Accounts;
@@ -972,6 +1026,7 @@ Upbit.Trades = Trades;
 Upbit.Candles = Candles;
 Upbit.WsPublic = WsPublic;
 Upbit.WsPrivate = WsPrivate;
+Upbit.WsInfo = WsInfo;
 
 export declare namespace Upbit {
   export type RequestOptions = Opts.RequestOptions;
@@ -1135,12 +1190,44 @@ export declare namespace Upbit {
     WsPublic as WsPublic,
     type ConnectPublicClientEvent as ConnectPublicClientEvent,
     type ConnectPublicServerEvent as ConnectPublicServerEvent,
+    type ListSubscriptionsResponse as ListSubscriptionsResponse,
+    type ListSubscriptionsServerResponse as ListSubscriptionsServerResponse,
+    type SimpleListSubscriptionsResponse as SimpleListSubscriptionsResponse,
   };
 
   export {
     WsPrivate as WsPrivate,
+    type Announcement as Announcement,
+    type AnnouncementCategory as AnnouncementCategory,
+    type AnnouncementEventType as AnnouncementEventType,
     type ConnectPrivateClientEvent as ConnectPrivateClientEvent,
     type ConnectPrivateServerEvent as ConnectPrivateServerEvent,
+  };
+
+  export {
+    WsInfo as WsInfo,
+    type BollingerBandsIndicator as BollingerBandsIndicator,
+    type BollingerBandsIndicatorSignal as BollingerBandsIndicatorSignal,
+    type Indicator as Indicator,
+    type IndicatorSignal as IndicatorSignal,
+    type IndicatorTimeframe as IndicatorTimeframe,
+    type IndicatorType as IndicatorType,
+    type MaCrossoverIndicator as MaCrossoverIndicator,
+    type MaCrossoverIndicatorSignal as MaCrossoverIndicatorSignal,
+    type MacdIndicator as MacdIndicator,
+    type MacdIndicatorSignal as MacdIndicatorSignal,
+    type MovingAverageIndicator as MovingAverageIndicator,
+    type MovingAverageIndicatorSignal as MovingAverageIndicatorSignal,
+    type RsiIndicator as RsiIndicator,
+    type RsiIndicatorSignal as RsiIndicatorSignal,
+    type RsiOverboughtIndicatorSignal as RsiOverboughtIndicatorSignal,
+    type RsiOverboughtIndicatorSignalRequest as RsiOverboughtIndicatorSignalRequest,
+    type RsiOversoldIndicatorSignal as RsiOversoldIndicatorSignal,
+    type RsiOversoldIndicatorSignalRequest as RsiOversoldIndicatorSignalRequest,
+    type VolumeIndicator as VolumeIndicator,
+    type VolumeIndicatorSignal as VolumeIndicatorSignal,
+    type ConnectInfoClientEvent as ConnectInfoClientEvent,
+    type ConnectInfoServerEvent as ConnectInfoServerEvent,
   };
 }
 

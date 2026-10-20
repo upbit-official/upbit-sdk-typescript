@@ -31,6 +31,7 @@ export type ReconnectingOverrides<Parameters = Record<string, unknown>> =
       abort: true;
     };
 
+export type RawWebSocketData = string | ArrayBufferLike | ArrayBufferView | ArrayBufferView[];
 // RFC 6455 §7.4.1
 export function isRecoverableClose(code: number): boolean {
   switch (code) {

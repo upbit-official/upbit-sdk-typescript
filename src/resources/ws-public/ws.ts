@@ -3,9 +3,9 @@ import { WsPublicEmitter, WsPublicStreamMessage, WebSocketError, buildURL } from
 import { InternalEventEmitter } from '../../core/EventEmitter';
 import { sleep } from '../../internal/utils/sleep';
 import { isRecoverableClose, type ReconnectingEvent, type ReconnectingOverrides } from '../../internal/ws';
-import * as WsPublicAPI from './ws-public';
-import { Upbit } from '../../client';
-import { jsonParseFloat } from '../../lib/jsonParseFloat';
+import type * as WsPublicAPI from './ws-public';
+import type { Upbit } from '../../client';
+import { isRecord, parseWebSocketValue } from '../../internal/ws-parser';
 
 export interface WsPublicWSReconnectOptions {
   /**
@@ -68,7 +68,7 @@ export class WsPublicWS extends WsPublicEmitter {
   ) {
     super();
     this._client = client;
-    this._parameters = undefined;
+    this._parameters = parameters;
     const { reconnect, ...wsOptions } = options ?? {};
     this._wsOptions = wsOptions;
     this._reconnectOptions = reconnect ?? null;
@@ -146,7 +146,7 @@ export class WsPublicWS extends WsPublicEmitter {
       push({ type: 'message', message: event });
     };
 
-    // All errors (API + socket) funnel through _onError → 'error' event
+    // Connection and transport errors funnel through _onError → 'error' event
     const onEmitterError = (err: WebSocketError) => {
       push({ type: 'error', error: err });
     };
@@ -271,27 +271,20 @@ export class WsPublicWS extends WsPublicEmitter {
 
     const socket = new WS.WebSocket(this.url, {
       ...this._wsOptions,
-      headers: {
-        ...this._authHeaders(),
-        ...this._wsOptions?.headers,
-      },
+      headers: this._client._buildWebSocketHandshakeHeaders(this._authHeaders(), this._wsOptions?.headers),
     });
 
     socket.on('message', (wsEvent) => {
-      const event = (() => {
-        try {
-          return jsonParseFloat(wsEvent.toString()) as WsPublicAPI.ConnectPublicServerEvent;
-        } catch (err) {
-          this._onError(null, 'could not parse websocket event', err);
-          return null;
-        }
-      })();
-
-      if (event) {
-        this._emit('event', event);
-
-        // @ts-ignore TS isn't smart enough to get the relationship right here
-        this._emit(event.type, event);
+      let event: unknown;
+      try {
+        event = parseWebSocketValue(wsEvent.toString());
+      } catch (error) {
+        this._onError(null, 'could not parse WebSocket message', new SyntaxError('Invalid WebSocket JSON'));
+        return;
+      }
+      this._emit('event', event as WsPublicAPI.ConnectPublicServerEvent);
+      if (isRecord(event) && typeof event['type'] === 'string') {
+        this._emit(event['type'] as any, event as any);
       }
     });
 

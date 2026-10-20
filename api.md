@@ -213,10 +213,43 @@ Types:
 
 - <code><a href="./src/resources/ws-public.ts">ConnectPublicClientEvent</a></code>
 - <code><a href="./src/resources/ws-public.ts">ConnectPublicServerEvent</a></code>
+- <code><a href="./src/resources/ws-public.ts">ListSubscriptionsResponse</a></code>
+- <code><a href="./src/resources/ws-public.ts">ListSubscriptionsServerResponse</a></code>
+- <code><a href="./src/resources/ws-public.ts">SimpleListSubscriptionsResponse</a></code>
 
 # WsPrivate
 
 Types:
 
+- <code><a href="./src/resources/ws-private.ts">Announcement</a></code>
+- <code><a href="./src/resources/ws-private.ts">AnnouncementCategory</a></code>
+- <code><a href="./src/resources/ws-private.ts">AnnouncementEventType</a></code>
 - <code><a href="./src/resources/ws-private.ts">ConnectPrivateClientEvent</a></code>
 - <code><a href="./src/resources/ws-private.ts">ConnectPrivateServerEvent</a></code>
+
+# WsInfo
+
+Types:
+
+- <code><a href="./src/resources/ws-info.ts">BollingerBandsIndicator</a></code>
+- <code><a href="./src/resources/ws-info.ts">BollingerBandsIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info.ts">Indicator</a></code>
+- <code><a href="./src/resources/ws-info.ts">IndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info.ts">IndicatorTimeframe</a></code>
+- <code><a href="./src/resources/ws-info.ts">IndicatorType</a></code>
+- <code><a href="./src/resources/ws-info.ts">MaCrossoverIndicator</a></code>
+- <code><a href="./src/resources/ws-info.ts">MaCrossoverIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info.ts">MacdIndicator</a></code>
+- <code><a href="./src/resources/ws-info.ts">MacdIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info.ts">MovingAverageIndicator</a></code>
+- <code><a href="./src/resources/ws-info.ts">MovingAverageIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info.ts">RsiIndicator</a></code>
+- <code><a href="./src/resources/ws-info.ts">RsiIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info.ts">RsiOverboughtIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info.ts">RsiOverboughtIndicatorSignalRequest</a></code>
+- <code><a href="./src/resources/ws-info.ts">RsiOversoldIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info.ts">RsiOversoldIndicatorSignalRequest</a></code>
+- <code><a href="./src/resources/ws-info.ts">VolumeIndicator</a></code>
+- <code><a href="./src/resources/ws-info.ts">VolumeIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info.ts">ConnectInfoClientEvent</a></code>
+- <code><a href="./src/resources/ws-info.ts">ConnectInfoServerEvent</a></code>

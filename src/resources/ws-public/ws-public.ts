@@ -3,8 +3,458 @@ import { APIResource } from '../../core/resource';
 export class WsPublic extends APIResource {}
 
 /**
- * WebSocket public client event — subscription request sent to server
+ * Subscription query response in DEFAULT or JSON_LIST format.
  */
+export interface ListSubscriptionsResponse {
+  method: 'LIST_SUBSCRIPTIONS';
+
+  /** Current subscriptions. Additional fields depend on the subscription type. */
+  result: Array<ListSubscriptionsResponse.Result>;
+
+  /** Ticket returned by the server. */
+  ticket: string;
+}
+
+export namespace ListSubscriptionsResponse {
+  export interface Result {
+    /** Subscribed stream type. */
+    type: string;
+
+    [key: string]: unknown;
+  }
+}
+
+/**
+ * Subscription query response in the requested WebSocket format.
+ */
+export type ListSubscriptionsServerResponse = ListSubscriptionsResponse | SimpleListSubscriptionsResponse;
+
+export interface SimpleCandle {
+  /**
+   * Data type (candle.{interval}). Examples: candle.1s, candle.1m, candle.240m
+   */
+  ty:
+    | 'candle.1s'
+    | 'candle.1m'
+    | 'candle.3m'
+    | 'candle.5m'
+    | 'candle.10m'
+    | 'candle.15m'
+    | 'candle.30m'
+    | 'candle.60m'
+    | 'candle.240m';
+
+  /**
+   * Accumulated trade value
+   */
+  catp?: string;
+
+  /**
+   * Accumulated trade volume
+   */
+  catv?: string;
+
+  /**
+   * Market code
+   */
+  cd?: string;
+
+  /**
+   * Candle base time (KST, yyyy-MM-dd'T'HH:mm:ss)
+   */
+  cdttmk?: string;
+
+  /**
+   * Candle base time (UTC, yyyy-MM-dd'T'HH:mm:ss)
+   */
+  cdttmu?: string;
+
+  /**
+   * High price
+   */
+  hp?: string;
+
+  /**
+   * Low price
+   */
+  lp?: string;
+
+  /**
+   * Opening price
+   */
+  op?: string;
+
+  /**
+   * Stream type (snapshot or realtime)
+   */
+  st?: 'SNAPSHOT' | 'REALTIME';
+
+  /**
+   * Timestamp (ms)
+   */
+  tms?: number;
+
+  /**
+   * Closing price (current price)
+   */
+  tp?: string;
+}
+
+/**
+ * Subscription query response in SIMPLE or SIMPLE_LIST format.
+ */
+export interface SimpleListSubscriptionsResponse {
+  mthd: 'LIST_SUBSCRIPTIONS';
+
+  /** Current subscriptions with abbreviated keys. */
+  rslt: Array<SimpleListSubscriptionsResponse.Result>;
+
+  /** Ticket returned by the server. */
+  tckt: string;
+}
+
+export namespace SimpleListSubscriptionsResponse {
+  export interface Result {
+    /** Subscribed stream type. */
+    ty: string;
+
+    [key: string]: unknown;
+  }
+}
+
+export interface SimpleOrderbook {
+  /**
+   * Data type
+   */
+  ty: 'orderbook';
+
+  /**
+   * Market code
+   */
+  cd?: string;
+
+  /**
+   * Orderbook grouping unit. 0 means default unit. KRW markets only.
+   */
+  lv?: string;
+
+  /**
+   * List of orderbook units (default 30; adjustable via .count in codes)
+   */
+  obu?: Array<SimpleOrderbook.Obu>;
+
+  /**
+   * Stream type (snapshot or realtime)
+   */
+  st?: 'SNAPSHOT' | 'REALTIME';
+
+  /**
+   * Total ask quantity in orderbook
+   */
+  tas?: string;
+
+  /**
+   * Total bid quantity in orderbook
+   */
+  tbs?: string;
+
+  /**
+   * Timestamp (ms)
+   */
+  tms?: number;
+}
+
+export namespace SimpleOrderbook {
+  /**
+   * Orderbook unit entry
+   */
+  export interface Obu {
+    /**
+     * Ask price
+     */
+    ap?: string;
+
+    /**
+     * Ask quantity
+     */
+    as?: string;
+
+    /**
+     * Bid price
+     */
+    bp?: string;
+
+    /**
+     * Bid quantity
+     */
+    bs?: string;
+  }
+}
+
+export type SimplePublicServerEvent = SimpleTicker | SimpleTrade | SimpleOrderbook | SimpleCandle;
+
+export interface SimpleTicker {
+  /**
+   * Data type
+   */
+  ty: 'ticker';
+
+  /**
+   * Accumulated ask volume
+   */
+  aav?: string;
+
+  /**
+   * Ask/bid side
+   */
+  ab?: 'ASK' | 'BID';
+
+  /**
+   * Accumulated bid volume
+   */
+  abv?: string;
+
+  /**
+   * Accumulated trade value (since UTC 00:00)
+   */
+  atp?: string;
+
+  /**
+   * 24-hour accumulated trade value
+   */
+  atp24h?: string;
+
+  /**
+   * Accumulated trade volume (since UTC 00:00)
+   */
+  atv?: string;
+
+  /**
+   * 24-hour accumulated trade volume
+   */
+  atv24h?: string;
+
+  /**
+   * Price change direction relative to previous close
+   */
+  c?: 'RISE' | 'EVEN' | 'FALL';
+
+  /**
+   * Market code
+   */
+  cd?: string;
+
+  /**
+   * Absolute price change from previous close
+   */
+  cp?: string;
+
+  /**
+   * Absolute change rate from previous close
+   */
+  cr?: string;
+
+  /**
+   * Delisting date (only present when delisting is scheduled)
+   */
+  dd?: SimpleTicker.Dd | null;
+
+  /**
+   * Date of 52-week high (yyyy-MM-dd)
+   */
+  h52wdt?: string;
+
+  /**
+   * 52-week high price
+   */
+  h52wp?: string;
+
+  /**
+   * High price
+   */
+  hp?: string;
+
+  /**
+   * Date of 52-week low (yyyy-MM-dd)
+   */
+  l52wdt?: string;
+
+  /**
+   * 52-week low price
+   */
+  l52wp?: string;
+
+  /**
+   * Low price
+   */
+  lp?: string;
+
+  /**
+   * Market trading status
+   */
+  ms?: 'PREVIEW' | 'ACTIVE' | 'DELISTED';
+
+  /**
+   * Opening price
+   */
+  op?: string;
+
+  /**
+   * Previous day closing price
+   */
+  pcp?: string;
+
+  /**
+   * Signed price change from previous close
+   */
+  scp?: string;
+
+  /**
+   * Signed change rate from previous close
+   */
+  scr?: string;
+
+  /**
+   * Stream type (snapshot or realtime)
+   */
+  st?: 'SNAPSHOT' | 'REALTIME';
+
+  /**
+   * Most recent trade date (UTC, yyyyMMdd)
+   */
+  tdt?: string;
+
+  /**
+   * Timestamp (ms)
+   */
+  tms?: number;
+
+  /**
+   * Current price (closing price)
+   */
+  tp?: string;
+
+  /**
+   * Most recent trade time (UTC, HHmmss)
+   */
+  ttm?: string;
+
+  /**
+   * Trade timestamp (ms)
+   */
+  ttms?: number;
+
+  /**
+   * Most recent trade volume
+   */
+  tv?: string;
+}
+
+export namespace SimpleTicker {
+  /**
+   * Delisting date (only present when delisting is scheduled)
+   */
+  export interface Dd {
+    day?: number;
+
+    month?: number;
+
+    year?: number;
+  }
+}
+
+export interface SimpleTrade {
+  /**
+   * Data type
+   */
+  ty: 'trade';
+
+  /**
+   * Ask/bid side
+   */
+  ab?: 'ASK' | 'BID';
+
+  /**
+   * Best ask price
+   */
+  bap?: string;
+
+  /**
+   * Best ask quantity
+   */
+  bas?: string;
+
+  /**
+   * Best bid price
+   */
+  bbp?: string;
+
+  /**
+   * Best bid quantity
+   */
+  bbs?: string;
+
+  /**
+   * Price change direction relative to previous close
+   */
+  c?: 'RISE' | 'EVEN' | 'FALL';
+
+  /**
+   * Market code
+   */
+  cd?: string;
+
+  /**
+   * Absolute price change from previous close
+   */
+  cp?: string;
+
+  /**
+   * Previous day closing price
+   */
+  pcp?: string;
+
+  /**
+   * Unique trade ID. Used to determine trade uniqueness; order is not guaranteed.
+   */
+  sid?: number;
+
+  /**
+   * Stream type (snapshot or realtime)
+   */
+  st?: 'SNAPSHOT' | 'REALTIME';
+
+  /**
+   * Trade date (UTC, yyyy-MM-dd)
+   */
+  td?: string;
+
+  /**
+   * Timestamp (ms)
+   */
+  tms?: number;
+
+  /**
+   * Trade price
+   */
+  tp?: string;
+
+  /**
+   * Trade time (UTC, HH:mm:ss)
+   */
+  ttm?: string;
+
+  /**
+   * Trade timestamp (ms)
+   */
+  ttms?: number;
+
+  /**
+   * Trade volume
+   */
+  tv?: string;
+}
+
 export type ConnectPublicClientEvent =
   | Array<
       | ConnectPublicClientEvent.WsTicketField
@@ -127,9 +577,6 @@ export namespace ConnectPublicClientEvent {
   }
 }
 
-/**
- * WebSocket public server event — stream message received from server
- */
 export type ConnectPublicServerEvent =
   | ConnectPublicServerEvent.Ticker
   | ConnectPublicServerEvent.Trade
@@ -554,6 +1001,14 @@ export namespace ConnectPublicServerEvent {
 
 export declare namespace WsPublic {
   export {
+    type ListSubscriptionsResponse as ListSubscriptionsResponse,
+    type ListSubscriptionsServerResponse as ListSubscriptionsServerResponse,
+    type SimpleListSubscriptionsResponse as SimpleListSubscriptionsResponse,
+    type SimpleCandle as SimpleCandle,
+    type SimpleOrderbook as SimpleOrderbook,
+    type SimplePublicServerEvent as SimplePublicServerEvent,
+    type SimpleTicker as SimpleTicker,
+    type SimpleTrade as SimpleTrade,
     type ConnectPublicClientEvent as ConnectPublicClientEvent,
     type ConnectPublicServerEvent as ConnectPublicServerEvent,
   };

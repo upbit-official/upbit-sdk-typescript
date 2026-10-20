@@ -387,3 +387,24 @@ For bug reports and feedback, please email open-api@upbit.com.
 We are considering opening external contribution channels in phases as the SDK becomes more stable.
 
 © 2026 Dunamu Inc. All rights reserved.
+
+### Query subscriptions on an open stream
+
+`listSubscriptions()` queries the currently open connection belonging to the same
+stream. Start consuming the stream before querying; calling before the connection
+opens rejects. The query preserves the response format and matches the response
+by its request ticket.
+
+```ts
+const stream = client.wsStream.ticker(['KRW-BTC']);
+for await (const event of stream) {
+  console.log(event);
+  const subscriptions = await stream.listSubscriptions();
+  console.log(subscriptions);
+  break;
+}
+```
+
+The response uses `result` and `ticket` in DEFAULT/JSON_LIST, or `rslt` and `tckt`
+in SIMPLE/SIMPLE_LIST. Server API error frames are received as messages. Connection,
+transport, and parsing failures retain their existing SDK error handling.

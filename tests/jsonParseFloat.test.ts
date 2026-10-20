@@ -290,3 +290,58 @@ describe('jsonParseFloat', () => {
     });
   });
 });
+
+describe('integer token precision and compatibility', () => {
+  test('preserves positive and negative integer sources in nested string fields', () => {
+    expect(
+      jsonParseFloat(
+        '[{"price":9007199254740993,"nested":{"balance":-9007199254740993},"locked":"9007199254740993"}]',
+      ),
+    ).toEqual([
+      { price: '9007199254740993', nested: { balance: '-9007199254740993' }, locked: '9007199254740993' },
+    ]);
+  });
+
+  test('number fields still return numbers, including their precision limit and negative zero', () => {
+    const result = jsonParseFloat('{"timestamp":9007199254740993,"count":-0,"price":-0}') as any;
+    expect(result.timestamp).toBe(Number('9007199254740993'));
+    expect(Object.is(result.count, -0)).toBe(true);
+    expect(result.price).toBe('-0');
+  });
+
+  test('scalar and array integers retain numbers while decimal and exponent tokens retain strings', () => {
+    expect(jsonParseFloat('9007199254740993')).toBe(Number('9007199254740993'));
+    expect(Object.is(jsonParseFloat('-0'), -0)).toBe(true);
+    expect(jsonParseFloat('[9007199254740993,-0,1.200,-1e-10,"9007199254740993",[42]]')).toEqual([
+      Number('9007199254740993'),
+      -0,
+      '1.200',
+      '-1e-10',
+      '9007199254740993',
+      [42],
+    ]);
+  });
+
+  test('context-free runtime retains the existing fallback', () => {
+    const nativeParse = JSON.parse;
+    const mock = jest.spyOn(JSON, 'parse').mockImplementation((text, reviver) =>
+      nativeParse(
+        text,
+        reviver ?
+          function (key, value) {
+            return reviver.call(this, key, value);
+          }
+        : undefined,
+      ),
+    );
+    try {
+      expect(jsonParseFloat('{"price":9007199254740993,"volume":1.200,"timestamp":123}')).toEqual({
+        price: '9007199254740992',
+        volume: '1.2',
+        timestamp: 123,
+      });
+    } finally {
+      mock.mockRestore();
+    }
+  });
+});

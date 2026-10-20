@@ -1,6 +1,6 @@
 {
   "name": "@upbit-official/upbit-sdk",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "The official TypeScript library for the Upbit API",
   "author": "Upbit <open-api@upbit.com>",
   "types": "dist/index.d.ts",

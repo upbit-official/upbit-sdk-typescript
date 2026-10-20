@@ -1,0 +1,408 @@
+{
+  "reference": "https://docs.upbit.com/kr/reference/websocket-indicator-signal",
+  "endpoint": "wss://api.upbit.com/websocket/v1/info",
+  "validation_matrix": {
+    "timeframes": ["5m", "15m", "60m", "240m", "1d"],
+    "volume": {
+      "params": { "period": [10, 20, 50] },
+      "triggers": {
+        "volume_spike": { "event_params": { "multiplier": [2.0, 3.0, 5.0] } }
+      }
+    },
+    "rsi": {
+      "params": { "period": [7, 9, 14, 21, 25] },
+      "triggers": {
+        "overbought": { "event_params": { "threshold": [70, 80] } },
+        "oversold": { "event_params": { "threshold": [20, 30] } }
+      }
+    },
+    "moving_average": {
+      "params": {
+        "type": ["SMA", "EMA"],
+        "period": [5, 10, 20, 30, 60, 90, 120, 200]
+      },
+      "triggers": {
+        "price_cross_above": { "event_params": null },
+        "price_cross_below": { "event_params": null }
+      }
+    },
+    "ma_crossover": {
+      "params": {
+        "type": ["SMA", "EMA"],
+        "period_pairs": [
+          [5, 20],
+          [20, 60],
+          [30, 90],
+          [50, 200]
+        ]
+      },
+      "triggers": {
+        "golden_cross": { "event_params": null },
+        "dead_cross": { "event_params": null }
+      }
+    },
+    "bollinger_bands": {
+      "params": { "period": [20], "multiplier": [1.5, 2.0, 2.5] },
+      "triggers": {
+        "price_cross_above": { "event_params": null },
+        "price_cross_below": { "event_params": null }
+      }
+    },
+    "macd": {
+      "params": {
+        "period_sets": [
+          [12, 26, 9],
+          [8, 17, 9],
+          [5, 35, 5]
+        ],
+        "period_set_fields": ["fast", "slow", "signal_period"]
+      },
+      "triggers": {
+        "golden_cross": { "event_params": null },
+        "dead_cross": { "event_params": null },
+        "zero_cross_above": { "event_params": null },
+        "zero_cross_below": { "event_params": null }
+      }
+    }
+  },
+  "cases": [
+    {
+      "indicator": "volume",
+      "request": {
+        "type": "indicator_signal",
+        "codes": ["KRW-BTC"],
+        "timeframe": "5m",
+        "indicators": [
+          {
+            "type": "volume",
+            "params": { "period": 20 },
+            "trigger": "volume_spike",
+            "event_params": { "multiplier": 2.0 }
+          }
+        ]
+      },
+      "default_payload": {
+        "type": "indicator_signal",
+        "code": "KRW-BTC",
+        "timeframe": "5m",
+        "indicator": "volume",
+        "params": { "period": 20 },
+        "trigger": "volume_spike",
+        "event_params": { "multiplier": 2.0 },
+        "value": { "volume": 20.0, "avg_volume": 10.0, "ratio": 2.0 },
+        "candle_date_time_utc": "2026-09-10T07:25:00",
+        "timestamp": 1789025407115,
+        "stream_type": "REALTIME"
+      },
+      "simple_payload": {
+        "ty": "indicator_signal",
+        "cd": "KRW-BTC",
+        "tf": "5m",
+        "ind": "volume",
+        "p": { "p": 20 },
+        "tr": "volume_spike",
+        "ep": { "mul": 2.0 },
+        "v": { "vol": 20.0, "av": 10.0, "rto": 2.0 },
+        "cdttmu": "2026-09-10T07:25:00",
+        "tms": 1789025407115,
+        "st": "REALTIME"
+      },
+      "expected_normalized": {
+        "type": "indicator_signal",
+        "code": "KRW-BTC",
+        "timeframe": "5m",
+        "indicator": "volume",
+        "params": { "period": 20 },
+        "trigger": "volume_spike",
+        "event_params": { "multiplier": 2.0 },
+        "value": { "volume": 20.0, "avg_volume": 10.0, "ratio": 2.0 },
+        "candle_date_time_utc": "2026-09-10T07:25:00",
+        "timestamp": 1789025407115,
+        "stream_type": "REALTIME"
+      }
+    },
+    {
+      "indicator": "rsi",
+      "request": {
+        "type": "indicator_signal",
+        "codes": ["KRW-DOGE"],
+        "timeframe": "5m",
+        "indicators": [
+          {
+            "type": "rsi",
+            "params": { "period": 7 },
+            "trigger": "overbought",
+            "event_params": { "threshold": 70 }
+          }
+        ]
+      },
+      "default_payload": {
+        "type": "indicator_signal",
+        "code": "KRW-DOGE",
+        "timeframe": "5m",
+        "indicator": "rsi",
+        "params": { "period": 7 },
+        "trigger": "overbought",
+        "event_params": { "threshold": 70 },
+        "value": { "rsi": 70.0 },
+        "candle_date_time_utc": "2026-09-10T07:25:00",
+        "timestamp": 1789025407115,
+        "stream_type": "REALTIME"
+      },
+      "simple_payload": {
+        "ty": "indicator_signal",
+        "cd": "KRW-DOGE",
+        "tf": "5m",
+        "ind": "rsi",
+        "p": { "p": 7 },
+        "tr": "overbought",
+        "ep": { "th": 70 },
+        "v": { "rsi": 70.0 },
+        "cdttmu": "2026-09-10T07:25:00",
+        "tms": 1789025407115,
+        "st": "REALTIME"
+      },
+      "expected_normalized": {
+        "type": "indicator_signal",
+        "code": "KRW-DOGE",
+        "timeframe": "5m",
+        "indicator": "rsi",
+        "params": { "period": 7 },
+        "trigger": "overbought",
+        "event_params": { "threshold": 70 },
+        "value": { "rsi": 70.0 },
+        "candle_date_time_utc": "2026-09-10T07:25:00",
+        "timestamp": 1789025407115,
+        "stream_type": "REALTIME"
+      }
+    },
+    {
+      "indicator": "moving_average",
+      "request": {
+        "type": "indicator_signal",
+        "codes": ["KRW-ARB"],
+        "timeframe": "5m",
+        "indicators": [
+          {
+            "type": "moving_average",
+            "params": { "type": "SMA", "period": 5 },
+            "trigger": "price_cross_above"
+          }
+        ]
+      },
+      "default_payload": {
+        "type": "indicator_signal",
+        "code": "KRW-ARB",
+        "timeframe": "5m",
+        "indicator": "moving_average",
+        "params": { "type": "SMA", "period": 5 },
+        "trigger": "price_cross_above",
+        "event_params": {},
+        "value": { "value": 202.8 },
+        "candle_date_time_utc": "2026-09-10T07:25:00",
+        "timestamp": 1789025407115,
+        "stream_type": "REALTIME"
+      },
+      "simple_payload": {
+        "ty": "indicator_signal",
+        "cd": "KRW-ARB",
+        "tf": "5m",
+        "ind": "moving_average",
+        "p": { "t": "SMA", "p": 5 },
+        "tr": "price_cross_above",
+        "ep": {},
+        "v": { "value": 202.8 },
+        "cdttmu": "2026-09-10T07:25:00",
+        "tms": 1789025407115,
+        "st": "REALTIME"
+      },
+      "expected_normalized": {
+        "type": "indicator_signal",
+        "code": "KRW-ARB",
+        "timeframe": "5m",
+        "indicator": "moving_average",
+        "params": { "type": "SMA", "period": 5 },
+        "trigger": "price_cross_above",
+        "event_params": {},
+        "value": { "value": 202.8 },
+        "candle_date_time_utc": "2026-09-10T07:25:00",
+        "timestamp": 1789025407115,
+        "stream_type": "REALTIME"
+      }
+    },
+    {
+      "indicator": "ma_crossover",
+      "request": {
+        "type": "indicator_signal",
+        "codes": ["KRW-BTC"],
+        "timeframe": "15m",
+        "indicators": [
+          {
+            "type": "ma_crossover",
+            "params": { "type": "EMA", "short_period": 5, "long_period": 20 },
+            "trigger": "golden_cross"
+          }
+        ]
+      },
+      "default_payload": {
+        "type": "indicator_signal",
+        "code": "KRW-BTC",
+        "timeframe": "15m",
+        "indicator": "ma_crossover",
+        "params": { "type": "EMA", "short_period": 5, "long_period": 20 },
+        "trigger": "golden_cross",
+        "event_params": {},
+        "value": { "ma_short": 20.0, "ma_long": 5.0 },
+        "candle_date_time_utc": "2026-09-10T07:25:00",
+        "timestamp": 1789025407115,
+        "stream_type": "REALTIME"
+      },
+      "simple_payload": {
+        "ty": "indicator_signal",
+        "cd": "KRW-BTC",
+        "tf": "15m",
+        "ind": "ma_crossover",
+        "p": { "t": "EMA", "shp": 5, "lop": 20 },
+        "tr": "golden_cross",
+        "ep": {},
+        "v": { "mas": 20.0, "mal": 5.0 },
+        "cdttmu": "2026-09-10T07:25:00",
+        "tms": 1789025407115,
+        "st": "REALTIME"
+      },
+      "expected_normalized": {
+        "type": "indicator_signal",
+        "code": "KRW-BTC",
+        "timeframe": "15m",
+        "indicator": "ma_crossover",
+        "params": { "type": "EMA", "short_period": 5, "long_period": 20 },
+        "trigger": "golden_cross",
+        "event_params": {},
+        "value": { "ma_short": 20.0, "ma_long": 5.0 },
+        "candle_date_time_utc": "2026-09-10T07:25:00",
+        "timestamp": 1789025407115,
+        "stream_type": "REALTIME"
+      }
+    },
+    {
+      "indicator": "bollinger_bands",
+      "request": {
+        "type": "indicator_signal",
+        "codes": ["KRW-BTC"],
+        "timeframe": "60m",
+        "indicators": [
+          {
+            "type": "bollinger_bands",
+            "params": { "period": 20, "multiplier": 2.0 },
+            "trigger": "price_cross_below"
+          }
+        ]
+      },
+      "default_payload": {
+        "type": "indicator_signal",
+        "code": "KRW-BTC",
+        "timeframe": "60m",
+        "indicator": "bollinger_bands",
+        "params": { "period": 20, "multiplier": 2.0 },
+        "trigger": "price_cross_below",
+        "event_params": {},
+        "value": { "bb_upper": 20.0, "bb_middle": 2.0, "bb_lower": 1.5 },
+        "candle_date_time_utc": "2026-09-10T07:25:00",
+        "timestamp": 1789025407115,
+        "stream_type": "REALTIME"
+      },
+      "simple_payload": {
+        "ty": "indicator_signal",
+        "cd": "KRW-BTC",
+        "tf": "60m",
+        "ind": "bollinger_bands",
+        "p": { "p": 20, "m": 2.0 },
+        "tr": "price_cross_below",
+        "ep": {},
+        "v": { "bbu": 20.0, "bbm": 2.0, "bbl": 1.5 },
+        "cdttmu": "2026-09-10T07:25:00",
+        "tms": 1789025407115,
+        "st": "REALTIME"
+      },
+      "expected_normalized": {
+        "type": "indicator_signal",
+        "code": "KRW-BTC",
+        "timeframe": "60m",
+        "indicator": "bollinger_bands",
+        "params": { "period": 20, "multiplier": 2.0 },
+        "trigger": "price_cross_below",
+        "event_params": {},
+        "value": { "bb_upper": 20.0, "bb_middle": 2.0, "bb_lower": 1.5 },
+        "candle_date_time_utc": "2026-09-10T07:25:00",
+        "timestamp": 1789025407115,
+        "stream_type": "REALTIME"
+      }
+    },
+    {
+      "indicator": "macd",
+      "request": {
+        "type": "indicator_signal",
+        "codes": ["KRW-BTC"],
+        "timeframe": "1d",
+        "indicators": [
+          {
+            "type": "macd",
+            "params": { "fast": 12, "slow": 26, "signal_period": 9 },
+            "trigger": "dead_cross"
+          }
+        ]
+      },
+      "default_payload": {
+        "type": "indicator_signal",
+        "code": "KRW-BTC",
+        "timeframe": "1d",
+        "indicator": "macd",
+        "params": { "fast": 12, "slow": 26, "signal_period": 9 },
+        "trigger": "dead_cross",
+        "event_params": {},
+        "value": {
+          "macd": 33554.85769535,
+          "macd_signal": 55795.38214693,
+          "histogram": -22240.52445158
+        },
+        "candle_date_time_utc": "2026-09-10T07:25:00",
+        "timestamp": 1789025407115,
+        "stream_type": "REALTIME"
+      },
+      "simple_payload": {
+        "ty": "indicator_signal",
+        "cd": "KRW-BTC",
+        "tf": "1d",
+        "ind": "macd",
+        "p": { "f": 12, "s": 26, "sgp": 9 },
+        "tr": "dead_cross",
+        "ep": {},
+        "v": {
+          "macd": 33554.85769535,
+          "macds": 55795.38214693,
+          "hist": -22240.52445158
+        },
+        "cdttmu": "2026-09-10T07:25:00",
+        "tms": 1789025407115,
+        "st": "REALTIME"
+      },
+      "expected_normalized": {
+        "type": "indicator_signal",
+        "code": "KRW-BTC",
+        "timeframe": "1d",
+        "indicator": "macd",
+        "params": { "fast": 12, "slow": 26, "signal_period": 9 },
+        "trigger": "dead_cross",
+        "event_params": {},
+        "value": {
+          "macd": 33554.85769535,
+          "macd_signal": 55795.38214693,
+          "histogram": -22240.52445158
+        },
+        "candle_date_time_utc": "2026-09-10T07:25:00",
+        "timestamp": 1789025407115,
+        "stream_type": "REALTIME"
+      }
+    }
+  ]
+}

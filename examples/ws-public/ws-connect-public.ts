@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Connect to public WebSocket (GET /websocket/v1)
 //
-// Usage: npx tsx examples/ws_public/ws_connect_public.ts
+// Usage: npx tsx examples/ws-public/ws-connect-public.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 // ---------------------------------------------------------------------------

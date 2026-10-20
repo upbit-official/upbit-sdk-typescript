@@ -120,5 +120,45 @@ export {
   type WithdrawRetrieveChanceParams,
   type WithdrawsUuidCursorIDPage,
 } from './withdraws';
-export { WsPrivate, type ConnectPrivateClientEvent, type ConnectPrivateServerEvent } from './ws-private';
-export { WsPublic, type ConnectPublicClientEvent, type ConnectPublicServerEvent } from './ws-public';
+export {
+  WsInfo,
+  type BollingerBandsIndicator,
+  type BollingerBandsIndicatorSignal,
+  type Indicator,
+  type IndicatorSignal,
+  type IndicatorTimeframe,
+  type IndicatorType,
+  type MaCrossoverIndicator,
+  type MaCrossoverIndicatorSignal,
+  type MacdIndicator,
+  type MacdIndicatorSignal,
+  type MovingAverageIndicator,
+  type MovingAverageIndicatorSignal,
+  type RsiIndicator,
+  type RsiIndicatorSignal,
+  type RsiOverboughtIndicatorSignal,
+  type RsiOverboughtIndicatorSignalRequest,
+  type RsiOversoldIndicatorSignal,
+  type RsiOversoldIndicatorSignalRequest,
+  type VolumeIndicator,
+  type VolumeIndicatorSignal,
+  type ConnectInfoClientEvent,
+  type ConnectInfoServerEvent,
+} from './ws-info';
+export {
+  WsPrivate,
+  type Announcement,
+  type AnnouncementCategory,
+  type AnnouncementEventType,
+  type ConnectPrivateClientEvent,
+  type ConnectPrivateServerEvent,
+  type ConnectPrivateServerMessage,
+} from './ws-private';
+export {
+  WsPublic,
+  type ConnectPublicClientEvent,
+  type ConnectPublicServerEvent,
+  type ListSubscriptionsResponse,
+  type ListSubscriptionsServerResponse,
+  type SimpleListSubscriptionsResponse,
+} from './ws-public';

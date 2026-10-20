@@ -1,5 +1,21 @@
 export { Upbit as default } from './client';
-export { createJwtToken, WsStream, WsStreamManager, type WsStreamOptions } from './lib';
+export {
+  createJwtToken,
+  WsEndpoint,
+  WsStream,
+  WsStreamManager,
+  type WsAnnouncementOptions,
+  type WsDefaultListSubscriptionsResponse,
+  type WsListSubscriptionsResponse,
+  type WsSimpleEvent,
+  type WsSimpleListSubscriptionsResponse,
+  type WsStreamFormat,
+  type WsStreamOptions,
+  type WsIndicatorOptions,
+  type WsIndicatorSubscription,
+  type WsIndicatorSignalOptions,
+  type WsIndicatorSignalSubscription,
+} from './lib';
 
 export { type Uploadable, toFile } from './core/uploads';
 export { APIPromise } from './core/api-promise';
@@ -21,3 +37,10 @@ export {
   PermissionDeniedError,
   UnprocessableEntityError,
 } from './core/error';
+
+export type * from './internal/ws-simple-types';
+export type {
+  WebSocketAPIErrorMessage,
+  WebSocketUntypedMessage,
+  InfoWebSocketUnknownMessage,
+} from './internal/ws-parser';

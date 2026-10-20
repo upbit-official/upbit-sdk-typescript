@@ -1,8 +1,15 @@
 import { APIPromise } from '@upbit-official/upbit-sdk/core/api-promise';
+import type { WsAnnouncementOptions } from '@upbit-official/upbit-sdk';
 
 import util from 'node:util';
 import Upbit from '@upbit-official/upbit-sdk';
 import { APIUserAbortError } from '@upbit-official/upbit-sdk';
+
+const announcementOptions: WsAnnouncementOptions = {
+  categories: ['trade'],
+  includeBody: true,
+};
+void announcementOptions;
 const defaultFetch = fetch;
 
 describe('instantiate client', () => {

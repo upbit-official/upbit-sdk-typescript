@@ -5,7 +5,6 @@ import { UpbitError } from '../../core/error';
 import { stringifyQuery } from '../../internal/utils';
 
 import type { ReconnectingEvent } from '../../internal/ws';
-
 export type WsPublicStreamMessage =
   | { type: 'connecting' | 'open' | 'closing' | 'close' }
   | { type: 'reconnecting'; reconnect: ReconnectingEvent }
