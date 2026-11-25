@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Get Available Order Info (GET /v1/orders/chance)
 //
-// Usage: npx tsx examples/orders/available_order_information.ts
+// Usage: npx tsx examples/orders/available-order-information.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function availableOrderInformation(): Promise<void> {

@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Get Deposit Address (GET /v1/deposits/coin_address)
 //
-// Usage: npx tsx examples/deposits/get_deposit_address.ts
+// Usage: npx tsx examples/deposits/get-deposit-address.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function getDepositAddress(): Promise<void> {

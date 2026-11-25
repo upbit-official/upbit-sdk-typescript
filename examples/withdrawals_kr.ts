@@ -9,10 +9,10 @@
  *   - 디지털 자산 출금
  *   - 원화(KRW) 출금
  *
- * Dry run (기본): 조회만. 실제 실행 (DRY_RUN=false): 출금 정보 표시 (실제 출금은 코드 수정 필요).
+ * Dry run (기본): 조회만. 실제 실행 (DRY_RUN=false): 기본 10,000원·kakao로 원화 출금 요청. 디지털 자산 출금은 주소 입력 필요.
  *
  * 실행:
- *     UPBIT_ACCESS_KEY=<key> UPBIT_SECRET_KEY=<secret> npx tsx examples_kr/withdrawals.ts
+ *     UPBIT_ACCESS_KEY=<key> UPBIT_SECRET_KEY=<secret> npx tsx examples/withdrawals_kr.ts
  */
 
 import Upbit from '@upbit-official/upbit-sdk';

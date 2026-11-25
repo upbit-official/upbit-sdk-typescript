@@ -9,7 +9,8 @@ export class Orderbooks extends APIResource {
    * GET /v1/orderbook
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-orderbooks
-   * - docs(global): https://global-docs.upbit.com/reference/list-orderbooks
+   * - docs(sg/th): https://global-docs.upbit.com/reference/list-orderbooks
+   * - docs(id): https://docs.upbit.co.id/reference/list-orderbooks
    *
    * Retrieves the real-time orderbook data for the specified markets.
    */
@@ -23,8 +24,9 @@ export class Orderbooks extends APIResource {
    * GET /v1/orderbook/instruments
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-orderbook-instruments
-   * - docs(global):
+   * - docs(sg/th):
    *   https://global-docs.upbit.com/reference/list-orderbook-instruments
+   * - docs(id): https://docs.upbit.co.id/reference/list-orderbook-instruments
    *
    * Retrieves the tick size (order price unit) for the specified trading pairs.
    */
@@ -115,17 +117,17 @@ export namespace OrderbookListInstrumentsResponse {
     quote_currency: string;
 
     /**
+     * Price unit applied to the orderbook level.
+     */
+    tick_size: string;
+
+    /**
      * Supported orderbook aggregation levels for this trading pair.
      *
      * - 0: Default unit
      * - Aggregation is only supported for KRW markets. (BTC, USDT markets only have 0)
      */
-    supported_levels: Array<string>;
-
-    /**
-     * Price unit applied to the orderbook level.
-     */
-    tick_size: string;
+    supported_levels?: Array<string>;
   }
 }
 

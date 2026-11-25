@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Withdraw KRW (POST /v1/withdraws/krw)
 //
-// Usage: npx tsx examples/withdraws/withdraw_krw.ts
+// Usage: npx tsx examples/withdraws/withdraw-krw.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function withdrawKrw(): Promise<void> {

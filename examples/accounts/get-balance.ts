@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Get Account Balances (GET /v1/accounts)
 //
-// Usage: npx tsx examples/accounts/get_balance.ts
+// Usage: npx tsx examples/accounts/get-balance.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function getBalance(): Promise<void> {

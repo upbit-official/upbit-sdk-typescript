@@ -9,8 +9,8 @@
  * Dry run (기본): 현재가 조회만. 실제 실행 (DRY_RUN=false): 실제 시장가 매수.
  *
  * 실행:
- *     UPBIT_ACCESS_KEY=<key> UPBIT_SECRET_KEY=<secret> npx tsx examples_kr/dca.ts
- *     DRY_RUN=false UPBIT_ACCESS_KEY=<key> UPBIT_SECRET_KEY=<secret> npx tsx examples_kr/dca.ts
+ *     UPBIT_ACCESS_KEY=<key> UPBIT_SECRET_KEY=<secret> npx tsx examples/dca_kr.ts
+ *     DRY_RUN=false UPBIT_ACCESS_KEY=<key> UPBIT_SECRET_KEY=<secret> npx tsx examples/dca_kr.ts
  */
 
 import Upbit from '@upbit-official/upbit-sdk';

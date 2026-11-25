@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // List Year Candles (GET /v1/candles/years)
 //
-// Usage: npx tsx examples/candles/list_candles_years.ts
+// Usage: npx tsx examples/candles/list-candles-years.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function listCandlesYears(): Promise<void> {

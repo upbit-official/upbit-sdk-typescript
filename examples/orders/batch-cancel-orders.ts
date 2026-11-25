@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Batch Cancel Orders (DELETE /v1/orders/open)
 //
-// Usage: npx tsx examples/orders/batch_cancel_orders.ts
+// Usage: npx tsx examples/orders/batch-cancel-orders.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function batchCancelOrders(): Promise<void> {
@@ -11,7 +11,6 @@ async function batchCancelOrders(): Promise<void> {
   });
   const result = await client.orders.cancelOpen({
     quote_currencies: 'KRW,BTC',
-    cancel_side: 'all',
     excluded_pairs: 'KRW-ETH,BTC-XRP',
   });
   console.log(result);

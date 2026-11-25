@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Cancel Orders by IDs (DELETE /v1/orders/uuids)
 //
-// Usage: npx tsx examples/orders/cancel_orders_by_ids.ts
+// Usage: npx tsx examples/orders/cancel-orders-by-ids.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function cancelOrdersByIds(): Promise<void> {

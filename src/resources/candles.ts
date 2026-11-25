@@ -11,7 +11,8 @@ export class Candles extends APIResource {
    * GET /v1/candles/days
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-candles-days
-   * - docs(global): https://global-docs.upbit.com/reference/list-candles-days
+   * - docs(sg/th): https://global-docs.upbit.com/reference/list-candles-days
+   * - docs(id): https://docs.upbit.co.id/reference/list-candles-days
    *
    * Retrieves the list of candles per day.
    *
@@ -32,13 +33,14 @@ export class Candles extends APIResource {
    * GET /v1/candles/minutes/{unit}
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-candles-minutes
-   * - docs(global): https://global-docs.upbit.com/reference/list-candles-minutes
+   * - docs(sg/th): https://global-docs.upbit.com/reference/list-candles-minutes
+   * - docs(id): https://docs.upbit.co.id/reference/list-candles-minutes
    *
    * Retrieves the list of candles per minute.
    *
    * @example
    * ```ts
-   * const candles = await client.candles.listMinutes(15, {
+   * const response = await client.candles.listMinutes(15, {
    *   market: 'KRW-BTC',
    * });
    * ```
@@ -57,7 +59,8 @@ export class Candles extends APIResource {
    * GET /v1/candles/months
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-candles-months
-   * - docs(global): https://global-docs.upbit.com/reference/list-candles-months
+   * - docs(sg/th): https://global-docs.upbit.com/reference/list-candles-months
+   * - docs(id): https://docs.upbit.co.id/reference/list-candles-months
    *
    * Retrieves the list of candles per month.
    *
@@ -78,7 +81,8 @@ export class Candles extends APIResource {
    * GET /v1/candles/seconds
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-candles-seconds
-   * - docs(global): https://global-docs.upbit.com/reference/list-candles-seconds
+   * - docs(sg/th): https://global-docs.upbit.com/reference/list-candles-seconds
+   * - docs(id): https://docs.upbit.co.id/reference/list-candles-seconds
    *
    * Retrieves the list of candles per second.
    *
@@ -102,7 +106,8 @@ export class Candles extends APIResource {
    * GET /v1/candles/weeks
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-candles-weeks
-   * - docs(global): https://global-docs.upbit.com/reference/list-candles-weeks
+   * - docs(sg/th): https://global-docs.upbit.com/reference/list-candles-weeks
+   * - docs(id): https://docs.upbit.co.id/reference/list-candles-weeks
    *
    * Retrieves the list of candles per week.
    *
@@ -123,7 +128,8 @@ export class Candles extends APIResource {
    * GET /v1/candles/years
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-candles-years
-   * - docs(global): https://global-docs.upbit.com/reference/list-candles-years
+   * - docs(sg/th): https://global-docs.upbit.com/reference/list-candles-years
+   * - docs(id): https://docs.upbit.co.id/reference/list-candles-years
    *
    * Retrieves the list of candles per year.
    *
@@ -153,13 +159,6 @@ export interface Candle {
   candle_acc_trade_volume: string;
 
   /**
-   * Start time of the candle period in KST. Supported in KOREA only.
-   *
-   * [Format]: yyyy-MM-dd'T'HH:mm:ss
-   */
-  candle_date_time_kst: string;
-
-  /**
    * Start time of the candle period in UTC.
    *
    * [Format]: yyyy-MM-dd'T'HH:mm:ss
@@ -172,7 +171,7 @@ export interface Candle {
   high_price: string;
 
   /**
-   * The lowest trading price. recorded during the candle period.
+   * The lowest trading price, recorded during the candle period.
    */
   low_price: string;
 
@@ -199,6 +198,13 @@ export interface Candle {
    * candle period.
    */
   trade_price: string;
+
+  /**
+   * Start time of the candle period in KST. Supported in KOREA only.
+   *
+   * [Format]: yyyy-MM-dd'T'HH:mm:ss
+   */
+  candle_date_time_kst?: string;
 }
 
 export interface CandlePeriod extends Candle {

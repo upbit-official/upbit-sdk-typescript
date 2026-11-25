@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Deposit KRW (POST /v1/deposits/krw)
 //
-// Usage: npx tsx examples/deposits/deposit_krw.ts
+// Usage: npx tsx examples/deposits/deposit-krw.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function depositKrw(): Promise<void> {

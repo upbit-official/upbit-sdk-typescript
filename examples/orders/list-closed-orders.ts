@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // List Closed Orders (GET /v1/orders/closed)
 //
-// Usage: npx tsx examples/orders/list_closed_orders.ts
+// Usage: npx tsx examples/orders/list-closed-orders.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function listClosedOrders(): Promise<void> {
@@ -11,7 +11,6 @@ async function listClosedOrders(): Promise<void> {
   });
   const result = await client.orders.listClosed({
     market: 'KRW-BTC',
-    states: ['done', 'cancel'],
   });
   console.log(result);
 }

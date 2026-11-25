@@ -9,12 +9,14 @@ function base64url(buf: Buffer): string {
 /**
  * Creates a JWT token for Upbit API authentication (HS256).
  *
- * If query parameters are provided, their SHA512 hash is included in the payload.
+ * Percent-decodes the final URL query before hashing, or serializes queryParams
+ * when no queryString is supplied. An empty query does not add a hash.
  */
 export function createJwtToken(
   accessKey: string,
   secretKey: string,
   queryParams?: Record<string, unknown> | null,
+  queryString?: string,
 ): string {
   const header = { alg: 'HS256', typ: 'JWT' };
 
@@ -23,9 +25,11 @@ export function createJwtToken(
     nonce: uuid4(),
   };
 
-  if (queryParams && Object.keys(queryParams).length > 0) {
-    const queryString = decodeURIComponent(stringifyQuery(queryParams));
-    const queryHash = createHash('sha512').update(queryString, 'utf8').digest('hex');
+  if (queryString === undefined && queryParams && Object.keys(queryParams).length > 0) {
+    queryString = stringifyQuery(queryParams);
+  }
+  if (queryString) {
+    const queryHash = createHash('sha512').update(decodeURIComponent(queryString), 'utf8').digest('hex');
     payload['query_hash'] = queryHash;
     payload['query_hash_alg'] = 'SHA512';
   }

@@ -9,13 +9,36 @@ It includes type definitions for all request parameters and response fields. For
 
 ## Installation
 
+Requires TypeScript 5.8 or later. In v1.2.0, `block_height` and `withdraw_limit.fixed` are returned as `number`; update code that expects strings. Prices and quantities retain their precision-preserving string representations.
+
 ```sh
 npm install @upbit-official/upbit-sdk
 ```
 
 ## Usage
 
+### Indonesia API host
+
+In v1.2.0, `environment: 'id'` uses `https://api.upbit.co.id` for REST and the derived WebSocket host. To select the environment even when `UPBIT_BASE_URL` is set:
+
+```ts
+const client = new Upbit({ environment: 'id', baseURL: null });
+```
+
+On older SDK versions, use `new Upbit({ baseURL: 'https://api.upbit.co.id' })` without `environment`. Update any explicitly configured REST or WebSocket URL; upgrading does not replace custom URLs.
+
+API documentation: [Korea](https://docs.upbit.com/kr), [Indonesia](https://docs.upbit.co.id), [Singapore and Thailand](https://global-docs.upbit.com).
+
 The full API of this SDK can be found in [api.md](api.md).
+
+For WebSocket connections, use `WsPublicWS`, `WsPrivateWS`, or `WsInfoWS` from
+the corresponding `@upbit-official/upbit-sdk/resources/ws-*/ws` package path.
+See the [public example](examples/websocket-resource/ticker.ts) and
+[manual resubscription example](examples/websocket-resource/reconnect.ts).
+Resource reconnection is opt-in and does not restore previously sent subscriptions;
+send them again on `reconnected`. The `wsStream` compatibility wrapper retains
+automatic resubscription and is deprecated for removal in 2.x.
+Event listeners are synchronous; handle errors inside an async listener.
 
 <!-- prettier-ignore -->
 ```js
@@ -60,7 +83,7 @@ a subclass of `APIError` will be thrown:
 const accounts = await client.accounts.list().catch(async (err) => {
   if (err instanceof Upbit.APIError) {
     console.log(err.status);  // 404
-    console.log(err.name);    // "not_found"  (Upbit API error name, or null)
+    console.log(err.name);    // "not_found"  (Upbit API error name, or "" if absent)
     console.log(err.message); // "404 [not_found] no Route matched"
     console.log(err.headers); // {server: 'nginx', ...}
   } else {
@@ -365,11 +388,12 @@ We take backwards-compatibility seriously and work hard to ensure you can rely o
 
 ## Requirements
 
-TypeScript >= 4.9 is supported.
+TypeScript >= 5.8 is supported.
+
+Direct use of this SDK in web browsers is not currently supported. JWT authentication and WebSocket connections depend on Node.js APIs.
 
 The following runtimes are supported:
 
-- Web browsers (Up-to-date Chrome, Firefox, Safari, Edge, and more)
 - Node.js 22 LTS or later ([non-EOL](https://endoflife.date/nodejs)) versions.
 - Deno v1.28.0 or higher.
 - Bun 1.0 or later.
@@ -389,6 +413,8 @@ We are considering opening external contribution channels in phases as the SDK b
 © 2026 Dunamu Inc. All rights reserved.
 
 ### Query subscriptions on an open stream
+
+This example uses the deprecated `wsStream` compatibility wrapper.
 
 `listSubscriptions()` queries the currently open connection belonging to the same
 stream. Start consuming the stream before querying; calling before the connection

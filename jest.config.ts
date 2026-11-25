@@ -17,7 +17,7 @@ const config: JestConfigWithTsJest = {
     '<rootDir>/deno_tests/',
     '<rootDir>/packages/',
   ],
-  testPathIgnorePatterns: ['scripts', 'tests/dev'],
+  testPathIgnorePatterns: ['scripts'],
 };
 
 export default config;

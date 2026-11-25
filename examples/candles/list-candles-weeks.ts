@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // List Week Candles (GET /v1/candles/weeks)
 //
-// Usage: npx tsx examples/candles/list_candles_weeks.ts
+// Usage: npx tsx examples/candles/list-candles-weeks.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function listCandlesWeeks(): Promise<void> {

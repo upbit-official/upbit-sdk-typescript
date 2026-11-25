@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // List Tickers by Market (GET /v1/ticker/all)
 //
-// Usage: npx tsx examples/tickers/list_quote_tickers.ts
+// Usage: npx tsx examples/tickers/list-quote-tickers.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function listQuoteTickers(): Promise<void> {

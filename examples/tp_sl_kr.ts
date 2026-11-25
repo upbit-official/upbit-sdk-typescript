@@ -8,8 +8,8 @@
  * 실제 실행 (DRY_RUN=false): 평균 매수가 기준, 실제 매도 주문 실행.
  *
  * 실행:
- *     UPBIT_ACCESS_KEY=<key> UPBIT_SECRET_KEY=<secret> npx tsx examples_kr/tp_sl.ts
- *     DRY_RUN=false UPBIT_ACCESS_KEY=<key> UPBIT_SECRET_KEY=<secret> npx tsx examples_kr/tp_sl.ts
+ *     UPBIT_ACCESS_KEY=<key> UPBIT_SECRET_KEY=<secret> npx tsx examples/tp_sl_kr.ts
+ *     DRY_RUN=false UPBIT_ACCESS_KEY=<key> UPBIT_SECRET_KEY=<secret> npx tsx examples/tp_sl_kr.ts
  */
 
 import Upbit from '@upbit-official/upbit-sdk';

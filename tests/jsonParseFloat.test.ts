@@ -117,6 +117,35 @@ describe('jsonParseFloat', () => {
       const result = jsonParseFloat('{"minimum_deposit_confirmations": 6}') as any;
       expect(result.minimum_deposit_confirmations).toBe(6);
     });
+
+    test('wallet and withdrawal numbers preserve their public types in arrays and nested objects', () => {
+      expect(
+        jsonParseFloat(
+          '[{"block_height":123,"withdraw_limit":{"fixed":1.25}},' +
+            '{"block_height":"456","withdraw_limit":{"fixed":"2.5"}},' +
+            '{"block_height":null,"withdraw_limit":{"fixed":null}}]',
+        ),
+      ).toEqual([
+        { block_height: 123, withdraw_limit: { fixed: 1.25 } },
+        { block_height: 456, withdraw_limit: { fixed: 2.5 } },
+        { block_height: null, withdraw_limit: { fixed: null } },
+      ]);
+    });
+
+    test('other price and volume tokens retain their exact sources', () => {
+      expect(
+        jsonParseFloat(
+          '{"block_height":123,"withdraw_limit":{"fixed":1.25},' +
+            '"price":1234567890.12345678901234567890,"volume":9007199254740993,"balance":1.200e-20}',
+        ),
+      ).toEqual({
+        block_height: 123,
+        withdraw_limit: { fixed: 1.25 },
+        price: '1234567890.12345678901234567890',
+        volume: '9007199254740993',
+        balance: '1.200e-20',
+      });
+    });
   });
 
   // ─── boolean fields ───

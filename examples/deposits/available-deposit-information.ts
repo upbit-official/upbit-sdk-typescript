@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Get Available Deposit Information (GET /v1/deposits/chance/coin)
 //
-// Usage: npx tsx examples/deposits/available_deposit_information.ts
+// Usage: npx tsx examples/deposits/available-deposit-information.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function availableDepositInformation(): Promise<void> {

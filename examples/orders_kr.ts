@@ -15,10 +15,10 @@
  *
  * 실행:
  *     # Dry run (기본) — 조회만, 주문 없음
- *     UPBIT_ACCESS_KEY=<key> UPBIT_SECRET_KEY=<secret> npx tsx examples_kr/orders.ts
+ *     UPBIT_ACCESS_KEY=<key> UPBIT_SECRET_KEY=<secret> npx tsx examples/orders_kr.ts
  *
  *     # 실제 실행 — 지정가 매수 → 취소
- *     DRY_RUN=false UPBIT_ACCESS_KEY=<key> UPBIT_SECRET_KEY=<secret> npx tsx examples_kr/orders.ts
+ *     DRY_RUN=false UPBIT_ACCESS_KEY=<key> UPBIT_SECRET_KEY=<secret> npx tsx examples/orders_kr.ts
  */
 
 import Upbit from '@upbit-official/upbit-sdk';

@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Create Deposit Address (POST /v1/deposits/generate_coin_address)
 //
-// Usage: npx tsx examples/deposits/create_deposit_address.ts
+// Usage: npx tsx examples/deposits/create-deposit-address.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function createDepositAddress(): Promise<void> {

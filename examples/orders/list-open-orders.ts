@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // List Open Orders (GET /v1/orders/open)
 //
-// Usage: npx tsx examples/orders/list_open_orders.ts
+// Usage: npx tsx examples/orders/list-open-orders.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function listOpenOrders(): Promise<void> {

@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Get Withdrawal (GET /v1/withdraw)
 //
-// Usage: npx tsx examples/withdraws/get_withdrawal.ts
+// Usage: npx tsx examples/withdraws/get-withdrawal.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function getWithdrawal(): Promise<void> {

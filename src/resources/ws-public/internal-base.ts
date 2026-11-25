@@ -2,7 +2,6 @@ import * as WsPublicAPI from './ws-public';
 import { Upbit } from '../../client';
 import { EventEmitter } from '../../core/EventEmitter';
 import { UpbitError } from '../../core/error';
-import { stringifyQuery } from '../../internal/utils';
 
 import type { ReconnectingEvent } from '../../internal/ws';
 export type WsPublicStreamMessage =
@@ -77,14 +76,11 @@ export abstract class WsPublicEmitter extends EventEmitter<WebSocketEvents> {
   }
 }
 
-export function buildURL(client: Upbit, query?: object | null): URL {
-  const path = '/websocket/v1';
-  const baseURL = client.baseURL;
-  const url = new URL(baseURL + (baseURL.endsWith('/') ? path.slice(1) : path));
-  if (query) {
-    url.search = stringifyQuery(query);
-  }
-  url.protocol = url.protocol === 'http:' ? 'ws:' : 'wss:';
+export function buildURL(client: Upbit, parameters?: Record<string, unknown> | null): URL {
+  const { ...query } = parameters ?? {};
+  const endpoint = '/websocket/v1';
+  const url = new URL(client.buildURL(endpoint, query, undefined));
+  url.protocol = url.protocol === 'http:' || url.protocol === 'ws:' ? 'ws:' : 'wss:';
   return url;
 }
 

@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // List Tickers by Pairs (GET /v1/ticker)
 //
-// Usage: npx tsx examples/tickers/list_tickers.ts
+// Usage: npx tsx examples/tickers/list-tickers.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function listTickers(): Promise<void> {

@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // List API Keys (GET /v1/api_keys)
 //
-// Usage: npx tsx examples/api_keys/list_api_keys.ts
+// Usage: npx tsx examples/api-keys/list-api-keys.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function listApiKeys(): Promise<void> {

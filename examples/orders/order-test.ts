@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Test Order (POST /v1/orders/test)
 //
-// Usage: npx tsx examples/orders/order_test.ts
+// Usage: npx tsx examples/orders/order-test.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function orderTest(): Promise<void> {

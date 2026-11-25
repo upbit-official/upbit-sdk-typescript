@@ -9,7 +9,8 @@ export class Tickers extends APIResource {
    * GET /v1/ticker/all
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-quote-tickers
-   * - docs(global): https://global-docs.upbit.com/reference/list-quote-tickers
+   * - docs(sg/th): https://global-docs.upbit.com/reference/list-quote-tickers
+   * - docs(id): https://docs.upbit.co.id/reference/list-quote-tickers
    *
    * Retrieves current price information of all pairs in the specified market(quote
    * currency).
@@ -27,7 +28,8 @@ export class Tickers extends APIResource {
    * GET /v1/ticker
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-tickers
-   * - docs(global): https://global-docs.upbit.com/reference/list-tickers
+   * - docs(sg/th): https://global-docs.upbit.com/reference/list-tickers
+   * - docs(id): https://docs.upbit.co.id/reference/list-tickers
    *
    * Retrieves the current price for the specified pair. Returns the ticker snapshot
    * of the pair at the time of the request.
@@ -166,13 +168,6 @@ export interface Ticker {
   trade_date: string;
 
   /**
-   * Most recent trade date (KST-based). Supported in KOREA only.
-   *
-   * [Format] yyyyMMdd
-   */
-  trade_date_kst: string;
-
-  /**
    * Current (closing) price of the trading pair.
    */
   trade_price: string;
@@ -185,13 +180,6 @@ export interface Ticker {
   trade_time: string;
 
   /**
-   * Most recent trade time (KST-based). Supported in KOREA only.
-   *
-   * [Format] HHmmss
-   */
-  trade_time_kst: string;
-
-  /**
    * Milliseconds timestamp when the trade was executed.
    */
   trade_timestamp: number;
@@ -200,6 +188,20 @@ export interface Ticker {
    * Most recent trade volume.
    */
   trade_volume: string;
+
+  /**
+   * Most recent trade date (KST-based). Supported in KOREA only.
+   *
+   * [Format] yyyyMMdd
+   */
+  trade_date_kst?: string;
+
+  /**
+   * Most recent trade time (KST-based). Supported in KOREA only.
+   *
+   * [Format] HHmmss
+   */
+  trade_time_kst?: string;
 }
 
 export type TickerListByQuoteCurrenciesResponse = Array<Ticker>;

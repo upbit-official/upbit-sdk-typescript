@@ -15,7 +15,6 @@ async function wsConnectInfoIndicator(): Promise<void> {
   const stream = client.wsStream.indicator(['KRW-BTC'], {
     timeframe: '5m',
     indicators: [{ type: 'rsi', params: { period: 14 } }],
-    format: 'DEFAULT',
   });
   let i = 0;
   for await (const event of stream) {
@@ -38,7 +37,6 @@ async function wsConnectInfoIndicatorSignal(): Promise<void> {
     indicators: [
       { type: 'rsi', params: { period: 7 }, trigger: 'overbought', event_params: { threshold: 70 } },
     ],
-    format: 'DEFAULT',
   });
   let i = 0;
   for await (const event of stream) {

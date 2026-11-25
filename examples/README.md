@@ -4,8 +4,9 @@ English | [한국어](./README_KR.md)
 
 This directory contains examples that demonstrate the key features of the Upbit TypeScript SDK in scenario-based flows.
 
-Each example is written based on real trading workflows and runs in **Dry run mode** by default.
-In dry run mode, only read operations are performed — write operations such as placing orders or making withdrawals are skipped.
+This directory contains scenario examples and generated per-endpoint examples.
+Scenario examples that implement `DRY_RUN` skip their guarded write operations by default; read and order-test APIs still make real requests.
+Generated examples in resource subdirectories, such as [`orders/`](./orders/), do not implement `DRY_RUN`. Running them sends requests to the corresponding APIs, including real order or withdrawal requests.
 
 ---
 
@@ -20,12 +21,14 @@ If you are new, we recommend going through the examples in this order:
 ### Examples that do not require authentication
 
 The following examples can be run immediately without an API key:
+
 - [`quotation.ts`](./quotation.ts)
 - [`indicators.ts`](./indicators.ts)
 
 ### Examples that require authentication
 
 The following examples require an Upbit API key:
+
 - [`orders.ts`](./orders.ts)
 - [`order_test.ts`](./order_test.ts)
 - [`deposits.ts`](./deposits.ts)
@@ -54,16 +57,16 @@ export UPBIT_SECRET_KEY=<your-secret-key>
 
 ## Example Overview
 
-| Example | Purpose | Auth | Default Behavior |
-| --- | --- | --- | --- |
-| [`quotation.ts`](./quotation.ts) | Market data / candles / trades / orderbook / WebSocket | Not required | Safe read-only |
-| [`indicators.ts`](./indicators.ts) | Calculate investment indicators such as RSI | Not required | Safe read-only |
-| [`orders.ts`](./orders.ts) | Order creation, lookup, and cancellation flow | Required | Dry run by default; real orders possible |
-| [`order_test.ts`](./order_test.ts) | Validate all order types via Order Creation Test API (SG) | Required | Always safe — no real orders placed |
-| [`deposits.ts`](./deposits.ts) | Deposit address and history management | Required | Dry run by default; some operations may have real effect |
-| [`withdrawals.ts`](./withdrawals.ts) | Withdrawal info and withdrawal flow | Required | Dry run by default; real withdrawals require caution |
-| [`dca.ts`](./dca.ts) | Automated recurring market-buy (DCA) | Required | Dry run by default; real orders possible |
-| [`tp_sl.ts`](./tp_sl.ts) | Automated take-profit / stop-loss sell | Required | Dry run by default; real orders possible |
+| Example                              | Purpose                                                   | Auth         | Default Behavior                                         |
+| ------------------------------------ | --------------------------------------------------------- | ------------ | -------------------------------------------------------- |
+| [`quotation.ts`](./quotation.ts)     | Market data / candles / trades / orderbook / WebSocket    | Not required | Safe read-only                                           |
+| [`indicators.ts`](./indicators.ts)   | Calculate investment indicators such as RSI               | Not required | Safe read-only                                           |
+| [`orders.ts`](./orders.ts)           | Order creation, lookup, and cancellation flow             | Required     | Dry run by default; real orders possible                 |
+| [`order_test.ts`](./order_test.ts)   | Validate all order types via Order Creation Test API (SG) | Required     | Always safe — no real orders placed                      |
+| [`deposits.ts`](./deposits.ts)       | Deposit address and history management                    | Required     | Dry run by default; some operations may have real effect |
+| [`withdrawals.ts`](./withdrawals.ts) | Withdrawal info and withdrawal flow                       | Required     | Dry run by default; real withdrawals require caution     |
+| [`dca.ts`](./dca.ts)                 | Automated recurring market-buy (DCA)                      | Required     | Dry run by default; real orders possible                 |
+| [`tp_sl.ts`](./tp_sl.ts)             | Automated take-profit / stop-loss sell                    | Required     | Dry run by default; real orders possible                 |
 
 ---
 
@@ -75,10 +78,11 @@ A quick introduction to the Quotation API, usable without authentication.
 A great starting point if you are exploring the SDK for the first time.
 
 **Covered features:**
+
 - List tradable pairs (markets) and filter for caution-flagged tickers
 - Fetch current price (ticker) — single, multiple, and per market
 - Fetch candle (OHLCV) data — 5-minute, daily, weekly, monthly / using the `to` parameter
-- Fetch recent trade history — using the `daysAgo` parameter
+- Fetch recent trade history — using the `days_ago` parameter
 - Fetch orderbook data
 - WebSocket real-time subscription — ticker, orderbook, 1-second candles
 
@@ -93,6 +97,7 @@ npx tsx examples/quotation.ts
 Covers the full flow from placing a limit buy order to looking it up and cancelling it.
 
 **Covered features:**
+
 - Check order availability (fee rate, minimum order amount)
 - Fetch tick size and calculate order price
 - Place a limit buy order → check status → cancel
@@ -115,8 +120,9 @@ Validates all order types against the SG (Singapore) environment using the Order
 The Order Creation Test API performs the same validation as a real order but does not create an actual order — no fees are charged and the returned UUID cannot be used for lookups or cancellations.
 
 **Covered features:**
+
 - Check order availability (fee rate, minimum order amount, supported order types)
-- Limit buy/sell with tick-size-aware price rounding
+- Limit buy/sell with prices rounded down to the tick size
 - Market buy (price) / market sell (volume)
 - Best buy/sell with IOC time-in-force
 - Error handling validation (invalid market, missing price)
@@ -134,6 +140,7 @@ UPBIT_ACCESS_KEY=<key> UPBIT_SECRET_KEY=<secret> npx tsx examples/order_test.ts
 Covers the full range of deposit-related features, from managing deposit addresses to reviewing history.
 
 **Covered features:**
+
 - List deposit addresses
 - Look up and generate a deposit address for a specific coin
 - Check deposit availability (deposit limits, minimum deposit amount)
@@ -158,11 +165,12 @@ Always double-check the address, network, and amount before running.
 > **Warning:** Withdrawals cannot be reversed. Always verify the address and amount before executing a real withdrawal.
 
 **Covered features:**
+
 - List allowed withdrawal addresses
 - Check deposit/withdrawal service status (BTC, ETH, USDT)
 - Fetch withdrawal availability (fee, minimum amount, daily limit)
 - Fetch withdrawal history — list view / single lookup
-- Digital asset withdrawal and KRW fiat withdrawal
+- Digital asset withdrawal (KRW withdrawal is demonstrated in the KR scenario)
 
 ```bash
 # Dry run (default) — read-only
@@ -174,6 +182,8 @@ DRY_RUN=false UPBIT_ACCESS_KEY=<key> UPBIT_SECRET_KEY=<secret> npx tsx examples/
 
 ---
 
+When `DRY_RUN=false`, the KR withdrawal scenario ([`withdrawals_kr.ts`](./withdrawals_kr.ts)) can request a KRW withdrawal using the default amount of 10,000 KRW and `kakao` authentication without editing the code. Digital asset withdrawals require an actual withdrawal address.
+
 ### `dca.ts` — DCA Automated Recurring Buy
 
 Implements a Dollar Cost Averaging (DCA) strategy that repeatedly buys a fixed amount at market price.
@@ -183,6 +193,7 @@ Useful for understanding how to structure a periodic buy automation.
 > You must configure a persistent automated execution environment yourself.
 
 **Covered features:**
+
 - Fetch current price and verify buy configuration
 - Repeat market buy for a specified number of times
 - Wait for order fill and poll for status
@@ -205,6 +216,7 @@ Polls the current price and executes a market sell when the target price (take-p
 > This example assumes a server or scheduler environment is already set up.
 
 **Covered features:**
+
 - Fetch current price and calculate TP/SL prices
   - Dry run: based on current market price
   - Live run: based on average buy price of held assets
@@ -227,10 +239,11 @@ DRY_RUN=false UPBIT_ACCESS_KEY=<key> UPBIT_SECRET_KEY=<secret> npx tsx examples/
 Calculates technical investment indicators using data from the Quotation API.
 
 **Covered features:**
-- Find the top 5 pairs by 24-hour cumulative trading volume
+
+- Sort all SGD pairs by 24-hour cumulative trading value
 - RSI (Relative Strength Index) calculation
   - Based on 200 daily candles
-  - Comparison of SMA and EMA methods
+  - Wilder smoothing after initialization with a simple average
   - RSI interpretation (overbought / oversold / neutral)
 
 ```bash

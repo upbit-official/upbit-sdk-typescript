@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // List Trading Pairs (GET /v1/market/all)
 //
-// Usage: npx tsx examples/trading_pairs/list_trading_pairs.ts
+// Usage: npx tsx examples/trading-pairs/list-trading-pairs.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function listTradingPairs(): Promise<void> {

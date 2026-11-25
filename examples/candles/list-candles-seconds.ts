@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // List Second Candles (GET /v1/candles/seconds)
 //
-// Usage: npx tsx examples/candles/list_candles_seconds.ts
+// Usage: npx tsx examples/candles/list-candles-seconds.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function listCandlesSeconds(): Promise<void> {

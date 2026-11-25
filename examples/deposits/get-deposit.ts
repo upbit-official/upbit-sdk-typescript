@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Get Deposit (GET /v1/deposit)
 //
-// Usage: npx tsx examples/deposits/get_deposit.ts
+// Usage: npx tsx examples/deposits/get-deposit.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function getDeposit(): Promise<void> {

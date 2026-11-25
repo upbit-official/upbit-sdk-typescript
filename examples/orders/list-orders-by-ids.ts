@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // List Orders by IDs (GET /v1/orders/uuids)
 //
-// Usage: npx tsx examples/orders/list_orders_by_ids.ts
+// Usage: npx tsx examples/orders/list-orders-by-ids.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function listOrdersByIds(): Promise<void> {

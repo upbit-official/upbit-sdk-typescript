@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Get Available Withdrawal Information (GET /v1/withdraws/chance)
 //
-// Usage: npx tsx examples/withdraws/available_withdrawal_information.ts
+// Usage: npx tsx examples/withdraws/available-withdrawal-information.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function availableWithdrawalInformation(): Promise<void> {

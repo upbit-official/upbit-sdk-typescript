@@ -203,7 +203,7 @@ import { isEmptyObj } from './internal/utils/values';
 const environments = {
   kr: 'https://api.upbit.com',
   sg: 'https://sg-api.upbit.com',
-  id: 'https://id-api.upbit.com',
+  id: 'https://api.upbit.co.id',
   th: 'https://th-api.upbit.com',
 };
 type Environment = keyof typeof environments;
@@ -229,7 +229,7 @@ export interface ClientOptions {
    * Each environment maps to a different base URL:
    * - `kr` corresponds to `https://api.upbit.com`
    * - `sg` corresponds to `https://sg-api.upbit.com`
-   * - `id` corresponds to `https://id-api.upbit.com`
+   * - `id` corresponds to `https://api.upbit.co.id`
    * - `th` corresponds to `https://th-api.upbit.com`
    */
   environment?: Environment | undefined;
@@ -416,20 +416,23 @@ export class Upbit {
   protected async authHeaders(
     opts: FinalRequestOptions,
     schemes: { bearerAuth?: boolean },
+    url?: string,
   ): Promise<NullableHeaders | undefined> {
-    return buildHeaders([schemes.bearerAuth ? await this.bearerAuth(opts) : null]);
+    return buildHeaders([schemes.bearerAuth ? await this.bearerAuth(opts, url) : null]);
   }
 
-  protected async bearerAuth(opts: FinalRequestOptions): Promise<NullableHeaders | undefined> {
+  protected async bearerAuth(opts: FinalRequestOptions, url?: string): Promise<NullableHeaders | undefined> {
     if (this.accessKey == null || this.secretKey == null) {
       return undefined;
     }
+    const queryString = new URL(
+      url ?? this.buildURL(opts.path, opts.query as Record<string, unknown>, opts.defaultBaseURL),
+    ).search.slice(1);
     const queryParams =
-      (opts.query as Record<string, unknown> | null | undefined) ??
-      (opts.body != null && typeof opts.body === 'object' && !Array.isArray(opts.body) ?
+      opts.body != null && typeof opts.body === 'object' && !Array.isArray(opts.body) ?
         (opts.body as Record<string, unknown>)
-      : null);
-    const token = createJwtToken(this.accessKey, this.secretKey, queryParams);
+      : null;
+    const token = createJwtToken(this.accessKey, this.secretKey, queryParams, queryString || undefined);
     return buildHeaders([{ Authorization: `Bearer ${token}` }]);
   }
 
@@ -864,7 +867,13 @@ export class Upbit {
     if ('timeout' in options) validatePositiveInteger('timeout', options.timeout);
     options.timeout = options.timeout ?? this.timeout;
     const { bodyHeaders, body } = this.buildBody({ options });
-    const reqHeaders = await this.buildHeaders({ options: inputOptions, method, bodyHeaders, retryCount });
+    const reqHeaders = await this.buildHeaders({
+      options: inputOptions,
+      url,
+      method,
+      bodyHeaders,
+      retryCount,
+    });
 
     const req: FinalizedRequestInit = {
       method,
@@ -882,11 +891,13 @@ export class Upbit {
 
   private async buildHeaders({
     options,
+    url,
     method,
     bodyHeaders,
     retryCount,
   }: {
     options: FinalRequestOptions;
+    url: string;
     method: HTTPMethod;
     bodyHeaders: HeadersLike;
     retryCount: number;
@@ -904,7 +915,7 @@ export class Upbit {
         'User-Agent': this.getUserAgent(),
       },
       this.upbitClientHeaders(),
-      await this.authHeaders(options, options.__security ?? { bearerAuth: true }),
+      await this.authHeaders(options, options.__security ?? { bearerAuth: true }, url),
       this._options.defaultHeaders,
       bodyHeaders,
       options.headers,
@@ -968,7 +979,14 @@ export class Upbit {
 
   private _wsStream: WsStream | undefined;
 
-  /** Convenience accessor for WebSocket streams. */
+  /**
+   * Convenience accessor for WebSocket streams.
+   * @deprecated Will be removed in 2.x. Use WsPublicWS from
+   * `@upbit-official/upbit-sdk/resources/ws-public/ws`, WsPrivateWS from
+   * `@upbit-official/upbit-sdk/resources/ws-private/ws`, or WsInfoWS from
+   * `@upbit-official/upbit-sdk/resources/ws-info/ws`.
+   * Resource reconnection is opt-in; resend subscriptions after `reconnected`.
+   */
   get wsStream(): WsStream {
     return (this._wsStream ??= new WsStream(this));
   }

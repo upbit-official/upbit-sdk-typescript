@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // List Month Candles (GET /v1/candles/months)
 //
-// Usage: npx tsx examples/candles/list_candles_months.ts
+// Usage: npx tsx examples/candles/list-candles-months.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function listCandlesMonths(): Promise<void> {

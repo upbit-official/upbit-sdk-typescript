@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // List Withdrawals (GET /v1/withdraws)
 //
-// Usage: npx tsx examples/withdraws/list_withdrawals.ts
+// Usage: npx tsx examples/withdraws/list-withdrawals.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function listWithdrawals(): Promise<void> {

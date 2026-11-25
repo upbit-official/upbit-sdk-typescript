@@ -9,7 +9,8 @@ export class TravelRule extends APIResource {
    * GET /v1/travel_rule/vasps
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-travelrule-vasps
-   * - docs(global): https://global-docs.upbit.com/reference/list-travelrule-vasps
+   * - docs(sg/th): https://global-docs.upbit.com/reference/list-travelrule-vasps
+   * - docs(id): https://docs.upbit.co.id/reference/list-travelrule-vasps
    *
    * Retrieves the list of exchanges supporting Travel Rule.
    *
@@ -28,8 +29,8 @@ export class TravelRule extends APIResource {
    * POST /v1/travel_rule/deposit/txid
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/verify-travelrule-by-txid
-   * - docs(global):
-   *   https://global-docs.upbit.com/reference/verify-travelrule-by-txid
+   * - docs(sg/th): https://global-docs.upbit.com/reference/verify-travelrule-by-txid
+   * - docs(id): https://docs.upbit.co.id/reference/verify-travelrule-by-txid
    *
    * Retrieves travel rule verification using the deposit TxID.
    *
@@ -57,8 +58,8 @@ export class TravelRule extends APIResource {
    * POST /v1/travel_rule/deposit/uuid
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/verify-travelrule-by-uuid
-   * - docs(global):
-   *   https://global-docs.upbit.com/reference/verify-travelrule-by-uuid
+   * - docs(sg/th): https://global-docs.upbit.com/reference/verify-travelrule-by-uuid
+   * - docs(id): https://docs.upbit.co.id/reference/verify-travelrule-by-uuid
    *
    * Retrieves travel rule verification using the deposit UUID.
    *

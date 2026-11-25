@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Get Order (GET /v1/order)
 //
-// Usage: npx tsx examples/orders/get_order.ts
+// Usage: npx tsx examples/orders/get-order.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function getOrder(): Promise<void> {

@@ -12,7 +12,7 @@
  * Quotation API는 인증이 필요하지 않습니다.
  *
  * 실행:
- *     npx tsx examples_kr/quotation.ts
+ *     npx tsx examples/quotation_kr.ts
  */
 
 import Upbit from '@upbit-official/upbit-sdk';
@@ -96,7 +96,7 @@ async function getCandles(client: Upbit): Promise<void> {
   console.log(`  ${'-'.repeat(68)}`);
   for (const c of candles) {
     console.log(
-      `  ${c.candle_date_time_kst.padEnd(22)}` +
+      `  ${(c.candle_date_time_kst ?? 'N/A').padEnd(22)}` +
         ` ${fmtKrw(parseFloat(c.opening_price)).padStart(14)}` +
         ` ${fmtKrw(parseFloat(c.trade_price)).padStart(14)}` +
         ` ${parseFloat(c.candle_acc_trade_volume).toFixed(4).padStart(14)}`,
@@ -122,7 +122,9 @@ async function getCandles(client: Upbit): Promise<void> {
   console.log('  [일봉]');
   for (const c of days) {
     console.log(
-      `  ${c.candle_date_time_kst.slice(0, 10)}  종가: ${fmtKrw(parseFloat(c.trade_price)).padStart(14)}`,
+      `  ${(c.candle_date_time_kst ?? 'N/A').slice(0, 10)}  종가: ${fmtKrw(
+        parseFloat(c.trade_price),
+      ).padStart(14)}`,
     );
   }
 
@@ -132,7 +134,9 @@ async function getCandles(client: Upbit): Promise<void> {
   console.log('  [주봉]');
   for (const c of weeks) {
     console.log(
-      `  ${c.candle_date_time_kst.slice(0, 10)}  종가: ${fmtKrw(parseFloat(c.trade_price)).padStart(14)}`,
+      `  ${(c.candle_date_time_kst ?? 'N/A').slice(0, 10)}  종가: ${fmtKrw(
+        parseFloat(c.trade_price),
+      ).padStart(14)}`,
     );
   }
 
@@ -142,7 +146,9 @@ async function getCandles(client: Upbit): Promise<void> {
   console.log('  [월봉]');
   for (const c of months) {
     console.log(
-      `  ${c.candle_date_time_kst.slice(0, 10)}  종가: ${fmtKrw(parseFloat(c.trade_price)).padStart(14)}`,
+      `  ${(c.candle_date_time_kst ?? 'N/A').slice(0, 10)}  종가: ${fmtKrw(
+        parseFloat(c.trade_price),
+      ).padStart(14)}`,
     );
   }
 }

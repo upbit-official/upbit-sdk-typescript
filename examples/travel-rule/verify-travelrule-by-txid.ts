@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Verify Travel Rule by Deposit TxID (POST /v1/travel_rule/deposit/txid)
 //
-// Usage: npx tsx examples/travel_rule/verify_travelrule_by_txid.ts
+// Usage: npx tsx examples/travel-rule/verify-travelrule-by-txid.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function verifyTravelruleByTxid(): Promise<void> {

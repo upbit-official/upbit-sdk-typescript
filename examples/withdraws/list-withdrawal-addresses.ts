@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // List Withdrawal Allowed Addresses (GET /v1/withdraws/coin_addresses)
 //
-// Usage: npx tsx examples/withdraws/list_withdrawal_addresses.ts
+// Usage: npx tsx examples/withdraws/list-withdrawal-addresses.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function listWithdrawalAddresses(): Promise<void> {

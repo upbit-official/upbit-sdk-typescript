@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // List Orderbook Instruments (GET /v1/orderbook/instruments)
 //
-// Usage: npx tsx examples/orderbooks/list_orderbook_instruments.ts
+// Usage: npx tsx examples/orderbooks/list-orderbook-instruments.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function listOrderbookInstruments(): Promise<void> {

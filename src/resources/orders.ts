@@ -10,7 +10,8 @@ export class Orders extends APIResource {
    * POST /v1/orders
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/new-order
-   * - docs(global): https://global-docs.upbit.com/reference/new-order
+   * - docs(sg/th): https://global-docs.upbit.com/reference/new-order
+   * - docs(id): https://docs.upbit.co.id/reference/new-order
    *
    * Order parameter rules by `ord_type`:
    *
@@ -47,7 +48,8 @@ export class Orders extends APIResource {
    * GET /v1/order
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/get-order
-   * - docs(global): https://global-docs.upbit.com/reference/get-order
+   * - docs(sg/th): https://global-docs.upbit.com/reference/get-order
+   * - docs(id): https://docs.upbit.co.id/reference/get-order
    *
    * **Required (one of):** `uuid` or `identifier` must be provided.
    *
@@ -66,7 +68,8 @@ export class Orders extends APIResource {
    * DELETE /v1/order
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/cancel-order
-   * - docs(global): https://global-docs.upbit.com/reference/cancel-order
+   * - docs(sg/th): https://global-docs.upbit.com/reference/cancel-order
+   * - docs(id): https://docs.upbit.co.id/reference/cancel-order
    *
    * **Required (one of):** `uuid` or `identifier` must be provided.
    *
@@ -86,7 +89,8 @@ export class Orders extends APIResource {
    * POST /v1/orders/cancel_and_new
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/cancel-and-new-order
-   * - docs(global): https://global-docs.upbit.com/reference/cancel-and-new-order
+   * - docs(sg/th): https://global-docs.upbit.com/reference/cancel-and-new-order
+   * - docs(id): https://docs.upbit.co.id/reference/cancel-and-new-order
    *
    * Cancel existing order and create new order in a single request.
    *
@@ -95,6 +99,7 @@ export class Orders extends APIResource {
    * const order = await client.orders.cancelAndNew({
    *   new_ord_type: 'limit',
    *   new_price: '100000000',
+   *   new_volume: '1',
    *   prev_order_uuid: 'ad217e24-ed02-469c-9b30-c08dbbda6908',
    * });
    * ```
@@ -109,7 +114,8 @@ export class Orders extends APIResource {
    * DELETE /v1/orders/uuids
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/cancel-orders-by-ids
-   * - docs(global): https://global-docs.upbit.com/reference/cancel-orders-by-ids
+   * - docs(sg/th): https://global-docs.upbit.com/reference/cancel-orders-by-ids
+   * - docs(id): https://docs.upbit.co.id/reference/cancel-orders-by-ids
    *
    * **Required (one of):** `uuids` or `identifiers` must be provided.
    *
@@ -133,7 +139,8 @@ export class Orders extends APIResource {
    * DELETE /v1/orders/open
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/batch-cancel-orders
-   * - docs(global): https://global-docs.upbit.com/reference/batch-cancel-orders
+   * - docs(sg/th): https://global-docs.upbit.com/reference/batch-cancel-orders
+   * - docs(id): https://docs.upbit.co.id/reference/batch-cancel-orders
    *
    * Batch cancel up to 300 orders that satisfy the specified conditions.
    *
@@ -159,7 +166,8 @@ export class Orders extends APIResource {
    * GET /v1/orders/uuids
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-orders-by-ids
-   * - docs(global): https://global-docs.upbit.com/reference/list-orders-by-ids
+   * - docs(sg/th): https://global-docs.upbit.com/reference/list-orders-by-ids
+   * - docs(id): https://docs.upbit.co.id/reference/list-orders-by-ids
    *
    * **Required (one of):** `uuids` or `identifiers` must be provided.
    *
@@ -181,7 +189,8 @@ export class Orders extends APIResource {
    * GET /v1/orders/closed
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-closed-orders
-   * - docs(global): https://global-docs.upbit.com/reference/list-closed-orders
+   * - docs(sg/th): https://global-docs.upbit.com/reference/list-closed-orders
+   * - docs(id): https://docs.upbit.co.id/reference/list-closed-orders
    *
    * Retrieves the list of closed orders.
    *
@@ -203,7 +212,8 @@ export class Orders extends APIResource {
    * GET /v1/orders/open
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-open-orders
-   * - docs(global): https://global-docs.upbit.com/reference/list-open-orders
+   * - docs(sg/th): https://global-docs.upbit.com/reference/list-open-orders
+   * - docs(id): https://docs.upbit.co.id/reference/list-open-orders
    *
    * Retrieves the list of open orders that are currently pending execution.
    *
@@ -228,8 +238,9 @@ export class Orders extends APIResource {
    * GET /v1/orders/chance
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/available-order-information
-   * - docs(global):
+   * - docs(sg/th):
    *   https://global-docs.upbit.com/reference/available-order-information
+   * - docs(id): https://docs.upbit.co.id/reference/available-order-information
    *
    * Retrieves the order availability information for the specified pair.
    *
@@ -253,7 +264,8 @@ export class Orders extends APIResource {
    * POST /v1/orders/test
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/order-test
-   * - docs(global): https://global-docs.upbit.com/reference/order-test
+   * - docs(sg/th): https://global-docs.upbit.com/reference/order-test
+   * - docs(id): https://docs.upbit.co.id/reference/order-test
    *
    * Order parameter rules by `ord_type`:
    *

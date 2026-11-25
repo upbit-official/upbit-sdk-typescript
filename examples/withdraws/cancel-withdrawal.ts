@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Cancel Withdrawal (DELETE /v1/withdraws/coin)
 //
-// Usage: npx tsx examples/withdraws/cancel_withdrawal.ts
+// Usage: npx tsx examples/withdraws/cancel-withdrawal.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function cancelWithdrawal(): Promise<void> {

@@ -78,9 +78,9 @@ export function parseWebSocketValue(data: RawWebSocketData): unknown {
       return true;
     if (root['method'] === 'LIST_SUBSCRIPTIONS' || root['mthd'] === 'LIST_SUBSCRIPTIONS') {
       return (
-        path.includes('indicators') &&
-        (path[path.length - 1] === 'params' || path[path.length - 1] === 'event_params') &&
-        (INFO_INTEGER_PARAMS.has(key) || key === 'threshold' || key === 'multiplier')
+        (path.includes('indicators') || path.includes('inds')) &&
+        ['params', 'event_params', 'p', 'ep'].includes(path[path.length - 1] ?? '') &&
+        (INFO_INTEGER_PARAMS.has(key) || ['threshold', 'multiplier', 'th', 'm', 'mul'].includes(key))
       );
     }
     if (type !== 'indicator' && type !== 'indicator_signal') return false;

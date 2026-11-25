@@ -18,10 +18,10 @@
  *
  * 실행:
  *     # Dry run (기본) — 조회만
- *     UPBIT_ACCESS_KEY=<key> UPBIT_SECRET_KEY=<secret> npx tsx examples_kr/deposits.ts
+ *     UPBIT_ACCESS_KEY=<key> UPBIT_SECRET_KEY=<secret> npx tsx examples/deposits_kr.ts
  *
  *     # 실제 실행 — 입금 주소 생성 및 트래블룰 검증 포함
- *     DRY_RUN=false UPBIT_ACCESS_KEY=<key> UPBIT_SECRET_KEY=<secret> npx tsx examples_kr/deposits.ts
+ *     DRY_RUN=false UPBIT_ACCESS_KEY=<key> UPBIT_SECRET_KEY=<secret> npx tsx examples/deposits_kr.ts
  */
 
 import Upbit from '@upbit-official/upbit-sdk';

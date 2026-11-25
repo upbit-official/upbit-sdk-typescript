@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Get Deposit/Withdrawal Service Status (GET /v1/status/wallet)
 //
-// Usage: npx tsx examples/wallet_status/get_service_status.ts
+// Usage: npx tsx examples/wallet-status/get-service-status.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function getServiceStatus(): Promise<void> {

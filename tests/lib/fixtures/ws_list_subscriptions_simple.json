@@ -1,0 +1,26 @@
+{
+  "mthd": "LIST_SUBSCRIPTIONS",
+  "tckt": "t",
+  "rslt": [
+    {
+      "ty": "indicator",
+      "cds": ["KRW-BTC"],
+      "tf": "15m",
+      "inds": [
+        { "t": "rsi", "p": { "p": 14 } },
+        { "t": "macd", "p": { "f": 12, "s": 26, "sgp": 9 } },
+        { "t": "ma_crossover", "p": { "shp": 5, "lop": 20 } },
+        { "t": "bollinger_bands", "p": { "p": 20, "m": 1.5 } }
+      ]
+    },
+    {
+      "ty": "indicator_signal",
+      "cds": ["KRW-BTC"],
+      "tf": "15m",
+      "inds": [
+        { "t": "rsi_overbought", "p": { "p": 14 }, "ep": { "th": 70 } },
+        { "t": "volume", "ep": { "mul": 2 } }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Get Orderbook (GET /v1/orderbook)
 //
-// Usage: npx tsx examples/orderbooks/list_orderbooks.ts
+// Usage: npx tsx examples/orderbooks/list-orderbooks.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function listOrderbooks(): Promise<void> {

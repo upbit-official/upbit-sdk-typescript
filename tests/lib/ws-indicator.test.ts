@@ -2,6 +2,7 @@ import Upbit from '@upbit-official/upbit-sdk';
 import type { Indicator } from '../../src/resources/ws-info/ws-info';
 import { parseWebSocketMessage } from '../../src/internal/ws-parser';
 import { jsonParseFloat } from '../../src/lib/jsonParseFloat';
+import simpleListControl from './fixtures/ws_list_subscriptions_simple.json';
 const parseInfoEvents = (data: string) => parseWebSocketMessage<Indicator>(data)?.events ?? [];
 const parseInfoControl = (data: string) => parseWebSocketMessage(data)?.controls[0];
 
@@ -45,16 +46,52 @@ test.each([defaultEvent, simpleEvent, [defaultEvent], [simpleEvent]])(
   },
 );
 
-test('preserves the SIMPLE LIST control envelope', () => {
-  const subscription = {
-    ty: 'indicator',
-    codes: ['KRW-BTC'],
-    timeframe: '15m',
-    indicators: [{ type: 'rsi', params: { period: 14 } }],
-  };
-  expect(
-    parseInfoControl(JSON.stringify({ mthd: 'LIST_SUBSCRIPTIONS', rslt: [subscription], tckt: 't' })),
-  ).toEqual({ mthd: 'LIST_SUBSCRIPTIONS', rslt: [subscription], tckt: 't' });
+test.each([simpleListControl, [simpleListControl]])(
+  'preserves numeric settings in actual SIMPLE and SIMPLE_LIST controls',
+  (payload) => {
+    expect(parseInfoControl(JSON.stringify(payload))).toEqual(simpleListControl);
+  },
+);
+
+const defaultListControl = {
+  method: 'LIST_SUBSCRIPTIONS',
+  ticket: 't',
+  result: [
+    {
+      type: 'indicator',
+      indicators: [
+        { type: 'rsi', params: { period: 14 } },
+        { type: 'macd', params: { fast: 12, slow: 26, signal_period: 9 } },
+        { type: 'ma_crossover', params: { short_period: 5, long_period: 20 } },
+        { type: 'bollinger_bands', params: { period: 20, multiplier: 1.5 } },
+      ],
+    },
+    {
+      type: 'indicator_signal',
+      indicators: [
+        { type: 'rsi_overbought', params: { period: 14 }, event_params: { threshold: 70 } },
+        { type: 'volume', event_params: { multiplier: 2 } },
+      ],
+    },
+  ],
+};
+
+test.each([defaultListControl, [defaultListControl]])(
+  'preserves numeric settings in DEFAULT and JSON_LIST controls',
+  (payload) => {
+    expect(parseInfoControl(JSON.stringify(payload))).toEqual(defaultListControl);
+  },
+);
+
+test.each([
+  '{"type":"indicator","indicator":"rsi","params":{"period":14},"value":{"rsi":9007199254740993.000}}',
+  '[{"type":"indicator","indicator":"rsi","params":{"period":14},"value":{"rsi":9007199254740993.000}}]',
+  '{"ty":"indicator","ind":"rsi","p":{"p":14},"v":{"rsi":9007199254740993.000}}',
+  '[{"ty":"indicator","ind":"rsi","p":{"p":14},"v":{"rsi":9007199254740993.000}}]',
+])('keeps computed values as exact strings across all formats', (payload) => {
+  const event = parseInfoEvents(payload)[0] as unknown as Record<string, Record<string, unknown>>;
+  expect((event['params'] ?? event['p'])?.['period'] ?? event['p']?.['p']).toBe(14);
+  expect((event['value'] ?? event['v'])?.['rsi']).toBe('9007199254740993.000');
 });
 
 test('empty and control arrays are not cast to indicator events', () => {

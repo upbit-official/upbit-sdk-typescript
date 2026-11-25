@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // List Universal Transfers (GET /v1/pockets/universal_transfers)
 //
-// Usage: npx tsx examples/pockets/list_universal_transfers.ts
+// Usage: npx tsx examples/pockets/list-universal-transfers.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function listUniversalTransfers(): Promise<void> {

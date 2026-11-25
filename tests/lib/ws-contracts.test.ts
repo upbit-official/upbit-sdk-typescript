@@ -1,9 +1,10 @@
-import { WsPublicWS } from '../../src/resources/ws-public/ws';
-import { WsPrivateWS } from '../../src/resources/ws-private/ws';
-import { WsInfoWS } from '../../src/resources/ws-info/ws';
+import { WsPublicWS, createWsPublicStream } from '../../src/resources/ws-public/ws';
+import { WsPrivateWS, createWsPrivateStream } from '../../src/resources/ws-private/ws';
+import { WsInfoWS, createWsInfoStream } from '../../src/resources/ws-info/ws';
 import Upbit, { WsEndpoint, WsStreamManager } from '../../src';
 import type { SimpleInfoServerEvent, SimpleAnnouncement, SimpleOrderbook, SimpleMyAsset } from '../../src';
 import { parseWebSocketMessage } from '../../src/internal/ws-parser';
+import type { StreamCompatHooks } from '../../src/internal/ws-stream-compat';
 
 interface MockSocket {
   readyState: number;
@@ -60,6 +61,32 @@ beforeEach(() => {
 });
 afterEach(() => {
   jest.useRealTimers();
+});
+
+test.each([
+  ['public', createWsPublicStream],
+  ['private', createWsPrivateStream],
+  ['info', createWsInfoStream],
+] as const)('%s factory accepts two arguments and uses the default heartbeat', (_endpoint, create) => {
+  jest.useFakeTimers();
+  const hooks: StreamCompatHooks = {
+    maxRetries: 0,
+    retryDelayMs: 0,
+    beforeConnect: jest.fn(),
+    afterOpen: jest.fn(),
+    projectFrame: () => undefined,
+    onPhysicalClose: jest.fn(),
+    onTransportError: jest.fn(),
+  };
+  const connection = create(client(), hooks);
+  const socket = mockSockets[0]!;
+  const ping = jest.spyOn(connection.socket, 'ping');
+  socket.open();
+  expect(hooks.afterOpen).toHaveBeenCalledTimes(1);
+  jest.advanceTimersByTime(20_000);
+  expect(ping).toHaveBeenCalledTimes(1);
+  connection.close();
+  expect(jest.getTimerCount()).toBe(0);
 });
 
 const infoDefault =
@@ -281,7 +308,7 @@ test.each(Object.values(WsEndpoint))(
     expect(completed).toBe(false);
     respond(socket);
     await pending;
-    expect(jest.getTimerCount()).toBe(endpoint === WsEndpoint.Info ? 1 : 0);
+    expect(jest.getTimerCount()).toBe(1);
     const errorPending = manager.listSubscriptions();
     const errorCheck = expect(errorPending).rejects.toThrow('socket failed');
     const firstCheck = expect(first).resolves.toMatchObject({ done: false });

@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // List Transfers (GET /v1/pockets/transfers)
 //
-// Usage: npx tsx examples/pockets/list_transfers.ts
+// Usage: npx tsx examples/pockets/list-transfers.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function listTransfers(): Promise<void> {

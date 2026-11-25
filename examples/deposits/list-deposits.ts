@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // List Deposits (GET /v1/deposits)
 //
-// Usage: npx tsx examples/deposits/list_deposits.ts
+// Usage: npx tsx examples/deposits/list-deposits.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function listDeposits(): Promise<void> {

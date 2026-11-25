@@ -13,7 +13,9 @@ const NUMBER_FIELDS: Set<string> = new Set([
   'decimal_precision',
   'minimum_deposit_confirmations',
   'block_elapsed_minutes',
+  'block_height',
   'fee_level',
+  'fixed',
   'security_level',
   'unit',
 ]);

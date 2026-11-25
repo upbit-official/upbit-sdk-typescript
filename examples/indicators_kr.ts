@@ -8,7 +8,7 @@
  * Quotation API는 인증이 필요하지 않습니다.
  *
  * 실행:
- *     npx tsx examples_kr/indicators.ts
+ *     npx tsx examples/indicators_kr.ts
  */
 
 import Upbit from '@upbit-official/upbit-sdk';
@@ -96,9 +96,9 @@ async function calculateRsi(client: Upbit, market = 'KRW-BTC', period = 14): Pro
   }
 
   console.log(
-    `  데이터 기간: ${candles[0]!.candle_date_time_kst.slice(0, 10)} ~ ${candles[
-      candles.length - 1
-    ]!.candle_date_time_kst.slice(0, 10)}`,
+    `  데이터 기간: ${(candles[0]!.candle_date_time_kst ?? 'N/A').slice(0, 10)} ~ ${(
+      candles[candles.length - 1]!.candle_date_time_kst ?? 'N/A'
+    ).slice(0, 10)}`,
   );
   console.log(`  사용 캔들 수: ${candles.length}개`);
   console.log();

@@ -1,9 +1,11 @@
+import { type StreamCompatHooks } from '../internal/ws-stream-compat';
+import type { NodeWebSocket } from '../internal/ws-adapter-node';
+import type { WebSocketHeartbeatOptions } from '../internal/ws-heartbeat';
 import * as WS from 'ws';
 import { uuid4 } from '../internal/utils/uuid';
-import { createJwtToken } from './jwtAuth';
-import { buildURL as buildPublicURL } from '../resources/ws-public/internal-base';
-import { buildURL as buildPrivateURL } from '../resources/ws-private/internal-base';
-import { buildURL as buildInfoURL } from '../resources/ws-info/internal-base';
+import { WsPublicWS, createWsPublicStream } from '../resources/ws-public/ws';
+import { WsPrivateWS, createWsPrivateStream } from '../resources/ws-private/ws';
+import { WsInfoWS, createWsInfoStream } from '../resources/ws-info/ws';
 import type { ConnectPublicServerEvent } from '../resources/ws-public/ws-public';
 import type {
   ListSubscriptionsResponse,
@@ -23,16 +25,18 @@ import type { SimpleWebSocketEvent } from '../internal/ws-simple-types';
 import type { SimpleWebSocketEvent as ExtensibleSimpleEvent } from '../internal/ws-parser';
 import type { Upbit } from '../client';
 
-export interface WsStreamOptions {
+export interface WsStreamOptions extends WebSocketHeartbeatOptions {
+  /** Called after each initial subscription is sent on an open socket; this does not imply server acknowledgement. */
+  onReady?: () => void;
   /** Response format (default: DEFAULT). Preserved for queries and reconnects. */
   format?: WsStreamFormat;
-  /** Maximum number of reconnection attempts (default: 5) */
+  /** Maximum attempts per recoverable disconnection (default: 5). */
   maxRetries?: number;
   /** Reconnection delay in ms (default: 1000) */
   retryDelayMs?: number;
-  /** Callback invoked on disconnection */
+  /** Called after buffered frames are consumed, including normal closure. */
   onDisconnect?: (code: number, reason: string) => void;
-  /** Callback invoked on successful reconnection */
+  /** Callback invoked immediately before dialing a replacement connection */
   onReconnect?: () => void;
 }
 
@@ -159,6 +163,11 @@ function buildAnnouncementSubscription(
  * Manages a WebSocket stream as an AsyncIterable.
  *
  * Use with `for await (const event of manager) { ... }`.
+ * @deprecated Will be removed in 2.x. Use WsPublicWS from
+ * `@upbit-official/upbit-sdk/resources/ws-public/ws`, WsPrivateWS from
+ * `@upbit-official/upbit-sdk/resources/ws-private/ws`, or WsInfoWS from
+ * `@upbit-official/upbit-sdk/resources/ws-info/ws`.
+ * Resource reconnection is opt-in; resend subscriptions after `reconnected`.
  */
 export class WsStreamManager<Event = ConnectPublicServerEvent | ConnectPrivateServerEvent>
   implements AsyncIterable<Event>
@@ -171,7 +180,9 @@ export class WsStreamManager<Event = ConnectPublicServerEvent | ConnectPrivateSe
   private readonly retryDelayMs: number;
   private readonly onDisconnect: WsStreamOptions['onDisconnect'];
   private readonly onReconnect: WsStreamOptions['onReconnect'];
-  private _currentWs: WS.WebSocket | null = null;
+  private readonly onReady: WsStreamOptions['onReady'];
+  private readonly heartbeat: WebSocketHeartbeatOptions;
+  private _connection: WsPublicWS | WsPrivateWS | WsInfoWS | undefined;
   private _pendingListSubscriptions:
     | {
         resolve: (value: WsListSubscriptionsResponse) => void;
@@ -210,6 +221,8 @@ export class WsStreamManager<Event = ConnectPublicServerEvent | ConnectPrivateSe
     this.format = opts.format;
     this.maxRetries = opts.maxRetries ?? 5;
     this.retryDelayMs = opts.retryDelayMs ?? 1000;
+    this.onReady = opts.onReady;
+    this.heartbeat = { pingInterval: opts.pingInterval, pingTimeout: opts.pingTimeout };
     if (opts.onDisconnect) this.onDisconnect = opts.onDisconnect;
     if (opts.onReconnect) this.onReconnect = opts.onReconnect;
   }
@@ -220,7 +233,8 @@ export class WsStreamManager<Event = ConnectPublicServerEvent | ConnectPrivateSe
    * The response format is unchanged. Responses are matched by request ticket.
    */
   listSubscriptions(timeoutMs = 5000): Promise<WsListSubscriptionsResponse> {
-    const ws = this._currentWs;
+    const connection = this._connection;
+    const ws = connection?.socket;
     if (!ws || ws.readyState !== WS.WebSocket.OPEN) {
       return Promise.reject(new Error('WebSocket connection is not open'));
     }
@@ -240,176 +254,87 @@ export class WsStreamManager<Event = ConnectPublicServerEvent | ConnectPrivateSe
       }, timeoutMs);
       this._pendingListSubscriptions = { resolve, reject, timer, socket: ws, ticket };
       try {
-        ws.send(message);
+        connection!._sendNowRaw(message, connection!._streamTransport);
       } catch (error) {
         this._settlePendingListSubscriptions(ws, error instanceof Error ? error : new Error(String(error)));
       }
     });
   }
 
-  /** Closes the current WebSocket connection. */
+  /** Closes the current connection, including an initial handshake or retry wait. */
   close(): void {
-    if (this._currentWs) this._settlePendingListSubscriptions(this._currentWs, new Error('WebSocket closed'));
-    if (
-      this._currentWs &&
-      (this._currentWs.readyState === WS.WebSocket.OPEN ||
-        this._currentWs.readyState === WS.WebSocket.CONNECTING)
-    ) {
-      this._currentWs.close(1000, 'close() called');
-    }
+    const connection = this._connection;
+    if (!connection) return;
+    this._settlePendingListSubscriptions(connection.socket, new Error('WebSocket closed'));
+    connection.close({ code: 1000, reason: 'close() called' });
   }
 
   [Symbol.asyncIterator](): AsyncGenerator<Event> {
     const iterator = this._iterate();
     const finish = iterator.return.bind(iterator);
     iterator.return = (value) => {
-      if (this._currentWs)
-        this._settlePendingListSubscriptions(this._currentWs, new Error('WebSocket iterator ended'));
+      if (this._connection)
+        this._settlePendingListSubscriptions(this._connection.socket, new Error('WebSocket iterator ended'));
       this.close();
       return finish(value);
+    };
+    const fail = iterator.throw.bind(iterator);
+    iterator.throw = (error) => {
+      this.close();
+      return fail(error);
     };
     return iterator;
   }
 
   private async *_iterate(): AsyncGenerator<Event> {
-    let retries = 0;
-
-    while (true) {
-      const queue: WsStreamEvent[] = [];
-      let resolve: (() => void) | null = null;
-      let reject: ((err: Error) => void) | null = null;
-      let done = false;
-      let closeCode = 1000;
-      let closeReason = '';
-      let pingTimer: ReturnType<typeof setInterval> | undefined;
-
-      const ws = await this._connect();
-      this._currentWs = ws;
-
-      ws.on('message', (data: WS.RawData) => {
-        let parsed: unknown;
-        try {
-          parsed = parseWebSocketValue(data);
-        } catch {
-          return; // Preserve the stream's existing handling of malformed JSON.
+    const hooks: StreamCompatHooks = {
+      maxRetries: this.maxRetries,
+      retryDelayMs: this.retryDelayMs,
+      onDisconnect: this.onDisconnect,
+      onReconnect: this.onReconnect,
+      beforeConnect: () => {
+        if (requiresAuth(this.endpoint) && (!this.client.accessKey || !this.client.secretKey)) {
+          throw new Error(`${this.endpoint} WebSocket requires accessKey and secretKey`);
         }
-        const items = Array.isArray(parsed) ? parsed : [parsed];
+      },
+      afterOpen: (transport) => {
+        connection._sendNowRaw(buildSubscriptionMessage(this.types, this.format), transport as NodeWebSocket);
+        if (transport.readyState === WS.WebSocket.OPEN) this.onReady?.();
+      },
+      projectFrame: (frame, transport) => {
+        const ws = (transport as NodeWebSocket).platformSocket;
+        const items = Array.isArray(frame) ? frame : [frame];
         const remaining = items.filter((item) => {
           if (!isListSubscriptionsResponse(item)) return true;
           return !this._settlePendingListSubscriptions(ws, item);
         });
-        if (remaining.length > 0 || (Array.isArray(parsed) && parsed.length === 0)) {
-          // Preserve the single versus list envelope for every endpoint.
-          queue.push((Array.isArray(parsed) ? remaining : remaining[0]) as WsStreamEvent);
-        }
-        resolve?.();
-        resolve = null;
-      });
-
-      if (this.endpoint === WsEndpoint.Info) {
-        pingTimer = setInterval(() => {
-          if (ws.readyState === WS.WebSocket.OPEN) ws.ping();
-        }, 30_000);
-      }
-
-      ws.on('close', (code: number, reason: Buffer) => {
-        if (pingTimer !== undefined) clearInterval(pingTimer);
-        done = true;
-        closeCode = code;
-        closeReason = reason.toString();
-        this._settlePendingListSubscriptions(ws, new Error(`WebSocket disconnected (code=${code})`));
-        resolve?.();
-        resolve = null;
-      });
-
-      ws.on('error', (err: Error) => {
-        if (pingTimer !== undefined) clearInterval(pingTimer);
-        done = true;
-        this._settlePendingListSubscriptions(ws, err);
-        reject?.(err);
-        reject = null;
-        resolve?.();
-        resolve = null;
-      });
-
-      try {
-        while (!done || queue.length > 0) {
-          if (queue.length === 0) {
-            await new Promise<void>((res, rej) => {
-              resolve = res;
-              reject = rej;
-            });
-          }
-          while (queue.length > 0) {
-            yield queue.shift()! as Event;
-          }
-        }
-      } finally {
-        if (pingTimer !== undefined) clearInterval(pingTimer);
-        this._settlePendingListSubscriptions(ws, new Error('WebSocket iterator ended'));
-        if (this._currentWs === ws) this._currentWs = null;
-        if (ws.readyState === WS.WebSocket.OPEN || ws.readyState === WS.WebSocket.CONNECTING) {
-          ws.close();
-        }
-      }
-
-      // normal close (1000, 1001) — end the stream
-      if (closeCode === 1000 || closeCode === 1001) {
-        this.onDisconnect?.(closeCode, closeReason);
-        return;
-      }
-
-      // attempt reconnect
-      this.onDisconnect?.(closeCode, closeReason);
-
-      if (retries >= this.maxRetries) {
-        throw new Error(
-          `WebSocket disconnected (code=${closeCode}, reason=${closeReason}) after ${retries} retries`,
+        if (!remaining.length && !(Array.isArray(frame) && frame.length === 0)) return undefined;
+        return { frame: Array.isArray(frame) ? remaining : remaining[0] };
+      },
+      onPhysicalClose: (transport, code) => {
+        this._settlePendingListSubscriptions(
+          (transport as NodeWebSocket).platformSocket,
+          new Error(`WebSocket disconnected (code=${code})`),
         );
-      }
-
-      retries++;
-      await new Promise((r) => setTimeout(r, this.retryDelayMs));
-      this.onReconnect?.();
+      },
+      onTransportError: (transport, error) => {
+        this._settlePendingListSubscriptions((transport as NodeWebSocket).platformSocket, error);
+      },
+    };
+    const connection =
+      this.endpoint === WsEndpoint.Info ? createWsInfoStream(this.client, hooks, this.heartbeat)
+      : this.endpoint === WsEndpoint.Private ? createWsPrivateStream(this.client, hooks, this.heartbeat)
+      : createWsPublicStream(this.client, hooks, this.heartbeat);
+    this._connection = connection;
+    const events = connection._streamLegacy();
+    try {
+      for await (const event of events) yield event as Event;
+    } finally {
+      this._settlePendingListSubscriptions(connection.socket, new Error('WebSocket iterator ended'));
+      connection.close();
+      await events.return?.();
+      if (this._connection === connection) this._connection = undefined;
     }
-  }
-
-  private async _connect(): Promise<WS.WebSocket> {
-    const url =
-      this.endpoint === WsEndpoint.Info ? buildInfoURL(this.client)
-      : this.endpoint === WsEndpoint.Private ? buildPrivateURL(this.client)
-      : buildPublicURL(this.client);
-
-    let authHeaders: Record<string, string> | undefined;
-
-    if (requiresAuth(this.endpoint)) {
-      const { accessKey, secretKey } = this.client;
-      if (!accessKey || !secretKey) {
-        throw new Error(`${this.endpoint} WebSocket requires accessKey and secretKey`);
-      }
-      const token = createJwtToken(accessKey, secretKey);
-      authHeaders = { Authorization: `Bearer ${token}` };
-    }
-
-    const headers = this.client._buildWebSocketHandshakeHeaders(authHeaders);
-
-    return new Promise<WS.WebSocket>((resolve, reject) => {
-      const ws = new WS.WebSocket(url.toString(), { headers });
-
-      const onOpen = () => {
-        ws.removeListener('error', onError);
-        ws.send(buildSubscriptionMessage(this.types, this.format));
-        resolve(ws);
-      };
-
-      const onError = (err: Error) => {
-        ws.removeListener('open', onOpen);
-        reject(err);
-      };
-
-      ws.once('open', onOpen);
-      ws.once('error', onError);
-    });
   }
 
   private _settlePendingListSubscriptions(
@@ -435,26 +360,47 @@ export class WsStreamManager<Event = ConnectPublicServerEvent | ConnectPrivateSe
  *
  * Start a stream with `client.wsStream.ticker(['KRW-BTC'])` and
  * receive events using `for await (const event of ...)`.
+ * @deprecated Will be removed in 2.x. Use WsPublicWS from
+ * `@upbit-official/upbit-sdk/resources/ws-public/ws`, WsPrivateWS from
+ * `@upbit-official/upbit-sdk/resources/ws-private/ws`, or WsInfoWS from
+ * `@upbit-official/upbit-sdk/resources/ws-info/ws`.
+ * Resource reconnection is opt-in; resend subscriptions after `reconnected`.
  */
 export class WsStream {
   constructor(private readonly client: Upbit) {}
 
-  /** Subscribe to the ticker (current price) stream. */
+  /**
+   * Subscribe to the ticker (current price) stream.
+   * @deprecated Will be removed in 2.x. Use WsPublicWS from
+   * `@upbit-official/upbit-sdk/resources/ws-public/ws`.
+   */
   ticker(codes: string[], opts?: WsStreamOptions): WsStreamManager<PublicEvent<'ticker'>> {
     return new WsStreamManager(this.client, [{ type: 'ticker', codes }], WsEndpoint.Public, opts);
   }
 
-  /** Subscribe to the trade (executed order) stream. */
+  /**
+   * Subscribe to the trade (executed order) stream.
+   * @deprecated Will be removed in 2.x. Use WsPublicWS from
+   * `@upbit-official/upbit-sdk/resources/ws-public/ws`.
+   */
   trade(codes: string[], opts?: WsStreamOptions): WsStreamManager<PublicEvent<'trade'>> {
     return new WsStreamManager(this.client, [{ type: 'trade', codes }], WsEndpoint.Public, opts);
   }
 
-  /** Subscribe to the orderbook stream. */
+  /**
+   * Subscribe to the orderbook stream.
+   * @deprecated Will be removed in 2.x. Use WsPublicWS from
+   * `@upbit-official/upbit-sdk/resources/ws-public/ws`.
+   */
   orderbook(codes: string[], opts?: WsStreamOptions): WsStreamManager<PublicEvent<'orderbook'>> {
     return new WsStreamManager(this.client, [{ type: 'orderbook', codes }], WsEndpoint.Public, opts);
   }
 
-  /** Subscribe to the candle stream. */
+  /**
+   * Subscribe to the candle stream.
+   * @deprecated Will be removed in 2.x. Use WsPublicWS from
+   * `@upbit-official/upbit-sdk/resources/ws-public/ws`.
+   */
   candle(codes: string[], opts?: { interval?: string } & WsStreamOptions): WsStreamManager<CandleEvent> {
     const { interval = '1m', ...streamOpts } = opts ?? {};
     return new WsStreamManager(
@@ -465,17 +411,29 @@ export class WsStream {
     );
   }
 
-  /** Subscribe to the myOrder (my orders) stream. Requires authentication. */
+  /**
+   * Subscribe to the myOrder (my orders) stream. Requires authentication.
+   * @deprecated Will be removed in 2.x. Use WsPrivateWS from
+   * `@upbit-official/upbit-sdk/resources/ws-private/ws`.
+   */
   myOrder(codes: string[], opts?: WsStreamOptions): WsStreamManager<PrivateEvent<'myOrder'>> {
     return new WsStreamManager(this.client, [{ type: 'myOrder', codes }], WsEndpoint.Private, opts);
   }
 
-  /** Subscribe to the myAsset (my assets) stream. Requires authentication. */
+  /**
+   * Subscribe to the myAsset (my assets) stream. Requires authentication.
+   * @deprecated Will be removed in 2.x. Use WsPrivateWS from
+   * `@upbit-official/upbit-sdk/resources/ws-private/ws`.
+   */
   myAsset(opts?: WsStreamOptions): WsStreamManager<PrivateEvent<'myAsset'>> {
     return new WsStreamManager(this.client, [{ type: 'myAsset' }], WsEndpoint.Private, opts);
   }
 
-  /** Subscribe to the announcement stream. Requires authentication. */
+  /**
+   * Subscribe to the announcement stream. Requires authentication.
+   * @deprecated Will be removed in 2.x. Use WsPrivateWS from
+   * `@upbit-official/upbit-sdk/resources/ws-private/ws`.
+   */
   announcement(opts?: WsAnnouncementOptions): WsStreamManager<PrivateEvent<'announcement'>> {
     const { categories, includeBody, ...streamOpts } = opts ?? {};
     return new WsStreamManager(
@@ -486,14 +444,22 @@ export class WsStream {
     );
   }
 
-  /** Subscribe to calculated indicator values. Requires authentication. */
+  /**
+   * Subscribe to calculated indicator values. Requires authentication.
+   * @deprecated Will be removed in 2.x. Use WsInfoWS from
+   * `@upbit-official/upbit-sdk/resources/ws-info/ws`.
+   */
   indicator(codes: string[], opts: WsIndicatorOptions): WsStreamManager<InfoEvent<'indicator'>> {
     const { timeframe, indicators, format = 'DEFAULT', ...streamOpts } = opts;
     const subscription: InfoSubscription = { type: 'indicator', codes, timeframe, indicators };
     return new WsStreamManager(this.client, [subscription], WsEndpoint.Info, { ...streamOpts, format });
   }
 
-  /** Subscribe to technical indicator condition transitions. Requires authentication. */
+  /**
+   * Subscribe to technical indicator condition transitions. Requires authentication.
+   * @deprecated Will be removed in 2.x. Use WsInfoWS from
+   * `@upbit-official/upbit-sdk/resources/ws-info/ws`.
+   */
   indicatorSignal(
     codes: string[],
     opts: WsIndicatorSignalOptions,
@@ -503,7 +469,11 @@ export class WsStream {
     return new WsStreamManager(this.client, [subscription], WsEndpoint.Info, { ...streamOpts, format });
   }
 
-  /** Subscribe to multiple public streams at once. */
+  /**
+   * Subscribe to multiple public streams at once.
+   * @deprecated Will be removed in 2.x. Use WsPublicWS from
+   * `@upbit-official/upbit-sdk/resources/ws-public/ws`.
+   */
   subscribe(
     opts: {
       ticker?: string[];
@@ -512,23 +482,20 @@ export class WsStream {
       candle?: { codes: string[]; interval?: string };
     } & WsStreamOptions,
   ): WsStreamManager<ConnectPublicServerEvent> {
-    const { ticker, trade, orderbook, candle, format, maxRetries, retryDelayMs, onDisconnect, onReconnect } =
-      opts;
+    const { ticker, trade, orderbook, candle, ...streamOpts } = opts;
     const types: AnySubscriptionType[] = [];
     if (ticker) types.push({ type: 'ticker', codes: ticker });
     if (trade) types.push({ type: 'trade', codes: trade });
     if (orderbook) types.push({ type: 'orderbook', codes: orderbook });
     if (candle) types.push({ type: `candle.${candle.interval ?? '1m'}`, codes: candle.codes });
-    const streamOpts: WsStreamOptions = {};
-    if (format !== undefined) streamOpts.format = format;
-    if (maxRetries !== undefined) streamOpts.maxRetries = maxRetries;
-    if (retryDelayMs !== undefined) streamOpts.retryDelayMs = retryDelayMs;
-    if (onDisconnect) streamOpts.onDisconnect = onDisconnect;
-    if (onReconnect) streamOpts.onReconnect = onReconnect;
     return new WsStreamManager(this.client, types, WsEndpoint.Public, streamOpts);
   }
 
-  /** Subscribe to multiple private streams at once. Requires authentication. */
+  /**
+   * Subscribe to multiple private streams at once. Requires authentication.
+   * @deprecated Will be removed in 2.x. Use WsPrivateWS from
+   * `@upbit-official/upbit-sdk/resources/ws-private/ws`.
+   */
   subscribePrivate(
     opts: {
       announcement?: boolean | Pick<WsAnnouncementOptions, 'categories' | 'includeBody'>;
@@ -536,8 +503,7 @@ export class WsStream {
       myAsset?: boolean;
     } & WsStreamOptions,
   ): WsStreamManager<ConnectPrivateServerEvent> {
-    const { announcement, myOrder, myAsset, format, maxRetries, retryDelayMs, onDisconnect, onReconnect } =
-      opts;
+    const { announcement, myOrder, myAsset, ...streamOpts } = opts;
     const types: AnySubscriptionType[] = [];
     if (announcement) {
       types.push(
@@ -549,23 +515,21 @@ export class WsStream {
     }
     if (myOrder) types.push({ type: 'myOrder', codes: myOrder });
     if (myAsset) types.push({ type: 'myAsset' });
-    const streamOpts: WsStreamOptions & { format?: WsStreamFormat } = {};
-    if (format !== undefined) streamOpts.format = format;
-    if (maxRetries !== undefined) streamOpts.maxRetries = maxRetries;
-    if (retryDelayMs !== undefined) streamOpts.retryDelayMs = retryDelayMs;
-    if (onDisconnect) streamOpts.onDisconnect = onDisconnect;
-    if (onReconnect) streamOpts.onReconnect = onReconnect;
     return new WsStreamManager(this.client, types, WsEndpoint.Private, streamOpts);
   }
 
-  /** Subscribe to multiple info streams at once. Requires authentication. */
+  /**
+   * Subscribe to multiple info streams at once. Requires authentication.
+   * @deprecated Will be removed in 2.x. Use WsInfoWS from
+   * `@upbit-official/upbit-sdk/resources/ws-info/ws`.
+   */
   subscribeInfo(
     opts: {
       indicator?: WsIndicatorSubscription | WsIndicatorSubscription[];
       indicatorSignal?: WsIndicatorSignalSubscription | WsIndicatorSignalSubscription[];
     } & WsStreamOptions,
   ): WsStreamManager<ConnectInfoServerEvent> {
-    const { indicator, indicatorSignal, format, maxRetries, retryDelayMs, onDisconnect, onReconnect } = opts;
+    const { indicator, indicatorSignal, ...streamOpts } = opts;
     const subscriptions: InfoSubscription[] = [
       ...(indicator ?
         Array.isArray(indicator) ?
@@ -583,12 +547,6 @@ export class WsStream {
     if (subscriptions.length === 0) {
       throw new Error('At least one subscription type must be specified');
     }
-    const streamOpts: WsStreamOptions & { format?: WsStreamFormat } = {};
-    if (format !== undefined) streamOpts.format = format;
-    if (maxRetries !== undefined) streamOpts.maxRetries = maxRetries;
-    if (retryDelayMs !== undefined) streamOpts.retryDelayMs = retryDelayMs;
-    if (onDisconnect) streamOpts.onDisconnect = onDisconnect;
-    if (onReconnect) streamOpts.onReconnect = onReconnect;
     return new WsStreamManager(this.client, subscriptions, WsEndpoint.Info, streamOpts);
   }
 }

@@ -211,45 +211,80 @@ Methods:
 
 Types:
 
-- <code><a href="./src/resources/ws-public.ts">ConnectPublicClientEvent</a></code>
-- <code><a href="./src/resources/ws-public.ts">ConnectPublicServerEvent</a></code>
-- <code><a href="./src/resources/ws-public.ts">ListSubscriptionsResponse</a></code>
-- <code><a href="./src/resources/ws-public.ts">ListSubscriptionsServerResponse</a></code>
-- <code><a href="./src/resources/ws-public.ts">SimpleListSubscriptionsResponse</a></code>
+- <code><a href="./src/resources/ws-public/ws-public.ts">ConnectPublicClientEvent</a></code>
+- <code><a href="./src/resources/ws-public/ws-public.ts">ConnectPublicServerEvent</a></code>
+- <code><a href="./src/resources/ws-public/ws-public.ts">ListSubscriptionsResponse</a></code>
+- <code><a href="./src/resources/ws-public/ws-public.ts">ListSubscriptionsServerResponse</a></code>
+- <code><a href="./src/resources/ws-public/ws-public.ts">SimpleListSubscriptionsResponse</a></code>
+
+- <code><a href="./src/resources/ws-public/ws-public.ts">SimpleCandle</a></code>
+- <code><a href="./src/resources/ws-public/ws-public.ts">SimpleOrderbook</a></code>
+- <code><a href="./src/resources/ws-public/ws-public.ts">SimplePublicServerEvent</a></code>
+- <code><a href="./src/resources/ws-public/ws-public.ts">SimpleTicker</a></code>
+- <code><a href="./src/resources/ws-public/ws-public.ts">SimpleTrade</a></code>
 
 # WsPrivate
 
 Types:
 
-- <code><a href="./src/resources/ws-private.ts">Announcement</a></code>
-- <code><a href="./src/resources/ws-private.ts">AnnouncementCategory</a></code>
-- <code><a href="./src/resources/ws-private.ts">AnnouncementEventType</a></code>
-- <code><a href="./src/resources/ws-private.ts">ConnectPrivateClientEvent</a></code>
-- <code><a href="./src/resources/ws-private.ts">ConnectPrivateServerEvent</a></code>
+- <code><a href="./src/resources/ws-private/ws-private.ts">Announcement</a></code>
+- <code><a href="./src/resources/ws-private/ws-private.ts">AnnouncementCategory</a></code>
+- <code><a href="./src/resources/ws-private/ws-private.ts">AnnouncementEventType</a></code>
+- <code><a href="./src/resources/ws-private/ws-private.ts">ConnectPrivateClientEvent</a></code>
+- <code><a href="./src/resources/ws-private/ws-private.ts">ConnectPrivateServerEvent</a></code>
+
+- <code><a href="./src/resources/ws-private/ws-private.ts">SimpleAnnouncement</a></code>
+- <code><a href="./src/resources/ws-private/ws-private.ts">SimpleMyAsset</a></code>
+- <code><a href="./src/resources/ws-private/ws-private.ts">SimpleMyOrder</a></code>
+- <code><a href="./src/resources/ws-private/ws-private.ts">SimplePrivateServerEvent</a></code>
 
 # WsInfo
 
 Types:
 
-- <code><a href="./src/resources/ws-info.ts">BollingerBandsIndicator</a></code>
-- <code><a href="./src/resources/ws-info.ts">BollingerBandsIndicatorSignal</a></code>
-- <code><a href="./src/resources/ws-info.ts">Indicator</a></code>
-- <code><a href="./src/resources/ws-info.ts">IndicatorSignal</a></code>
-- <code><a href="./src/resources/ws-info.ts">IndicatorTimeframe</a></code>
-- <code><a href="./src/resources/ws-info.ts">IndicatorType</a></code>
-- <code><a href="./src/resources/ws-info.ts">MaCrossoverIndicator</a></code>
-- <code><a href="./src/resources/ws-info.ts">MaCrossoverIndicatorSignal</a></code>
-- <code><a href="./src/resources/ws-info.ts">MacdIndicator</a></code>
-- <code><a href="./src/resources/ws-info.ts">MacdIndicatorSignal</a></code>
-- <code><a href="./src/resources/ws-info.ts">MovingAverageIndicator</a></code>
-- <code><a href="./src/resources/ws-info.ts">MovingAverageIndicatorSignal</a></code>
-- <code><a href="./src/resources/ws-info.ts">RsiIndicator</a></code>
-- <code><a href="./src/resources/ws-info.ts">RsiIndicatorSignal</a></code>
-- <code><a href="./src/resources/ws-info.ts">RsiOverboughtIndicatorSignal</a></code>
-- <code><a href="./src/resources/ws-info.ts">RsiOverboughtIndicatorSignalRequest</a></code>
-- <code><a href="./src/resources/ws-info.ts">RsiOversoldIndicatorSignal</a></code>
-- <code><a href="./src/resources/ws-info.ts">RsiOversoldIndicatorSignalRequest</a></code>
-- <code><a href="./src/resources/ws-info.ts">VolumeIndicator</a></code>
-- <code><a href="./src/resources/ws-info.ts">VolumeIndicatorSignal</a></code>
-- <code><a href="./src/resources/ws-info.ts">ConnectInfoClientEvent</a></code>
-- <code><a href="./src/resources/ws-info.ts">ConnectInfoServerEvent</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">BollingerBandsIndicator</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">BollingerBandsIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">Indicator</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">IndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">IndicatorTimeframe</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">IndicatorType</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">MaCrossoverIndicator</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">MaCrossoverIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">MacdIndicator</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">MacdIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">MovingAverageIndicator</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">MovingAverageIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">RsiIndicator</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">RsiIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">RsiOverboughtIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">RsiOverboughtIndicatorSignalRequest</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">RsiOversoldIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">RsiOversoldIndicatorSignalRequest</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">VolumeIndicator</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">VolumeIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">ConnectInfoClientEvent</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">ConnectInfoServerEvent</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">SimpleBollingerBandsIndicator</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">SimpleBollingerBandsIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">SimpleInfoServerEvent</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">SimpleMaCrossoverIndicator</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">SimpleMaCrossoverIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">SimpleMacdIndicator</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">SimpleMacdIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">SimpleMovingAverageIndicator</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">SimpleMovingAverageIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">SimpleRsiIndicator</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">SimpleRsiOverboughtIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">SimpleRsiOversoldIndicatorSignal</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">SimpleVolumeIndicator</a></code>
+- <code><a href="./src/resources/ws-info/ws-info.ts">SimpleVolumeIndicatorSignal</a></code>
+
+The SIMPLE models are available from the package root and their resource modules:
+
+```ts
+import type { SimpleTicker, SimpleInfoServerEvent, SimpleWebSocketEvent } from '@upbit-official/upbit-sdk';
+import type { SimpleMyOrder } from '@upbit-official/upbit-sdk/resources/ws-private';
+import type { SimpleRsiIndicator } from '@upbit-official/upbit-sdk/resources/ws-info';
+```
+
+`SimpleWebSocketEvent` combines the generated public, private, and info SIMPLE event types. The package root also exports the compatibility aliases [`WsSimpleEvent`](./src/lib/ws.ts) and [`WsSimpleListSubscriptionsResponse`](./src/lib/ws.ts). These names retain their existing types; the model list does not change the stream event contract.

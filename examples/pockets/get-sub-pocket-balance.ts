@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Get Sub-Pocket Balance (GET /v1/pockets/assets)
 //
-// Usage: npx tsx examples/pockets/get_sub_pocket_balance.ts
+// Usage: npx tsx examples/pockets/get-sub-pocket-balance.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function getSubPocketBalance(): Promise<void> {

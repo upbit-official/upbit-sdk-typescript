@@ -9,7 +9,8 @@ export class TradingPairs extends APIResource {
    * GET /v1/market/all
    *
    * - docs(kr): https://docs.upbit.com/kr/reference/list-trading-pairs
-   * - docs(global): https://global-docs.upbit.com/reference/list-trading-pairs
+   * - docs(sg/th): https://global-docs.upbit.com/reference/list-trading-pairs
+   * - docs(id): https://docs.upbit.co.id/reference/list-trading-pairs
    *
    * Retrieves the list of all trading pairs supported by Upbit.
    */
@@ -31,16 +32,16 @@ export namespace TradingPairListResponse {
     english_name: string;
 
     /**
-     * Korean name of the digital asset.
-     */
-    korean_name: string;
-
-    /**
      * Trading pair code representing the market.
      *
      * [Example]: "SGD-BTC"
      */
     market: string;
+
+    /**
+     * Korean name of the digital asset.
+     */
+    korean_name?: string;
 
     /**
      * Market alert information.

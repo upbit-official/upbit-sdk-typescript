@@ -1,5 +1,4 @@
 import { APIResource } from '../../core/resource';
-
 import * as WsInfoAPI from './ws-info';
 
 export class WsInfo extends APIResource {}
@@ -94,6 +93,9 @@ export namespace BollingerBandsIndicatorSignal {
   }
 }
 
+/**
+ * Calculated technical indicator value
+ */
 export type Indicator =
   | VolumeIndicator
   | RsiIndicator
@@ -102,6 +104,9 @@ export type Indicator =
   | BollingerBandsIndicator
   | MacdIndicator;
 
+/**
+ * Technical indicator condition transition event
+ */
 export type IndicatorSignal =
   | VolumeIndicatorSignal
   | RsiOverboughtIndicatorSignal
@@ -111,8 +116,14 @@ export type IndicatorSignal =
   | BollingerBandsIndicatorSignal
   | MacdIndicatorSignal;
 
+/**
+ * Candle timeframe used to calculate an indicator
+ */
 export type IndicatorTimeframe = '5m' | '15m' | '60m' | '240m' | '1d';
 
+/**
+ * Technical indicator type
+ */
 export type IndicatorType = 'volume' | 'rsi' | 'moving_average' | 'ma_crossover' | 'bollinger_bands' | 'macd';
 
 export interface MaCrossoverIndicator {
@@ -538,6 +549,9 @@ export namespace RsiIndicator {
   }
 }
 
+/**
+ * RSI condition transition event
+ */
 export type RsiIndicatorSignal = RsiOverboughtIndicatorSignal | RsiOversoldIndicatorSignal;
 
 export interface RsiOverboughtIndicatorSignal {
@@ -747,6 +761,9 @@ export namespace SimpleBollingerBandsIndicatorSignal {
   }
 }
 
+/**
+ * SIMPLE WebSocket info server event
+ */
 export type SimpleInfoServerEvent =
   | SimpleVolumeIndicator
   | SimpleRsiIndicator
@@ -1416,6 +1433,9 @@ export namespace VolumeIndicatorSignal {
   }
 }
 
+/**
+ * WebSocket info client event — subscription request sent to server (JWT required)
+ */
 export type ConnectInfoClientEvent = Array<
   | ConnectInfoClientEvent.WsTicketField
   | ConnectInfoClientEvent.WsIndicatorTypeField
@@ -1798,6 +1818,9 @@ export namespace ConnectInfoClientEvent {
   }
 }
 
+/**
+ * WebSocket info server event — stream message received from server (JWT required)
+ */
 export type ConnectInfoServerEvent =
   | VolumeIndicator
   | RsiIndicator

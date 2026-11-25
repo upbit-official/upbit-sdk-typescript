@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Cancel Order (DELETE /v1/order)
 //
-// Usage: npx tsx examples/orders/cancel_order.ts
+// Usage: npx tsx examples/orders/cancel-order.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function cancelOrder(): Promise<void> {

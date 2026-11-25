@@ -102,7 +102,7 @@ describe('resource orders', () => {
       new_price: '100000000',
       new_smp_type: 'cancel_maker',
       new_time_in_force: 'fok',
-      new_volume: 'remain_only',
+      new_volume: '1',
       prev_order_identifier: '9ca023a5-851b-4fec-9f0a-48cd83c2eaae',
       prev_order_uuid: 'ad217e24-ed02-469c-9b30-c08dbbda6908',
     });

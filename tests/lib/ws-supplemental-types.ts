@@ -3,7 +3,11 @@ import Upbit, { type WsStreamFormat } from '../../src';
 import { WsPublicWS, type WsPublicWSClientOptions } from '../../src/resources/ws-public/ws';
 import { WsPrivateWS } from '../../src/resources/ws-private/ws';
 import { WsInfoWS } from '../../src/resources/ws-info/ws';
-import type { ConnectPublicServerEvent } from '../../src/resources/ws-public/ws-public';
+import type {
+  ConnectPublicClientEvent,
+  ConnectPublicServerEvent,
+} from '../../src/resources/ws-public/ws-public';
+import type { ConnectPrivateClientEvent } from '../../src/resources/ws-private/ws-private';
 import type { WsInfoServerMessage } from '../../src/resources/ws-info/internal-base';
 
 export async function consumerContracts(client: Upbit, format: WsStreamFormat) {
@@ -18,6 +22,10 @@ export async function consumerContracts(client: Upbit, format: WsStreamFormat) {
   new WsInfoWS(client).on('event', (message: WsInfoServerMessage) => message);
   privateLegacy.on('myOrder', (event) => event.uuid);
   privateLegacy.send([{ ticket: 't' }, { type: 'myOrder' }, { type: 'announcement' }, { type: 'myAsset' }]);
+  const publicFormat: ConnectPublicClientEvent.WsFormatField = {};
+  const privateFormat: ConnectPrivateClientEvent.WsFormatField = {};
+  legacy.send([publicFormat]);
+  privateLegacy.send([privateFormat]);
   legacy.send([{ ticket: 't' }, { format }]);
   for await (const event of legacy) {
     if (event.type === 'message' && event.message.type === 'ticker') event.message.trade_price;

@@ -9,16 +9,38 @@ Upbit SDK for TypeScript는 서버 사이드 TypeScript 또는 JavaScript 환경
 
 ## 설치
 
+TypeScript 5.8 이상이 필요하다. v1.2.0부터 `block_height`와 `withdraw_limit.fixed`는 `number`로 반환하므로 문자열을 기대하는 코드를 갱신한다. 가격·수량의 정밀도 보존용 문자열 표현은 유지한다.
+
 ```sh
 npm install @upbit-official/upbit-sdk
 ```
 
 ## 사용법
 
+### 인도네시아 API 주소
+
+v1.2.0에서 `environment: 'id'`는 REST와 REST 주소에서 파생한 WebSocket 호스트에 `https://api.upbit.co.id`를 사용한다. `UPBIT_BASE_URL`이 설정돼 있어도 국가 기본값을 사용하려면 다음과 같이 지정한다.
+
+```ts
+const client = new Upbit({ environment: 'id', baseURL: null });
+```
+
+구버전에서는 `environment` 없이 `new Upbit({ baseURL: 'https://api.upbit.co.id' })`를 사용한다. 직접 설정한 REST·WebSocket 주소는 별도로 갱신한다. SDK 업데이트는 사용자 지정 주소를 바꾸지 않는다.
+
+국가별 API 문서: [한국](https://docs.upbit.com/kr), [인도네시아](https://docs.upbit.co.id), [싱가포르·태국](https://global-docs.upbit.com).
+
 SDK의 전체 API는 [api.md](api.md)에서 확인하세요.
 
-<!-- prettier-ignore -->
+WebSocket 연결에는 `@upbit-official/upbit-sdk/resources/ws-*/ws`의 해당 경로에서
+`WsPublicWS`, `WsPrivateWS`, `WsInfoWS`를 가져와 사용한다.
+[공개 연결 예제](examples/websocket-resource/ticker.ts)와
+[수동 재구독 예제](examples/websocket-resource/reconnect.ts)를 참고한다.
+Resource 재연결은 선택 사항이며 이미 보낸 구독을 자동으로 복원하지 않는다.
+`reconnected` 이벤트에서 구독을 다시 보내야 한다. `wsStream` 호환 래퍼는 자동
+재구독을 유지하며 2.x에서 제거할 예정이다.
+이벤트 리스너는 동기적으로 호출한다. 비동기 리스너의 오류는 리스너 안에서 처리한다.
 
+<!-- prettier-ignore -->
 ```js
 import Upbit from '@upbit-official/upbit-sdk';
 
@@ -36,7 +58,6 @@ const accounts = await client.accounts.list();
 이 SDK는 모든 요청 파라미터와 응답 필드에 대한 TypeScript 타입 정의를 포함합니다.
 
 <!-- prettier-ignore -->
-
 ```ts
 import Upbit from '@upbit-official/upbit-sdk';
 
@@ -56,12 +77,11 @@ const accounts: Upbit.AccountListResponse = await client.accounts.list();
 SDK가 API에 연결할 수 없거나, API가 성공이 아닌 상태 코드(4xx 또는 5xx)를 반환하면 `APIError`의 서브클래스가 발생합니다.
 
 <!-- prettier-ignore -->
-
 ```ts
 const accounts = await client.accounts.list().catch(async (err) => {
   if (err instanceof Upbit.APIError) {
     console.log(err.status);  // 404
-    console.log(err.name);    // "not_found"  (Upbit API 오류명 또는 null)
+    console.log(err.name);    // "not_found"  (Upbit API 오류명, 없으면 "")
     console.log(err.message); // "404 [not_found] no Route matched"
     console.log(err.headers); // {server: 'nginx', ...}
   } else {
@@ -72,17 +92,17 @@ const accounts = await client.accounts.list().catch(async (err) => {
 
 오류 코드 목록:
 
-| 상태 코드   | 오류 타입                  |
-| ----------- | -------------------------- |
-| 400         | `BadRequestError`          |
-| 401         | `AuthenticationError`      |
-| 403         | `PermissionDeniedError`    |
-| 404         | `NotFoundError`            |
-| 418         | `RateLimitPenaltyError`    |
-| 422         | `UnprocessableEntityError` |
-| 429         | `RateLimitError`           |
-| >=500       | `InternalServerError`      |
-| N/A         | `APIConnectionError`       |
+| 상태 코드 | 오류 타입                  |
+| --------- | -------------------------- |
+| 400       | `BadRequestError`          |
+| 401       | `AuthenticationError`      |
+| 403       | `PermissionDeniedError`    |
+| 404       | `NotFoundError`            |
+| 418       | `RateLimitPenaltyError`    |
+| 422       | `UnprocessableEntityError` |
+| 429       | `RateLimitError`           |
+| >=500     | `InternalServerError`      |
+| N/A       | `APIConnectionError`       |
 
 ### 재시도
 
@@ -91,7 +111,6 @@ const accounts = await client.accounts.list().catch(async (err) => {
 `maxRetries` 옵션으로 재시도 설정을 변경하거나 비활성화할 수 있습니다.
 
 <!-- prettier-ignore -->
-
 ```js
 // 모든 요청의 기본값 설정:
 const client = new Upbit({
@@ -109,7 +128,6 @@ await client.accounts.list({
 기본 타임아웃은 1분입니다. `timeout` 옵션으로 설정할 수 있습니다.
 
 <!-- prettier-ignore -->
-
 ```ts
 // 모든 요청의 기본값 설정:
 const client = new Upbit({
@@ -165,7 +183,6 @@ while (page.hasNextPage()) {
 `.withResponse()` 메서드를 사용하면 파싱된 데이터와 함께 원시 `Response`를 얻을 수 있습니다. `.asResponse()`와 달리 이 메서드는 본문을 소비하며, 파싱이 완료된 뒤 반환됩니다.
 
 <!-- prettier-ignore -->
-
 ```ts
 const client = new Upbit();
 
@@ -200,11 +217,11 @@ const client = new Upbit({
 
 사용 가능한 로그 레벨 (상세 → 간략 순):
 
-* `'debug'` - 디버그, 정보, 경고, 오류 메시지 표시
-* `'info'` - 정보, 경고, 오류 메시지 표시
-* `'warn'` - 경고 및 오류 메시지 표시 (기본값)
-* `'error'` - 오류 메시지만 표시
-* `'off'` - 모든 로깅 비활성화
+- `'debug'` - 디버그, 정보, 경고, 오류 메시지 표시
+- `'info'` - 정보, 경고, 오류 메시지 표시
+- `'warn'` - 경고 및 오류 메시지 표시 (기본값)
+- `'error'` - 오류 메시지만 표시
+- `'off'` - 모든 로깅 비활성화
 
 `'debug'` 레벨에서는 헤더와 본문을 포함한 모든 HTTP 요청과 응답이 로깅됩니다. 일부 인증 관련 헤더는 가려지지만, 요청 및 응답 본문에 포함된 민감한 데이터는 여전히 출력될 수 있습니다.
 
@@ -351,18 +368,19 @@ const client = new Upbit({
 
 ## 요구사항
 
-TypeScript 4.9 이상을 지원합니다.
+TypeScript 5.8 이상을 지원합니다.
+
+웹 브라우저에서 SDK를 직접 사용하는 방식은 현재 공식 지원하지 않습니다. JWT 인증과 WebSocket 연결은 Node.js API에 의존합니다.
 
 지원 런타임:
 
-* 웹 브라우저 (최신 Chrome, Firefox, Safari, Edge 등)
-* Node.js 22 LTS 이상 ([EOL이 도래하지 않은](https://endoflife.date/nodejs)) 버전
-* Deno v1.28.0 이상
-* Bun 1.0 이상
-* Cloudflare Workers
-* Vercel Edge Runtime
-* Jest 28 이상 (`"node"` 환경, `"jsdom"`은 현재 지원되지 않음)
-* Nitro v2.6 이상
+- Node.js 22 LTS 이상 ([EOL이 도래하지 않은](https://endoflife.date/nodejs)) 버전
+- Deno v1.28.0 이상
+- Bun 1.0 이상
+- Cloudflare Workers
+- Vercel Edge Runtime
+- Jest 28 이상 (`"node"` 환경, `"jsdom"`은 현재 지원되지 않음)
+- Nitro v2.6 이상
 
 React Native는 현재 지원되지 않습니다.
 

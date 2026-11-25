@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // List Deposit Addresses (GET /v1/deposits/coin_addresses)
 //
-// Usage: npx tsx examples/deposits/list_deposit_addresses.ts
+// Usage: npx tsx examples/deposits/list-deposit-addresses.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function listDepositAddresses(): Promise<void> {

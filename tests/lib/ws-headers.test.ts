@@ -159,7 +159,7 @@ test('direct info resource preserves headers and sends and cleans up heartbeat p
   const socket = mockSockets[0]!;
   expectHandshakeHeaders(socket, 'connection', true);
   socket.open();
-  jest.advanceTimersByTime(30_000);
+  jest.advanceTimersByTime(20_000);
   expect(socket.pingCount).toBe(1);
   connection.close();
   jest.advanceTimersByTime(60_000);

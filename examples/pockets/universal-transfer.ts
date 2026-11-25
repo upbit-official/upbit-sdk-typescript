@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Universal Transfer (POST /v1/pockets/universal_transfers)
 //
-// Usage: npx tsx examples/pockets/universal_transfer.ts
+// Usage: npx tsx examples/pockets/universal-transfer.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function universalTransfer(): Promise<void> {

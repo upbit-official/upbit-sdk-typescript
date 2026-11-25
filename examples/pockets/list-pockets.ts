@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // List Pockets (GET /v1/pockets)
 //
-// Usage: npx tsx examples/pockets/list_pockets.ts
+// Usage: npx tsx examples/pockets/list-pockets.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function listPockets(): Promise<void> {

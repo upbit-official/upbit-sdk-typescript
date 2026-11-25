@@ -1,7 +1,7 @@
 // Auto-generated example — do not edit manually.
 // Create Order (POST /v1/orders)
 //
-// Usage: npx tsx examples/orders/new_order.ts
+// Usage: npx tsx examples/orders/new-order.ts
 import Upbit from '@upbit-official/upbit-sdk';
 
 async function newOrder(): Promise<void> {
